@@ -1,0 +1,90 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
+using System.Threading.Tasks;
+using AdanosMarketSentimentApi.Core.ErrorResponse;
+using AdanosMarketSentimentApi.Core.Models;
+using AdanosMarketSentimentApi.Models;
+using AdanosMarketSentimentApi.Models.AnyOf;
+
+namespace AdanosMarketSentimentApi.Errors;
+
+public sealed class SearchRedditCrypto1Error : ApiError
+{
+    private readonly Optional<ErrorResponseModel> _errorResponseModelValue;
+
+    private readonly Optional<RateLimitError> _rateLimitErrorValue;
+
+    private readonly Optional<Response422Searchredditcrypto1> _response422Searchredditcrypto1Value;
+
+    private SearchRedditCrypto1Error(Optional<ErrorResponseModel> errorResponseModelValue,
+        Optional<RateLimitError> rateLimitErrorValue,
+        Optional<Response422Searchredditcrypto1> response422Searchredditcrypto1Value,
+        Optional<RawError> fallback) : base(fallback)
+    {
+        _errorResponseModelValue = errorResponseModelValue;
+        _rateLimitErrorValue = rateLimitErrorValue;
+        _response422Searchredditcrypto1Value = response422Searchredditcrypto1Value;
+    }
+
+    private static SearchRedditCrypto1Error AsErrorResponseModel(ErrorResponseModel value) =>
+        new(Optional<ErrorResponseModel>.Some(value), default, default, default);
+
+    private static SearchRedditCrypto1Error AsRateLimitError(RateLimitError value) =>
+        new(default, Optional<RateLimitError>.Some(value), default, default);
+
+    private static SearchRedditCrypto1Error AsResponse422Searchredditcrypto1(Response422Searchredditcrypto1 value) =>
+        new(default, default, Optional<Response422Searchredditcrypto1>.Some(value), default);
+
+    private static SearchRedditCrypto1Error AsFallback(RawError value) =>
+        new(default, default, default, Optional<RawError>.Some(value));
+
+    public bool TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value) =>
+        _errorResponseModelValue.TryGetValue(out value);
+
+    public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
+        _rateLimitErrorValue.TryGetValue(out value);
+
+    public bool TryGetResponse422Searchredditcrypto1([NotNullWhen(true)] out Response422Searchredditcrypto1? value) =>
+        _response422Searchredditcrypto1Value.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
+        Func<RateLimitError, TResult> onRateLimitError,
+        Func<Response422Searchredditcrypto1, TResult> onResponse422Searchredditcrypto1,
+        Func<RawError, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetErrorResponseModel(out var errorResponseModelValue) => onErrorResponseModel(
+                errorResponseModelValue),
+            _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
+            _ when TryGetResponse422Searchredditcrypto1(
+                out var response422Searchredditcrypto1Value) => onResponse422Searchredditcrypto1(
+                response422Searchredditcrypto1Value),
+            _ when TryGetRawError(out var fallback) => otherwise(fallback),
+            _ => throw new InvalidOperationException($"{nameof(SearchRedditCrypto1Error)} holds no value.")
+        };
+
+    public void Match(Action<ErrorResponseModel> onErrorResponseModel,
+        Action<RateLimitError> onRateLimitError,
+        Action<Response422Searchredditcrypto1> onResponse422Searchredditcrypto1,
+        Action<RawError> otherwise)
+    {
+        if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
+        else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
+        else if (TryGetResponse422Searchredditcrypto1(
+            out var response422Searchredditcrypto1Value)) onResponse422Searchredditcrypto1(
+            response422Searchredditcrypto1Value);
+        else if (TryGetRawError(out var fallback)) otherwise(fallback);
+        else throw new InvalidOperationException($"{nameof(SearchRedditCrypto1Error)} holds no value.");
+    }
+
+    private static Task<SearchRedditCrypto1Error> Create(FailedResponse response) =>
+        response.StatusCode switch
+        {
+            401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
+            422 => response.Json<Response422Searchredditcrypto1>().As(AsResponse422Searchredditcrypto1),
+            429 => response.Json<RateLimitError>().As(AsRateLimitError),
+            _ => response.RawBody().As(AsFallback)
+        };
+
+    internal static ApiErrorResponse<SearchRedditCrypto1Error> Response { get; } = new(Create);
+}

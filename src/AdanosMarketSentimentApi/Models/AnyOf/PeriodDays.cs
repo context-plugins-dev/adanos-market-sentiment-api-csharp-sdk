@@ -1,0 +1,82 @@
+using System;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AdanosMarketSentimentApi.Core.Models;
+
+namespace AdanosMarketSentimentApi.Models.AnyOf;
+
+/// <summary>
+/// Analysis period in days
+/// </summary>
+[JsonConverter(typeof(PeriodDaysConverter))]
+public record PeriodDays
+{
+    private readonly Optional<int> _intValue;
+
+    private readonly Optional<UnknownArm> _unknownValue;
+
+    private PeriodDays(Optional<int> intValue, Optional<UnknownArm> unknownValue)
+    {
+        _intValue = intValue;
+        _unknownValue = unknownValue;
+    }
+
+    public static PeriodDays Int(int value) => new(Optional<int>.Some(value), default);
+
+    internal static PeriodDays Unknown(JsonElement value) =>
+        new(default, Optional<UnknownArm>.Some(new UnknownArm(value)));
+
+    public bool TryGetInt(out int value) => _intValue.TryGetValue(out value);
+
+    public bool TryGetUnknown(out JsonElement value) => _unknownValue.TryGetValue(out value);
+
+    public static implicit operator PeriodDays(int value) => Int(value);
+
+    public TResult Match<TResult>(Func<int, TResult> onInt, Func<JsonElement, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetInt(out var intValue) => onInt(intValue),
+            _ when TryGetUnknown(out var unknownValue) => otherwise(unknownValue),
+            _ => throw new InvalidOperationException($"{nameof(PeriodDays)} holds no value.")
+        };
+
+    public void Match(Action<int> onInt, Action<JsonElement> otherwise)
+    {
+        if (TryGetInt(out var intValue)) onInt(intValue);
+        else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
+        else throw new InvalidOperationException($"{nameof(PeriodDays)} holds no value.");
+    }
+}
+
+file sealed class PeriodDaysConverter : JsonConverter<PeriodDays>
+{
+    public override PeriodDays Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        using var doc = JsonDocument.ParseValue(ref reader);
+        var root = doc.RootElement;
+        if (root.ValueKind == JsonValueKind.Number)
+        {
+            if (root.TryGetInt32(out var intValue))
+            {
+                return PeriodDays.Int(intValue);
+            }
+        }
+        return PeriodDays.Unknown(root);
+    }
+
+    public override void Write(Utf8JsonWriter writer, PeriodDays value, JsonSerializerOptions options)
+    {
+        if (value.TryGetInt(out var intValue))
+        {
+            JsonSerializer.Serialize(writer, intValue, options);
+        }
+        else if (value.TryGetUnknown(out var unknownValue))
+        {
+            unknownValue.WriteTo(writer);
+        }
+        else
+        {
+            throw new JsonException($"{nameof(PeriodDays)} contains no valid value to serialize.");
+        }
+    }
+}

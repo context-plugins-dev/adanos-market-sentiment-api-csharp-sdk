@@ -1,0 +1,80 @@
+using System;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using AdanosMarketSentimentApi.Core.Extensions;
+using AdanosMarketSentimentApi.Core.Models;
+
+namespace AdanosMarketSentimentApi.Models.AnyOf;
+
+/// <summary>
+/// Latest stored snapshot timestamp used by the pulse read model
+/// </summary>
+[JsonConverter(typeof(SnapshotAtConverter))]
+public record SnapshotAt
+{
+    private readonly Optional<DateTimeOffset> _dateTimeValue;
+
+    private readonly Optional<UnknownArm> _unknownValue;
+
+    private SnapshotAt(Optional<DateTimeOffset> dateTimeValue, Optional<UnknownArm> unknownValue)
+    {
+        _dateTimeValue = dateTimeValue;
+        _unknownValue = unknownValue;
+    }
+
+    public static SnapshotAt DateTime(DateTimeOffset value) => new(Optional<DateTimeOffset>.Some(value), default);
+
+    internal static SnapshotAt Unknown(JsonElement value) =>
+        new(default, Optional<UnknownArm>.Some(new UnknownArm(value)));
+
+    public bool TryGetDateTime(out DateTimeOffset value) => _dateTimeValue.TryGetValue(out value);
+
+    public bool TryGetUnknown(out JsonElement value) => _unknownValue.TryGetValue(out value);
+
+    public static implicit operator SnapshotAt(DateTimeOffset value) => DateTime(value);
+
+    public TResult Match<TResult>(Func<DateTimeOffset, TResult> onDateTime, Func<JsonElement, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetDateTime(out var dateTimeValue) => onDateTime(dateTimeValue),
+            _ when TryGetUnknown(out var unknownValue) => otherwise(unknownValue),
+            _ => throw new InvalidOperationException($"{nameof(SnapshotAt)} holds no value.")
+        };
+
+    public void Match(Action<DateTimeOffset> onDateTime, Action<JsonElement> otherwise)
+    {
+        if (TryGetDateTime(out var dateTimeValue)) onDateTime(dateTimeValue);
+        else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
+        else throw new InvalidOperationException($"{nameof(SnapshotAt)} holds no value.");
+    }
+}
+
+file sealed class SnapshotAtConverter : JsonConverter<SnapshotAt>
+{
+    public override SnapshotAt Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        using var doc = JsonDocument.ParseValue(ref reader);
+        var root = doc.RootElement;
+        if (JsonSerializer.TryDeserialize<DateTimeOffset>(root, options, out var dateTimeValue))
+        {
+            return SnapshotAt.DateTime(dateTimeValue);
+        }
+        return SnapshotAt.Unknown(root);
+    }
+
+    public override void Write(Utf8JsonWriter writer, SnapshotAt value, JsonSerializerOptions options)
+    {
+        if (value.TryGetDateTime(out var dateTimeValue))
+        {
+            JsonSerializer.Serialize(writer, dateTimeValue, options);
+        }
+        else if (value.TryGetUnknown(out var unknownValue))
+        {
+            unknownValue.WriteTo(writer);
+        }
+        else
+        {
+            throw new JsonException($"{nameof(SnapshotAt)} contains no valid value to serialize.");
+        }
+    }
+}
