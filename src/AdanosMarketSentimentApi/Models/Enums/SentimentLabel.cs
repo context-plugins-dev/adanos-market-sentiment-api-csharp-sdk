@@ -8,7 +8,7 @@ namespace AdanosMarketSentimentApi.Models.Enums;
 /// Adanos three-class sentiment label, matching top_mentions payloads
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SentimentLabel>))]
-public sealed record SentimentLabel : OpenStringEnum<SentimentLabel>
+public sealed class SentimentLabel : OpenStringEnum<SentimentLabel>
 {
     private SentimentLabel(string value) : base(value)
     {

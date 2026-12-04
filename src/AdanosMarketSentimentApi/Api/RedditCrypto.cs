@@ -34,7 +34,7 @@ public sealed class RedditCrypto
     /// Compare tokens
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoCompareResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompareRedditCryptoTokensError"/> when the server returns an error response.</exception>
@@ -67,7 +67,7 @@ public sealed class RedditCrypto
     /// Compare tokens
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoCompareResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompareRedditCryptoTokensAdanosMarketSentimentApiDocumentationRedditCryptoApiError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class RedditCrypto
     /// Market sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoMarketSentimentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRedditCryptoMarketSentimentError"/> when the server returns an error response.</exception>
@@ -147,7 +147,7 @@ public sealed class RedditCrypto
     /// Market Sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoMarketSentimentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRedditCryptoMarketSentimentAdanosMarketSentimentApiDocumentationRedditCryptoApiError"/> when the server returns an error response.</exception>
@@ -195,7 +195,7 @@ public sealed class RedditCrypto
     /// <summary>
     /// Dataset statistics
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoStatsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRedditCryptoStatsError"/> when the server returns an error response.</exception>
@@ -228,7 +228,7 @@ public sealed class RedditCrypto
     /// Token sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoTokenSentiment"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRedditCryptoTokenError"/> when the server returns an error response.</exception>
@@ -269,7 +269,7 @@ public sealed class RedditCrypto
     /// Raw mentions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoRawMentionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRedditCryptoTokenMentionsError"/> when the server returns an error response.</exception>
@@ -317,7 +317,7 @@ public sealed class RedditCrypto
     /// Raw Mentions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoRawMentionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRedditCryptoTokenMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApiError"/> when the server returns an error response.</exception>
@@ -365,7 +365,7 @@ public sealed class RedditCrypto
     /// Token Sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoTokenSentiment"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApiError"/> when the server returns an error response.</exception>
@@ -410,7 +410,7 @@ public sealed class RedditCrypto
     /// Trending tokens
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="CryptoTrendingToken"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRedditCryptoTrendingError"/> when the server returns an error response.</exception>
@@ -450,7 +450,7 @@ public sealed class RedditCrypto
     /// Trending tokens
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="CryptoTrendingToken"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError"/> when the server returns an error response.</exception>
@@ -491,7 +491,7 @@ public sealed class RedditCrypto
     /// Search tokens
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoSearchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchRedditCryptoError"/> when the server returns an error response.</exception>
@@ -519,7 +519,7 @@ public sealed class RedditCrypto
     /// Search tokens
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CryptoSearchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchRedditCrypto1Error"/> when the server returns an error response.</exception>

@@ -56,6 +56,44 @@ public record TopSubredditsAdanosMarketSentimentApiDocumentationRedditStocksApi
         else throw new InvalidOperationException(
             $"{nameof(TopSubredditsAdanosMarketSentimentApiDocumentationRedditStocksApi)} holds no value.");
     }
+
+    public virtual bool Equals(TopSubredditsAdanosMarketSentimentApiDocumentationRedditStocksApi? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetListOfSubredditCountModel(out var value) => other.TryGetListOfSubredditCountModel(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetListOfSubredditCountModel(out var listOfSubredditCountModelValue))
+        {
+            hash.Add(0);
+            hash.AddValue(listOfSubredditCountModelValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(1);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class TopSubredditsAdanosMarketSentimentApiDocumentationRedditStocksApiConverter : JsonConverter<TopSubredditsAdanosMarketSentimentApiDocumentationRedditStocksApi>

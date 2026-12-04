@@ -19,20 +19,21 @@ public sealed class GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentation
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getredditcryptotrending1> _response422Getredditcryptotrending1Value;
+    private readonly Optional<Response422GetredditcryptotrendingGetRedditCryptoTrending> _response422GetredditcryptotrendingGetRedditCryptoTrendingValue;
 
     private GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<JsonElement> jsonElementValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getredditcryptotrending1> response422Getredditcryptotrending1Value,
+        Optional<Response422GetredditcryptotrendingGetRedditCryptoTrending> response422GetredditcryptotrendingGetRedditCryptoTrendingValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _jsonElementValue = jsonElementValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getredditcryptotrending1Value = response422Getredditcryptotrending1Value;
+        _response422GetredditcryptotrendingGetRedditCryptoTrendingValue =
+            response422GetredditcryptotrendingGetRedditCryptoTrendingValue;
     }
 
     private static GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -47,8 +48,14 @@ public sealed class GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentation
     private static GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError AsRateLimitError(RateLimitError value) =>
         new(default, default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError AsResponse422Getredditcryptotrending1(Response422Getredditcryptotrending1 value) =>
-        new(default, default, default, default, Optional<Response422Getredditcryptotrending1>.Some(value), default);
+    private static GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError AsResponse422GetredditcryptotrendingGetRedditCryptoTrending(Response422GetredditcryptotrendingGetRedditCryptoTrending value) =>
+        new(
+            default,
+            default,
+            default,
+            default,
+            Optional<Response422GetredditcryptotrendingGetRedditCryptoTrending>.Some(value),
+            default);
 
     private static GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError AsFallback(RawError value) =>
         new(default, default, default, default, default, Optional<RawError>.Some(value));
@@ -64,14 +71,14 @@ public sealed class GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentation
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getredditcryptotrending1([NotNullWhen(true)] out Response422Getredditcryptotrending1? value) =>
-        _response422Getredditcryptotrending1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetredditcryptotrendingGetRedditCryptoTrending([NotNullWhen(true)] out Response422GetredditcryptotrendingGetRedditCryptoTrending? value) =>
+        _response422GetredditcryptotrendingGetRedditCryptoTrendingValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<JsonElement, TResult> onJsonElement,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getredditcryptotrending1, TResult> onResponse422Getredditcryptotrending1,
+        Func<Response422GetredditcryptotrendingGetRedditCryptoTrending, TResult> onResponse422GetredditcryptotrendingGetRedditCryptoTrending,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -81,9 +88,9 @@ public sealed class GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentation
                 historicalLimitErrorValue),
             _ when TryGetJsonElement(out var jsonElementValue) => onJsonElement(jsonElementValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getredditcryptotrending1(
-                out var response422Getredditcryptotrending1Value) => onResponse422Getredditcryptotrending1(
-                response422Getredditcryptotrending1Value),
+            _ when TryGetResponse422GetredditcryptotrendingGetRedditCryptoTrending(
+                out var response422GetredditcryptotrendingGetRedditCryptoTrendingValue) => onResponse422GetredditcryptotrendingGetRedditCryptoTrending(
+                response422GetredditcryptotrendingGetRedditCryptoTrendingValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException(
                 $"{nameof(GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError)} holds no value.")
@@ -93,7 +100,7 @@ public sealed class GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentation
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<JsonElement> onJsonElement,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getredditcryptotrending1> onResponse422Getredditcryptotrending1,
+        Action<Response422GetredditcryptotrendingGetRedditCryptoTrending> onResponse422GetredditcryptotrendingGetRedditCryptoTrending,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
@@ -101,9 +108,9 @@ public sealed class GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentation
             historicalLimitErrorValue);
         else if (TryGetJsonElement(out var jsonElementValue)) onJsonElement(jsonElementValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getredditcryptotrending1(
-            out var response422Getredditcryptotrending1Value)) onResponse422Getredditcryptotrending1(
-            response422Getredditcryptotrending1Value);
+        else if (TryGetResponse422GetredditcryptotrendingGetRedditCryptoTrending(
+            out var response422GetredditcryptotrendingGetRedditCryptoTrendingValue)) onResponse422GetredditcryptotrendingGetRedditCryptoTrending(
+            response422GetredditcryptotrendingGetRedditCryptoTrendingValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException(
             $"{nameof(GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError)} holds no value.");
@@ -115,7 +122,8 @@ public sealed class GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentation
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
             404 => response.Json<JsonElement>().As(AsJsonElement),
-            422 => response.Json<Response422Getredditcryptotrending1>().As(AsResponse422Getredditcryptotrending1),
+            422 => response.Json<Response422GetredditcryptotrendingGetRedditCryptoTrending>().As(
+                AsResponse422GetredditcryptotrendingGetRedditCryptoTrending),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

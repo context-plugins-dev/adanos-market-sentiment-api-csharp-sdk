@@ -15,7 +15,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 - **Query params (wire ← C#)**: `tickers` ← `Tickers`, `from` ← `From`, `to` ← `To`
 - **Returns**: `XCompareResponse`
 - **Error**: `ApiException<CompareXStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Comparexstocks1([NotNullWhen(true)] out Response422Comparexstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422ComparexstocksCompareXStocks([NotNullWhen(true)] out Response422ComparexstocksCompareXStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -27,7 +27,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 | `CompareLimitError` | `src/AdanosMarketSentimentApi/Models/CompareLimitError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Comparexstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Comparexstocks1.cs` |
+| `Response422ComparexstocksCompareXStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422ComparexstocksCompareXStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetXMarketSentiment
@@ -38,7 +38,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `XMarketSentimentResponse`
 - **Error**: `ApiException<GetXMarketSentimentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getxmarketsentiment1([NotNullWhen(true)] out Response422Getxmarketsentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetxmarketsentimentGetXMarketSentiment([NotNullWhen(true)] out Response422GetxmarketsentimentGetXMarketSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -49,7 +49,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 | `GetXMarketSentimentError` | `src/AdanosMarketSentimentApi/Errors/GetXMarketSentimentError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getxmarketsentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getxmarketsentiment1.cs` |
+| `Response422GetxmarketsentimentGetXMarketSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetxmarketsentimentGetXMarketSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetXStats
@@ -76,7 +76,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
   - required: `Ticker`
 - **Returns**: `StockExplanationResponse`
 - **Error**: `ApiException<GetXStockExplanationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getxstockexplanation1([NotNullWhen(true)] out Response422Getxstockexplanation1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetJsonElement(out JsonElement value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetxstockexplanationGetXStockExplanation([NotNullWhen(true)] out Response422GetxstockexplanationGetXStockExplanation? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetJsonElement(out JsonElement value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -85,7 +85,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 | `GetXStockExplanationError` | `src/AdanosMarketSentimentApi/Errors/GetXStockExplanationError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getxstockexplanation1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getxstockexplanation1.cs` |
+| `Response422GetxstockexplanationGetXStockExplanation` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetxstockexplanationGetXStockExplanation.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetXStockRawMentions
@@ -97,7 +97,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `XRawMentionsResponse`
 - **Error**: `ApiException<GetXStockRawMentionsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getxstockrawmentions1([NotNullWhen(true)] out Response422Getxstockrawmentions1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetxstockrawmentionsGetXStockRawMentions([NotNullWhen(true)] out Response422GetxstockrawmentionsGetXStockRawMentions? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -108,7 +108,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 | `GetXStockRawMentionsError` | `src/AdanosMarketSentimentApi/Errors/GetXStockRawMentionsError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getxstockrawmentions1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getxstockrawmentions1.cs` |
+| `Response422GetxstockrawmentionsGetXStockRawMentions` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetxstockrawmentionsGetXStockRawMentions.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetXStockSentiment
@@ -120,7 +120,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `XStockDetailResponse`
 - **Error**: `ApiException<GetXStockSentimentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422Getxstocksentiment1([NotNullWhen(true)] out Response422Getxstocksentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422GetxstocksentimentGetXStockSentiment([NotNullWhen(true)] out Response422GetxstocksentimentGetXStockSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -132,7 +132,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
 | `UnsupportedAssetError` | `src/AdanosMarketSentimentApi/Models/UnsupportedAssetError.cs` |
-| `Response422Getxstocksentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getxstocksentiment1.cs` |
+| `Response422GetxstocksentimentGetXStockSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetxstocksentimentGetXStockSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetXTrendingCountries
@@ -143,7 +143,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `IReadOnlyList<XTrendingCountry>`
 - **Error**: `ApiException<GetXTrendingCountriesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getxtrendingcountries1([NotNullWhen(true)] out Response422Getxtrendingcountries1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetxtrendingcountriesGetXTrendingCountries([NotNullWhen(true)] out Response422GetxtrendingcountriesGetXTrendingCountries? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -154,7 +154,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 | `GetXTrendingCountriesError` | `src/AdanosMarketSentimentApi/Errors/GetXTrendingCountriesError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getxtrendingcountries1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getxtrendingcountries1.cs` |
+| `Response422GetxtrendingcountriesGetXTrendingCountries` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetxtrendingcountriesGetXTrendingCountries.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetXTrendingSectors
@@ -165,7 +165,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `IReadOnlyList<XTrendingSector>`
 - **Error**: `ApiException<GetXTrendingSectorsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getxtrendingsectors1([NotNullWhen(true)] out Response422Getxtrendingsectors1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetxtrendingsectorsGetXTrendingSectors([NotNullWhen(true)] out Response422GetxtrendingsectorsGetXTrendingSectors? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -176,7 +176,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 | `GetXTrendingSectorsError` | `src/AdanosMarketSentimentApi/Errors/GetXTrendingSectorsError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getxtrendingsectors1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getxtrendingsectors1.cs` |
+| `Response422GetxtrendingsectorsGetXTrendingSectors` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetxtrendingsectorsGetXTrendingSectors.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetXTrendingStocks
@@ -187,19 +187,19 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`, `type` ← `Type`
 - **Returns**: `IReadOnlyList<XTrendingStock>`
 - **Error**: `ApiException<GetXTrendingStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getxtrendingstocks1([NotNullWhen(true)] out Response422Getxtrendingstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetxtrendingstocksGetXTrendingStocks([NotNullWhen(true)] out Response422GetxtrendingstocksGetXTrendingStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetXTrendingStocksRequest` | `src/AdanosMarketSentimentApi/Requests/XTwitterStocks/GetXTrendingStocksRequest.cs` |
 | `From` | `src/AdanosMarketSentimentApi/Models/AnyOf/From.cs` |
 | `To` | `src/AdanosMarketSentimentApi/Models/AnyOf/To.cs` |
-| `Type11` | `src/AdanosMarketSentimentApi/Models/AnyOf/Type11.cs` |
+| `TypeGetXTrendingStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/TypeGetXTrendingStocks.cs` |
 | `XTrendingStock` | `src/AdanosMarketSentimentApi/Models/XTrendingStock.cs` |
 | `GetXTrendingStocksError` | `src/AdanosMarketSentimentApi/Errors/GetXTrendingStocksError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getxtrendingstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getxtrendingstocks1.cs` |
+| `Response422GetxtrendingstocksGetXTrendingStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetxtrendingstocksGetXTrendingStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### SearchXStocks
@@ -211,7 +211,7 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 - **Query params (wire ← C#)**: `q` ← `Q`, `limit` ← `Limit`
 - **Returns**: `XSearchResponse`
 - **Error**: `ApiException<SearchXStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422Searchxstocks1([NotNullWhen(true)] out Response422Searchxstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422SearchxstocksSearchXStocks([NotNullWhen(true)] out Response422SearchxstocksSearchXStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -219,6 +219,6 @@ Accessor: `client.XTwitterStocks` · Source: `src/AdanosMarketSentimentApi/Api/X
 | `XSearchResponse` | `src/AdanosMarketSentimentApi/Models/XSearchResponse.cs` |
 | `SearchXStocksError` | `src/AdanosMarketSentimentApi/Errors/SearchXStocksError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
-| `Response422Searchxstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Searchxstocks1.cs` |
+| `Response422SearchxstocksSearchXStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422SearchxstocksSearchXStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 

@@ -16,18 +16,19 @@ public sealed class GetPolymarketTrendingSectorsError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getpolymarkettrendingsectors1> _response422Getpolymarkettrendingsectors1Value;
+    private readonly Optional<Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors> _response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsValue;
 
     private GetPolymarketTrendingSectorsError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getpolymarkettrendingsectors1> response422Getpolymarkettrendingsectors1Value,
+        Optional<Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors> response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getpolymarkettrendingsectors1Value = response422Getpolymarkettrendingsectors1Value;
+        _response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsValue =
+            response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsValue;
     }
 
     private static GetPolymarketTrendingSectorsError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -39,8 +40,13 @@ public sealed class GetPolymarketTrendingSectorsError : ApiError
     private static GetPolymarketTrendingSectorsError AsRateLimitError(RateLimitError value) =>
         new(default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetPolymarketTrendingSectorsError AsResponse422Getpolymarkettrendingsectors1(Response422Getpolymarkettrendingsectors1 value) =>
-        new(default, default, default, Optional<Response422Getpolymarkettrendingsectors1>.Some(value), default);
+    private static GetPolymarketTrendingSectorsError AsResponse422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors(Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors value) =>
+        new(
+            default,
+            default,
+            default,
+            Optional<Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors>.Some(value),
+            default);
 
     private static GetPolymarketTrendingSectorsError AsFallback(RawError value) =>
         new(default, default, default, default, Optional<RawError>.Some(value));
@@ -54,13 +60,13 @@ public sealed class GetPolymarketTrendingSectorsError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getpolymarkettrendingsectors1([NotNullWhen(true)] out Response422Getpolymarkettrendingsectors1? value) =>
-        _response422Getpolymarkettrendingsectors1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors([NotNullWhen(true)] out Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors? value) =>
+        _response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getpolymarkettrendingsectors1, TResult> onResponse422Getpolymarkettrendingsectors1,
+        Func<Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors, TResult> onResponse422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -69,9 +75,9 @@ public sealed class GetPolymarketTrendingSectorsError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getpolymarkettrendingsectors1(
-                out var response422Getpolymarkettrendingsectors1Value) => onResponse422Getpolymarkettrendingsectors1(
-                response422Getpolymarkettrendingsectors1Value),
+            _ when TryGetResponse422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors(
+                out var response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsValue) => onResponse422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors(
+                response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetPolymarketTrendingSectorsError)} holds no value.")
         };
@@ -79,16 +85,16 @@ public sealed class GetPolymarketTrendingSectorsError : ApiError
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getpolymarkettrendingsectors1> onResponse422Getpolymarkettrendingsectors1,
+        Action<Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors> onResponse422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getpolymarkettrendingsectors1(
-            out var response422Getpolymarkettrendingsectors1Value)) onResponse422Getpolymarkettrendingsectors1(
-            response422Getpolymarkettrendingsectors1Value);
+        else if (TryGetResponse422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors(
+            out var response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsValue)) onResponse422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors(
+            response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectorsValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetPolymarketTrendingSectorsError)} holds no value.");
     }
@@ -98,8 +104,8 @@ public sealed class GetPolymarketTrendingSectorsError : ApiError
         {
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
-            422 => response.Json<Response422Getpolymarkettrendingsectors1>().As(
-                AsResponse422Getpolymarkettrendingsectors1),
+            422 => response.Json<Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors>().As(
+                AsResponse422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

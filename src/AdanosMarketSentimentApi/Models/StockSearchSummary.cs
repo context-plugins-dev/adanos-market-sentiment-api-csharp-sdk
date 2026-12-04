@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation.Attributes;
@@ -21,21 +22,25 @@ public record StockSearchSummary
     /// Buzz score over the last 7 UTC calendar days
     /// </summary>
     [JsonPropertyName("buzz_score")]
-    public required BuzzScore4 BuzzScore { get; init; }
+    public required BuzzScoreStockSearchSummary BuzzScore
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, upvotes and subreddit breadth; not price movement. For <c>from</c>/<c>to</c>, anchors at <c>to</c> (or now when <c>to</c> is today).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trend")]
-    public Trend2AdanosFinanceSentimentApi? Trend { get; init; }
+    public TrendNewsSearchSummary? Trend { get; init; }
 
     /// <summary>
     /// Average sentiment score over the last 7 UTC calendar days
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore5? SentimentScore { get; init; }
+    public SentimentScoreStockSearchSummary? SentimentScore { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

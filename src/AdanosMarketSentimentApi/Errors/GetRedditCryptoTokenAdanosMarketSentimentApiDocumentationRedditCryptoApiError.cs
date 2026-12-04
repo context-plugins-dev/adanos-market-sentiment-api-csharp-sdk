@@ -16,21 +16,22 @@ public sealed class GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRed
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getredditcryptotoken1> _response422Getredditcryptotoken1Value;
+    private readonly Optional<Response422GetredditcryptotokenGetRedditCryptoToken> _response422GetredditcryptotokenGetRedditCryptoTokenValue;
 
     private readonly Optional<UnsupportedAssetError> _unsupportedAssetErrorValue;
 
     private GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApiError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getredditcryptotoken1> response422Getredditcryptotoken1Value,
+        Optional<Response422GetredditcryptotokenGetRedditCryptoToken> response422GetredditcryptotokenGetRedditCryptoTokenValue,
         Optional<UnsupportedAssetError> unsupportedAssetErrorValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getredditcryptotoken1Value = response422Getredditcryptotoken1Value;
+        _response422GetredditcryptotokenGetRedditCryptoTokenValue =
+            response422GetredditcryptotokenGetRedditCryptoTokenValue;
         _unsupportedAssetErrorValue = unsupportedAssetErrorValue;
     }
 
@@ -43,8 +44,14 @@ public sealed class GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRed
     private static GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApiError AsRateLimitError(RateLimitError value) =>
         new(default, default, Optional<RateLimitError>.Some(value), default, default, default);
 
-    private static GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApiError AsResponse422Getredditcryptotoken1(Response422Getredditcryptotoken1 value) =>
-        new(default, default, default, Optional<Response422Getredditcryptotoken1>.Some(value), default, default);
+    private static GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApiError AsResponse422GetredditcryptotokenGetRedditCryptoToken(Response422GetredditcryptotokenGetRedditCryptoToken value) =>
+        new(
+            default,
+            default,
+            default,
+            Optional<Response422GetredditcryptotokenGetRedditCryptoToken>.Some(value),
+            default,
+            default);
 
     private static GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApiError AsUnsupportedAssetError(UnsupportedAssetError value) =>
         new(default, default, default, default, Optional<UnsupportedAssetError>.Some(value), default);
@@ -61,8 +68,8 @@ public sealed class GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRed
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getredditcryptotoken1([NotNullWhen(true)] out Response422Getredditcryptotoken1? value) =>
-        _response422Getredditcryptotoken1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetredditcryptotokenGetRedditCryptoToken([NotNullWhen(true)] out Response422GetredditcryptotokenGetRedditCryptoToken? value) =>
+        _response422GetredditcryptotokenGetRedditCryptoTokenValue.TryGetValue(out value);
 
     public bool TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value) =>
         _unsupportedAssetErrorValue.TryGetValue(out value);
@@ -70,7 +77,7 @@ public sealed class GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRed
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getredditcryptotoken1, TResult> onResponse422Getredditcryptotoken1,
+        Func<Response422GetredditcryptotokenGetRedditCryptoToken, TResult> onResponse422GetredditcryptotokenGetRedditCryptoToken,
         Func<UnsupportedAssetError, TResult> onUnsupportedAssetError,
         Func<RawError, TResult> otherwise) =>
         this switch
@@ -80,9 +87,9 @@ public sealed class GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRed
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getredditcryptotoken1(
-                out var response422Getredditcryptotoken1Value) => onResponse422Getredditcryptotoken1(
-                response422Getredditcryptotoken1Value),
+            _ when TryGetResponse422GetredditcryptotokenGetRedditCryptoToken(
+                out var response422GetredditcryptotokenGetRedditCryptoTokenValue) => onResponse422GetredditcryptotokenGetRedditCryptoToken(
+                response422GetredditcryptotokenGetRedditCryptoTokenValue),
             _ when TryGetUnsupportedAssetError(out var unsupportedAssetErrorValue) => onUnsupportedAssetError(
                 unsupportedAssetErrorValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
@@ -93,7 +100,7 @@ public sealed class GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRed
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getredditcryptotoken1> onResponse422Getredditcryptotoken1,
+        Action<Response422GetredditcryptotokenGetRedditCryptoToken> onResponse422GetredditcryptotokenGetRedditCryptoToken,
         Action<UnsupportedAssetError> onUnsupportedAssetError,
         Action<RawError> otherwise)
     {
@@ -101,9 +108,9 @@ public sealed class GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRed
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getredditcryptotoken1(
-            out var response422Getredditcryptotoken1Value)) onResponse422Getredditcryptotoken1(
-            response422Getredditcryptotoken1Value);
+        else if (TryGetResponse422GetredditcryptotokenGetRedditCryptoToken(
+            out var response422GetredditcryptotokenGetRedditCryptoTokenValue)) onResponse422GetredditcryptotokenGetRedditCryptoToken(
+            response422GetredditcryptotokenGetRedditCryptoTokenValue);
         else if (TryGetUnsupportedAssetError(out var unsupportedAssetErrorValue)) onUnsupportedAssetError(
             unsupportedAssetErrorValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
@@ -117,7 +124,8 @@ public sealed class GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRed
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
             404 => response.Json<UnsupportedAssetError>().As(AsUnsupportedAssetError),
-            422 => response.Json<Response422Getredditcryptotoken1>().As(AsResponse422Getredditcryptotoken1),
+            422 => response.Json<Response422GetredditcryptotokenGetRedditCryptoToken>().As(
+                AsResponse422GetredditcryptotokenGetRedditCryptoToken),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

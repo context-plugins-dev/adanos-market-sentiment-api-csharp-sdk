@@ -53,6 +53,43 @@ public record TopMentionsAdanosMarketSentimentApiDocumentationRedditStocksApi
         else throw new InvalidOperationException(
             $"{nameof(TopMentionsAdanosMarketSentimentApiDocumentationRedditStocksApi)} holds no value.");
     }
+
+    public virtual bool Equals(TopMentionsAdanosMarketSentimentApiDocumentationRedditStocksApi? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetListOfTopMention(out var value) => other.TryGetListOfTopMention(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetListOfTopMention(out var listOfTopMentionValue))
+        {
+            hash.Add(0);
+            hash.AddValue(listOfTopMentionValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(1);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class TopMentionsAdanosMarketSentimentApiDocumentationRedditStocksApiConverter : JsonConverter<TopMentionsAdanosMarketSentimentApiDocumentationRedditStocksApi>

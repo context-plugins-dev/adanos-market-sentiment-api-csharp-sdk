@@ -20,7 +20,7 @@ public record XSchedulerStatus
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("last_scrape")]
-    public LastScrape3? LastScrape { get; init; }
+    public LastScrapeXSchedulerStatus? LastScrape { get; init; }
 
     /// <summary>
     /// Total completed scrape cycles since worker start
@@ -48,7 +48,7 @@ public record XSchedulerStatus
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("note")]
-    public Note3? Note { get; init; }
+    public NoteXSchedulerStatus? Note { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

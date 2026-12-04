@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -20,7 +21,11 @@ public record NewsRawMentionItem
     /// Source publication identifier
     /// </summary>
     [JsonPropertyName("source")]
-    public required string Source { get; init; }
+    public required string Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Article URL
@@ -47,7 +52,11 @@ public record NewsRawMentionItem
     /// Stored article snippet (truncated at ingestion time)
     /// </summary>
     [JsonPropertyName("text_snippet")]
-    public required string TextSnippet { get; init; }
+    public required string TextSnippet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Public article author/byline when available
@@ -68,7 +77,7 @@ public record NewsRawMentionItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore6? SentimentScore { get; init; }
+    public SentimentScoreNewsRawMentionItem? SentimentScore { get; init; }
 
     /// <summary>
     /// Sentiment label (positive/negative/neutral)

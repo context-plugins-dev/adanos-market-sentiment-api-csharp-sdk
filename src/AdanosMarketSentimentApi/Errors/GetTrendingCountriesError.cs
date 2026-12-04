@@ -19,20 +19,21 @@ public sealed class GetTrendingCountriesError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Gettrendingcountries1> _response422Gettrendingcountries1Value;
+    private readonly Optional<Response422GettrendingcountriesGetTrendingCountries> _response422GettrendingcountriesGetTrendingCountriesValue;
 
     private GetTrendingCountriesError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<JsonElement> jsonElementValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Gettrendingcountries1> response422Gettrendingcountries1Value,
+        Optional<Response422GettrendingcountriesGetTrendingCountries> response422GettrendingcountriesGetTrendingCountriesValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _jsonElementValue = jsonElementValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Gettrendingcountries1Value = response422Gettrendingcountries1Value;
+        _response422GettrendingcountriesGetTrendingCountriesValue =
+            response422GettrendingcountriesGetTrendingCountriesValue;
     }
 
     private static GetTrendingCountriesError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -47,8 +48,14 @@ public sealed class GetTrendingCountriesError : ApiError
     private static GetTrendingCountriesError AsRateLimitError(RateLimitError value) =>
         new(default, default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetTrendingCountriesError AsResponse422Gettrendingcountries1(Response422Gettrendingcountries1 value) =>
-        new(default, default, default, default, Optional<Response422Gettrendingcountries1>.Some(value), default);
+    private static GetTrendingCountriesError AsResponse422GettrendingcountriesGetTrendingCountries(Response422GettrendingcountriesGetTrendingCountries value) =>
+        new(
+            default,
+            default,
+            default,
+            default,
+            Optional<Response422GettrendingcountriesGetTrendingCountries>.Some(value),
+            default);
 
     private static GetTrendingCountriesError AsFallback(RawError value) =>
         new(default, default, default, default, default, Optional<RawError>.Some(value));
@@ -64,14 +71,14 @@ public sealed class GetTrendingCountriesError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Gettrendingcountries1([NotNullWhen(true)] out Response422Gettrendingcountries1? value) =>
-        _response422Gettrendingcountries1Value.TryGetValue(out value);
+    public bool TryGetResponse422GettrendingcountriesGetTrendingCountries([NotNullWhen(true)] out Response422GettrendingcountriesGetTrendingCountries? value) =>
+        _response422GettrendingcountriesGetTrendingCountriesValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<JsonElement, TResult> onJsonElement,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Gettrendingcountries1, TResult> onResponse422Gettrendingcountries1,
+        Func<Response422GettrendingcountriesGetTrendingCountries, TResult> onResponse422GettrendingcountriesGetTrendingCountries,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -81,9 +88,9 @@ public sealed class GetTrendingCountriesError : ApiError
                 historicalLimitErrorValue),
             _ when TryGetJsonElement(out var jsonElementValue) => onJsonElement(jsonElementValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Gettrendingcountries1(
-                out var response422Gettrendingcountries1Value) => onResponse422Gettrendingcountries1(
-                response422Gettrendingcountries1Value),
+            _ when TryGetResponse422GettrendingcountriesGetTrendingCountries(
+                out var response422GettrendingcountriesGetTrendingCountriesValue) => onResponse422GettrendingcountriesGetTrendingCountries(
+                response422GettrendingcountriesGetTrendingCountriesValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetTrendingCountriesError)} holds no value.")
         };
@@ -92,7 +99,7 @@ public sealed class GetTrendingCountriesError : ApiError
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<JsonElement> onJsonElement,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Gettrendingcountries1> onResponse422Gettrendingcountries1,
+        Action<Response422GettrendingcountriesGetTrendingCountries> onResponse422GettrendingcountriesGetTrendingCountries,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
@@ -100,9 +107,9 @@ public sealed class GetTrendingCountriesError : ApiError
             historicalLimitErrorValue);
         else if (TryGetJsonElement(out var jsonElementValue)) onJsonElement(jsonElementValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Gettrendingcountries1(
-            out var response422Gettrendingcountries1Value)) onResponse422Gettrendingcountries1(
-            response422Gettrendingcountries1Value);
+        else if (TryGetResponse422GettrendingcountriesGetTrendingCountries(
+            out var response422GettrendingcountriesGetTrendingCountriesValue)) onResponse422GettrendingcountriesGetTrendingCountries(
+            response422GettrendingcountriesGetTrendingCountriesValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetTrendingCountriesError)} holds no value.");
     }
@@ -113,7 +120,8 @@ public sealed class GetTrendingCountriesError : ApiError
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
             404 => response.Json<JsonElement>().As(AsJsonElement),
-            422 => response.Json<Response422Gettrendingcountries1>().As(AsResponse422Gettrendingcountries1),
+            422 => response.Json<Response422GettrendingcountriesGetTrendingCountries>().As(
+                AsResponse422GettrendingcountriesGetTrendingCountries),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

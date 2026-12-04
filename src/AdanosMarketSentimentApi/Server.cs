@@ -17,4 +17,5 @@ public class Server
     internal UrlTemplate Default(string path) => _options.Default.Resolve(_environment, path);
     internal UrlTemplate DefaultAdanosMarketSentimentApiDocumentationHealthCheckApi(string path) =>
         _options.DefaultAdanosMarketSentimentApiDocumentationHealthCheckApi.Resolve(_environment, path);
+    internal UrlTemplate Secondary(string path) => _options.Secondary.Resolve(_environment, path);
 }

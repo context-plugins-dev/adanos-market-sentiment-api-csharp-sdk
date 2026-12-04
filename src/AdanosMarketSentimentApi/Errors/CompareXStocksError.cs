@@ -18,20 +18,20 @@ public sealed class CompareXStocksError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Comparexstocks1> _response422Comparexstocks1Value;
+    private readonly Optional<Response422ComparexstocksCompareXStocks> _response422ComparexstocksCompareXStocksValue;
 
     private CompareXStocksError(Optional<CompareLimitError> compareLimitErrorValue,
         Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Comparexstocks1> response422Comparexstocks1Value,
+        Optional<Response422ComparexstocksCompareXStocks> response422ComparexstocksCompareXStocksValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _compareLimitErrorValue = compareLimitErrorValue;
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Comparexstocks1Value = response422Comparexstocks1Value;
+        _response422ComparexstocksCompareXStocksValue = response422ComparexstocksCompareXStocksValue;
     }
 
     private static CompareXStocksError AsCompareLimitError(CompareLimitError value) =>
@@ -46,8 +46,8 @@ public sealed class CompareXStocksError : ApiError
     private static CompareXStocksError AsRateLimitError(RateLimitError value) =>
         new(default, default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static CompareXStocksError AsResponse422Comparexstocks1(Response422Comparexstocks1 value) =>
-        new(default, default, default, default, Optional<Response422Comparexstocks1>.Some(value), default);
+    private static CompareXStocksError AsResponse422ComparexstocksCompareXStocks(Response422ComparexstocksCompareXStocks value) =>
+        new(default, default, default, default, Optional<Response422ComparexstocksCompareXStocks>.Some(value), default);
 
     private static CompareXStocksError AsFallback(RawError value) =>
         new(default, default, default, default, default, Optional<RawError>.Some(value));
@@ -64,14 +64,14 @@ public sealed class CompareXStocksError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Comparexstocks1([NotNullWhen(true)] out Response422Comparexstocks1? value) =>
-        _response422Comparexstocks1Value.TryGetValue(out value);
+    public bool TryGetResponse422ComparexstocksCompareXStocks([NotNullWhen(true)] out Response422ComparexstocksCompareXStocks? value) =>
+        _response422ComparexstocksCompareXStocksValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<CompareLimitError, TResult> onCompareLimitError,
         Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Comparexstocks1, TResult> onResponse422Comparexstocks1,
+        Func<Response422ComparexstocksCompareXStocks, TResult> onResponse422ComparexstocksCompareXStocks,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -82,9 +82,9 @@ public sealed class CompareXStocksError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Comparexstocks1(
-                out var response422Comparexstocks1Value) => onResponse422Comparexstocks1(
-                response422Comparexstocks1Value),
+            _ when TryGetResponse422ComparexstocksCompareXStocks(
+                out var response422ComparexstocksCompareXStocksValue) => onResponse422ComparexstocksCompareXStocks(
+                response422ComparexstocksCompareXStocksValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(CompareXStocksError)} holds no value.")
         };
@@ -93,7 +93,7 @@ public sealed class CompareXStocksError : ApiError
         Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Comparexstocks1> onResponse422Comparexstocks1,
+        Action<Response422ComparexstocksCompareXStocks> onResponse422ComparexstocksCompareXStocks,
         Action<RawError> otherwise)
     {
         if (TryGetCompareLimitError(out var compareLimitErrorValue)) onCompareLimitError(compareLimitErrorValue);
@@ -102,8 +102,9 @@ public sealed class CompareXStocksError : ApiError
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Comparexstocks1(
-            out var response422Comparexstocks1Value)) onResponse422Comparexstocks1(response422Comparexstocks1Value);
+        else if (TryGetResponse422ComparexstocksCompareXStocks(
+            out var response422ComparexstocksCompareXStocksValue)) onResponse422ComparexstocksCompareXStocks(
+            response422ComparexstocksCompareXStocksValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(CompareXStocksError)} holds no value.");
     }
@@ -114,7 +115,8 @@ public sealed class CompareXStocksError : ApiError
             400 => response.Json<CompareLimitError>().As(AsCompareLimitError),
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
-            422 => response.Json<Response422Comparexstocks1>().As(AsResponse422Comparexstocks1),
+            422 => response.Json<Response422ComparexstocksCompareXStocks>().As(
+                AsResponse422ComparexstocksCompareXStocks),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

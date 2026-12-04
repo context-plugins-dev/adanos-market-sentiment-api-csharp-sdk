@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -13,13 +14,21 @@ public record InvalidPeriodErrorDetail
     /// Error type identifier
     /// </summary>
     [JsonPropertyName("error")]
-    public required string Error { get; init; }
+    public required string Error
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Human-readable error message
     /// </summary>
     [JsonPropertyName("message")]
-    public required string Message { get; init; }
+    public required string Message
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Invalid query parameter name

@@ -15,7 +15,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `symbols` ← `Symbols`, `from` ← `From`, `to` ← `To`
 - **Returns**: `CryptoCompareResponse`
 - **Error**: `ApiException<CompareRedditCryptoTokensError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Compareredditcryptotokens1([NotNullWhen(true)] out Response422Compareredditcryptotokens1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422CompareredditcryptotokensCompareRedditCryptoTokens([NotNullWhen(true)] out Response422CompareredditcryptotokensCompareRedditCryptoTokens? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -27,7 +27,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `CompareLimitError` | `src/AdanosMarketSentimentApi/Models/CompareLimitError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Compareredditcryptotokens1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Compareredditcryptotokens1.cs` |
+| `Response422CompareredditcryptotokensCompareRedditCryptoTokens` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422CompareredditcryptotokensCompareRedditCryptoTokens.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### CompareRedditCryptoTokensAdanosMarketSentimentApiDocumentationRedditCryptoApi
@@ -39,7 +39,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `symbols` ← `Symbols`, `from` ← `From`, `to` ← `To`, `days` ← `Days`
 - **Returns**: `CryptoCompareResponse`
 - **Error**: `ApiException<CompareRedditCryptoTokensAdanosMarketSentimentApiDocumentationRedditCryptoApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Compareredditcryptotokens1([NotNullWhen(true)] out Response422Compareredditcryptotokens1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422CompareredditcryptotokensCompareRedditCryptoTokens([NotNullWhen(true)] out Response422CompareredditcryptotokensCompareRedditCryptoTokens? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -49,7 +49,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `CompareLimitError` | `src/AdanosMarketSentimentApi/Models/CompareLimitError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Compareredditcryptotokens1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Compareredditcryptotokens1.cs` |
+| `Response422CompareredditcryptotokensCompareRedditCryptoTokens` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422CompareredditcryptotokensCompareRedditCryptoTokens.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetRedditCryptoMarketSentiment
@@ -60,7 +60,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `CryptoMarketSentimentResponse`
 - **Error**: `ApiException<GetRedditCryptoMarketSentimentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getredditcryptomarketsentiment1([NotNullWhen(true)] out Response422Getredditcryptomarketsentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment([NotNullWhen(true)] out Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -71,7 +71,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetRedditCryptoMarketSentimentError` | `src/AdanosMarketSentimentApi/Errors/GetRedditCryptoMarketSentimentError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getredditcryptomarketsentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getredditcryptomarketsentiment1.cs` |
+| `Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetRedditCryptoMarketSentimentAdanosMarketSentimentApiDocumentationRedditCryptoApi
@@ -82,7 +82,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `days` ← `Days`
 - **Returns**: `CryptoMarketSentimentResponse`
 - **Error**: `ApiException<GetRedditCryptoMarketSentimentAdanosMarketSentimentApiDocumentationRedditCryptoApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getredditcryptomarketsentiment1([NotNullWhen(true)] out Response422Getredditcryptomarketsentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment([NotNullWhen(true)] out Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -91,7 +91,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetRedditCryptoMarketSentimentAdanosMarketSentimentApiDocumentationRedditCryptoApiError` | `src/AdanosMarketSentimentApi/Errors/GetRedditCryptoMarketSentimentAdanosMarketSentimentApiDocumentationRedditCryptoApiError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getredditcryptomarketsentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getredditcryptomarketsentiment1.cs` |
+| `Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetredditcryptomarketsentimentGetRedditCryptoMarketSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetRedditCryptoStats
@@ -119,7 +119,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `CryptoTokenSentiment`
 - **Error**: `ApiException<GetRedditCryptoTokenError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422Getredditcryptotoken1([NotNullWhen(true)] out Response422Getredditcryptotoken1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422GetredditcryptotokenGetRedditCryptoToken([NotNullWhen(true)] out Response422GetredditcryptotokenGetRedditCryptoToken? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -131,7 +131,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
 | `UnsupportedAssetError` | `src/AdanosMarketSentimentApi/Models/UnsupportedAssetError.cs` |
-| `Response422Getredditcryptotoken1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getredditcryptotoken1.cs` |
+| `Response422GetredditcryptotokenGetRedditCryptoToken` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetredditcryptotokenGetRedditCryptoToken.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApi
@@ -143,7 +143,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `days` ← `Days`
 - **Returns**: `CryptoTokenSentiment`
 - **Error**: `ApiException<GetRedditCryptoTokenAdanosMarketSentimentApiDocumentationRedditCryptoApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422Getredditcryptotoken1([NotNullWhen(true)] out Response422Getredditcryptotoken1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422GetredditcryptotokenGetRedditCryptoToken([NotNullWhen(true)] out Response422GetredditcryptotokenGetRedditCryptoToken? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -153,7 +153,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
 | `UnsupportedAssetError` | `src/AdanosMarketSentimentApi/Models/UnsupportedAssetError.cs` |
-| `Response422Getredditcryptotoken1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getredditcryptotoken1.cs` |
+| `Response422GetredditcryptotokenGetRedditCryptoToken` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetredditcryptotokenGetRedditCryptoToken.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetRedditCryptoTokenMentions
@@ -165,7 +165,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`, `include_inherited` ← `IncludeInherited`
 - **Returns**: `CryptoRawMentionsResponse`
 - **Error**: `ApiException<GetRedditCryptoTokenMentionsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getredditcryptotokenmentions1([NotNullWhen(true)] out Response422Getredditcryptotokenmentions1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions([NotNullWhen(true)] out Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -176,7 +176,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetRedditCryptoTokenMentionsError` | `src/AdanosMarketSentimentApi/Errors/GetRedditCryptoTokenMentionsError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getredditcryptotokenmentions1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getredditcryptotokenmentions1.cs` |
+| `Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetRedditCryptoTokenMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApi
@@ -188,7 +188,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `days` ← `Days`, `limit` ← `Limit`, `offset` ← `Offset`, `include_inherited` ← `IncludeInherited`
 - **Returns**: `CryptoRawMentionsResponse`
 - **Error**: `ApiException<GetRedditCryptoTokenMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getredditcryptotokenmentions1([NotNullWhen(true)] out Response422Getredditcryptotokenmentions1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions([NotNullWhen(true)] out Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -197,7 +197,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetRedditCryptoTokenMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApiError` | `src/AdanosMarketSentimentApi/Errors/GetRedditCryptoTokenMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApiError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getredditcryptotokenmentions1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getredditcryptotokenmentions1.cs` |
+| `Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetredditcryptotokenmentionsGetRedditCryptoTokenMentions.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetRedditCryptoTrending
@@ -208,7 +208,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `IReadOnlyList<CryptoTrendingToken>`
 - **Error**: `ApiException<GetRedditCryptoTrendingError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Getredditcryptotrending1([NotNullWhen(true)] out Response422Getredditcryptotrending1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GetredditcryptotrendingGetRedditCryptoTrending([NotNullWhen(true)] out Response422GetredditcryptotrendingGetRedditCryptoTrending? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -219,7 +219,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetRedditCryptoTrendingError` | `src/AdanosMarketSentimentApi/Errors/GetRedditCryptoTrendingError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getredditcryptotrending1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getredditcryptotrending1.cs` |
+| `Response422GetredditcryptotrendingGetRedditCryptoTrending` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetredditcryptotrendingGetRedditCryptoTrending.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApi
@@ -230,7 +230,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `days` ← `Days`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `IReadOnlyList<CryptoTrendingToken>`
 - **Error**: `ApiException<GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Getredditcryptotrending1([NotNullWhen(true)] out Response422Getredditcryptotrending1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GetredditcryptotrendingGetRedditCryptoTrending([NotNullWhen(true)] out Response422GetredditcryptotrendingGetRedditCryptoTrending? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -239,7 +239,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError` | `src/AdanosMarketSentimentApi/Errors/GetRedditCryptoTrendingAdanosMarketSentimentApiDocumentationRedditCryptoApiError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getredditcryptotrending1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getredditcryptotrending1.cs` |
+| `Response422GetredditcryptotrendingGetRedditCryptoTrending` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetredditcryptotrendingGetRedditCryptoTrending.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### SearchRedditCrypto
@@ -251,7 +251,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `q` ← `Q`, `limit` ← `Limit`
 - **Returns**: `CryptoSearchResponse`
 - **Error**: `ApiException<SearchRedditCryptoError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422Searchredditcrypto1([NotNullWhen(true)] out Response422Searchredditcrypto1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422SearchredditcryptoSearchRedditCrypto([NotNullWhen(true)] out Response422SearchredditcryptoSearchRedditCrypto? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -259,7 +259,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `CryptoSearchResponse` | `src/AdanosMarketSentimentApi/Models/CryptoSearchResponse.cs` |
 | `SearchRedditCryptoError` | `src/AdanosMarketSentimentApi/Errors/SearchRedditCryptoError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
-| `Response422Searchredditcrypto1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Searchredditcrypto1.cs` |
+| `Response422SearchredditcryptoSearchRedditCrypto` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422SearchredditcryptoSearchRedditCrypto.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### SearchRedditCrypto1
@@ -271,7 +271,7 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `q` ← `Q`, `limit` ← `Limit`
 - **Returns**: `CryptoSearchResponse`
 - **Error**: `ApiException<SearchRedditCrypto1Error>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422Searchredditcrypto1([NotNullWhen(true)] out Response422Searchredditcrypto1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422SearchredditcryptoSearchRedditCrypto([NotNullWhen(true)] out Response422SearchredditcryptoSearchRedditCrypto? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -279,6 +279,6 @@ Accessor: `client.RedditCrypto` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `CryptoSearchResponse` | `src/AdanosMarketSentimentApi/Models/CryptoSearchResponse.cs` |
 | `SearchRedditCrypto1Error` | `src/AdanosMarketSentimentApi/Errors/SearchRedditCrypto1Error.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
-| `Response422Searchredditcrypto1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Searchredditcrypto1.cs` |
+| `Response422SearchredditcryptoSearchRedditCrypto` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422SearchredditcryptoSearchRedditCrypto.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 

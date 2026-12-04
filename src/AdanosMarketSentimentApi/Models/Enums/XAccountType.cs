@@ -5,7 +5,7 @@ using AdanosMarketSentimentApi.Core.Enum;
 namespace AdanosMarketSentimentApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<XAccountType>))]
-public sealed record XAccountType : OpenStringEnum<XAccountType>
+public sealed class XAccountType : OpenStringEnum<XAccountType>
 {
     private XAccountType(string value) : base(value)
     {

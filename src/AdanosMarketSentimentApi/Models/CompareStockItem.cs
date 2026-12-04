@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using AdanosMarketSentimentApi.Core.Extensions;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
 
@@ -14,7 +16,11 @@ public record CompareStockItem
     /// Stock ticker symbol
     /// </summary>
     [JsonPropertyName("ticker")]
-    public required string Ticker { get; init; }
+    public required string Ticker
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Company name
@@ -27,14 +33,18 @@ public record CompareStockItem
     /// Buzz Score (0-100). Asymptotic scaling above 50.
     /// </summary>
     [JsonPropertyName("buzz_score")]
-    public required BuzzScore3 BuzzScore { get; init; }
+    public required BuzzScoreCompareStockItem BuzzScore
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, upvotes and subreddit breadth; not price movement. For <c>from</c>/<c>to</c>, anchors at <c>to</c> (or now when <c>to</c> is today). Null when no qualifying Reddit data exists.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trend")]
-    public Trend11? Trend { get; init; }
+    public TrendCompareStockItem? Trend { get; init; }
 
     /// <summary>
     /// Total attributed mentions in period, including inherited thread-context mentions
@@ -59,21 +69,21 @@ public record CompareStockItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore4? SentimentScore { get; init; }
+    public SentimentScoreCompareStockItem? SentimentScore { get; init; }
 
     /// <summary>
     /// Percentage of bullish mentions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bullish_pct")]
-    public BullishPct1? BullishPct { get; init; }
+    public BullishPctCompareStockItem? BullishPct { get; init; }
 
     /// <summary>
     /// Percentage of bearish mentions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bearish_pct")]
-    public BearishPct1? BearishPct { get; init; }
+    public BearishPctCompareStockItem? BearishPct { get; init; }
 
     /// <summary>
     /// Total upvotes from attributed mentions
@@ -90,4 +100,48 @@ public record CompareStockItem
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CompareStockItem? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Ticker.ValueEquals(other.Ticker)
+            && CompanyName.ValueEquals(other.CompanyName)
+            && BuzzScore.ValueEquals(other.BuzzScore)
+            && Trend.ValueEquals(other.Trend)
+            && Mentions.ValueEquals(other.Mentions)
+            && UniquePosts.ValueEquals(other.UniquePosts)
+            && SubredditCount.ValueEquals(other.SubredditCount)
+            && SentimentScore.ValueEquals(other.SentimentScore)
+            && BullishPct.ValueEquals(other.BullishPct)
+            && BearishPct.ValueEquals(other.BearishPct)
+            && TotalUpvotes.ValueEquals(other.TotalUpvotes)
+            && TrendHistory.ValueEquals(other.TrendHistory)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Ticker);
+        hash.AddValue(CompanyName);
+        hash.AddValue(BuzzScore);
+        hash.AddValue(Trend);
+        hash.AddValue(Mentions);
+        hash.AddValue(UniquePosts);
+        hash.AddValue(SubredditCount);
+        hash.AddValue(SentimentScore);
+        hash.AddValue(BullishPct);
+        hash.AddValue(BearishPct);
+        hash.AddValue(TotalUpvotes);
+        hash.AddValue(TrendHistory);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

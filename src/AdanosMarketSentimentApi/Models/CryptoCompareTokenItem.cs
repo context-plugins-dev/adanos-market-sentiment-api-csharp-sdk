@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using AdanosMarketSentimentApi.Core.Extensions;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
 
@@ -11,21 +13,29 @@ namespace AdanosMarketSentimentApi.Models;
 public record CryptoCompareTokenItem
 {
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("name")]
-    public Name1? Name { get; init; }
+    public NameCryptoCompareTokenItem? Name { get; init; }
 
     [JsonPropertyName("buzz_score")]
-    public required BuzzScore5 BuzzScore { get; init; }
+    public required BuzzScoreCryptoCompareTokenItem BuzzScore
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, upvotes and subreddit breadth; not price movement. For <c>from</c>/<c>to</c>, anchors at <c>to</c> (or now when <c>to</c> is today). Null when no qualifying data exists.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trend")]
-    public Trend21? Trend { get; init; }
+    public TrendCryptoCompareTokenItem? Trend { get; init; }
 
     /// <summary>
     /// Attributed mentions in the selected period, including inherited thread-context mentions
@@ -47,15 +57,15 @@ public record CryptoCompareTokenItem
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore7? SentimentScore { get; init; }
+    public SentimentScoreCryptoCompareTokenItem? SentimentScore { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bullish_pct")]
-    public BullishPct2? BullishPct { get; init; }
+    public BullishPctCryptoCompareTokenItem? BullishPct { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bearish_pct")]
-    public BearishPct2? BearishPct { get; init; }
+    public BearishPctCryptoCompareTokenItem? BearishPct { get; init; }
 
     /// <summary>
     /// Net upvotes (Reddit score) across attributed mentions; negative when downvotes prevail
@@ -72,4 +82,48 @@ public record CryptoCompareTokenItem
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CryptoCompareTokenItem? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Symbol.ValueEquals(other.Symbol)
+            && Name.ValueEquals(other.Name)
+            && BuzzScore.ValueEquals(other.BuzzScore)
+            && Trend.ValueEquals(other.Trend)
+            && Mentions.ValueEquals(other.Mentions)
+            && UniquePosts.ValueEquals(other.UniquePosts)
+            && SubredditCount.ValueEquals(other.SubredditCount)
+            && SentimentScore.ValueEquals(other.SentimentScore)
+            && BullishPct.ValueEquals(other.BullishPct)
+            && BearishPct.ValueEquals(other.BearishPct)
+            && TotalUpvotes.ValueEquals(other.TotalUpvotes)
+            && TrendHistory.ValueEquals(other.TrendHistory)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Symbol);
+        hash.AddValue(Name);
+        hash.AddValue(BuzzScore);
+        hash.AddValue(Trend);
+        hash.AddValue(Mentions);
+        hash.AddValue(UniquePosts);
+        hash.AddValue(SubredditCount);
+        hash.AddValue(SentimentScore);
+        hash.AddValue(BullishPct);
+        hash.AddValue(BearishPct);
+        hash.AddValue(TotalUpvotes);
+        hash.AddValue(TrendHistory);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

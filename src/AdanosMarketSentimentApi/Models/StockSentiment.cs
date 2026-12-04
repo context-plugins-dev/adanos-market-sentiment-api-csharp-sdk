@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -13,14 +14,18 @@ public record StockSentiment
     /// Stock ticker symbol
     /// </summary>
     [JsonPropertyName("ticker")]
-    public required string Ticker { get; init; }
+    public required string Ticker
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Company name (null if unknown)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("company_name")]
-    public CompanyName1? CompanyName { get; init; }
+    public CompanyNameTrendingStock? CompanyName { get; init; }
 
     /// <summary>
     /// Legacy v1 data-availability flag. <c>true</c> means this service has qualifying data for this asset/window. <c>false</c> means the asset is supported, but this service has no qualifying data for the requested window. Planned for removal in v2.
@@ -33,7 +38,7 @@ public record StockSentiment
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("buzz_score")]
-    public BuzzScore3? BuzzScore { get; init; }
+    public BuzzScoreCompareStockItem? BuzzScore { get; init; }
 
     /// <summary>
     /// Total attributed mentions in the selected period, including inherited thread-context mentions
@@ -47,7 +52,7 @@ public record StockSentiment
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore7? SentimentScore { get; init; }
+    public SentimentScoreStockSentiment? SentimentScore { get; init; }
 
     /// <summary>
     /// Deprecated. Prefer bullish_pct with mentions for public analysis; retained for v1 compatibility.
@@ -89,28 +94,28 @@ public record StockSentiment
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("subreddit_count")]
-    public SubredditCount1? SubredditCount { get; init; }
+    public SubredditCount? SubredditCount { get; init; }
 
     /// <summary>
     /// Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, upvotes and subreddit breadth; not price movement. For <c>from</c>/<c>to</c>, anchors at <c>to</c> (or now when <c>to</c> is today).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trend")]
-    public Trend2AdanosFinanceSentimentApi? Trend { get; init; }
+    public TrendNewsSearchSummary? Trend { get; init; }
 
     /// <summary>
     /// Percentage of bullish mentions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bullish_pct")]
-    public BullishPct1? BullishPct { get; init; }
+    public BullishPctCompareStockItem? BullishPct { get; init; }
 
     /// <summary>
     /// Percentage of bearish mentions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bearish_pct")]
-    public BearishPct1? BearishPct { get; init; }
+    public BearishPctCompareStockItem? BearishPct { get; init; }
 
     /// <summary>
     /// Analysis period in days

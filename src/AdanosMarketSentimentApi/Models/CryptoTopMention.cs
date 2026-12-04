@@ -14,14 +14,18 @@ public record CryptoTopMention
     /// Mention text snippet
     /// </summary>
     [JsonPropertyName("text_snippet")]
-    public required string TextSnippet { get; init; }
+    public required string TextSnippet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Sentiment score (-1 to +1)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore3? SentimentScore { get; init; }
+    public SentimentScoreCryptoRawMentionItem? SentimentScore { get; init; }
 
     /// <summary>
     /// Sentiment label

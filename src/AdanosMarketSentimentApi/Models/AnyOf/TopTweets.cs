@@ -50,6 +50,43 @@ public record TopTweets
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(TopTweets)} holds no value.");
     }
+
+    public virtual bool Equals(TopTweets? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetListOfXTopTweet(out var value) => other.TryGetListOfXTopTweet(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetListOfXTopTweet(out var listOfXTopTweetValue))
+        {
+            hash.Add(0);
+            hash.AddValue(listOfXTopTweetValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(1);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class TopTweetsConverter : JsonConverter<TopTweets>

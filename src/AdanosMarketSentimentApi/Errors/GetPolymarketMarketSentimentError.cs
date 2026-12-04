@@ -16,18 +16,19 @@ public sealed class GetPolymarketMarketSentimentError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getpolymarketmarketsentiment1> _response422Getpolymarketmarketsentiment1Value;
+    private readonly Optional<Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment> _response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentValue;
 
     private GetPolymarketMarketSentimentError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getpolymarketmarketsentiment1> response422Getpolymarketmarketsentiment1Value,
+        Optional<Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment> response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getpolymarketmarketsentiment1Value = response422Getpolymarketmarketsentiment1Value;
+        _response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentValue =
+            response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentValue;
     }
 
     private static GetPolymarketMarketSentimentError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -39,8 +40,13 @@ public sealed class GetPolymarketMarketSentimentError : ApiError
     private static GetPolymarketMarketSentimentError AsRateLimitError(RateLimitError value) =>
         new(default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetPolymarketMarketSentimentError AsResponse422Getpolymarketmarketsentiment1(Response422Getpolymarketmarketsentiment1 value) =>
-        new(default, default, default, Optional<Response422Getpolymarketmarketsentiment1>.Some(value), default);
+    private static GetPolymarketMarketSentimentError AsResponse422GetpolymarketmarketsentimentGetPolymarketMarketSentiment(Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment value) =>
+        new(
+            default,
+            default,
+            default,
+            Optional<Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment>.Some(value),
+            default);
 
     private static GetPolymarketMarketSentimentError AsFallback(RawError value) =>
         new(default, default, default, default, Optional<RawError>.Some(value));
@@ -54,13 +60,13 @@ public sealed class GetPolymarketMarketSentimentError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getpolymarketmarketsentiment1([NotNullWhen(true)] out Response422Getpolymarketmarketsentiment1? value) =>
-        _response422Getpolymarketmarketsentiment1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetpolymarketmarketsentimentGetPolymarketMarketSentiment([NotNullWhen(true)] out Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment? value) =>
+        _response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getpolymarketmarketsentiment1, TResult> onResponse422Getpolymarketmarketsentiment1,
+        Func<Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment, TResult> onResponse422GetpolymarketmarketsentimentGetPolymarketMarketSentiment,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -69,9 +75,9 @@ public sealed class GetPolymarketMarketSentimentError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getpolymarketmarketsentiment1(
-                out var response422Getpolymarketmarketsentiment1Value) => onResponse422Getpolymarketmarketsentiment1(
-                response422Getpolymarketmarketsentiment1Value),
+            _ when TryGetResponse422GetpolymarketmarketsentimentGetPolymarketMarketSentiment(
+                out var response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentValue) => onResponse422GetpolymarketmarketsentimentGetPolymarketMarketSentiment(
+                response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetPolymarketMarketSentimentError)} holds no value.")
         };
@@ -79,16 +85,16 @@ public sealed class GetPolymarketMarketSentimentError : ApiError
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getpolymarketmarketsentiment1> onResponse422Getpolymarketmarketsentiment1,
+        Action<Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment> onResponse422GetpolymarketmarketsentimentGetPolymarketMarketSentiment,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getpolymarketmarketsentiment1(
-            out var response422Getpolymarketmarketsentiment1Value)) onResponse422Getpolymarketmarketsentiment1(
-            response422Getpolymarketmarketsentiment1Value);
+        else if (TryGetResponse422GetpolymarketmarketsentimentGetPolymarketMarketSentiment(
+            out var response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentValue)) onResponse422GetpolymarketmarketsentimentGetPolymarketMarketSentiment(
+            response422GetpolymarketmarketsentimentGetPolymarketMarketSentimentValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetPolymarketMarketSentimentError)} holds no value.");
     }
@@ -98,8 +104,8 @@ public sealed class GetPolymarketMarketSentimentError : ApiError
         {
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
-            422 => response.Json<Response422Getpolymarketmarketsentiment1>().As(
-                AsResponse422Getpolymarketmarketsentiment1),
+            422 => response.Json<Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment>().As(
+                AsResponse422GetpolymarketmarketsentimentGetPolymarketMarketSentiment),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

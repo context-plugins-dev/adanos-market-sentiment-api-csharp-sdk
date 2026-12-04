@@ -14,16 +14,16 @@ public sealed class SearchXStocksError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Searchxstocks1> _response422Searchxstocks1Value;
+    private readonly Optional<Response422SearchxstocksSearchXStocks> _response422SearchxstocksSearchXStocksValue;
 
     private SearchXStocksError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Searchxstocks1> response422Searchxstocks1Value,
+        Optional<Response422SearchxstocksSearchXStocks> response422SearchxstocksSearchXStocksValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Searchxstocks1Value = response422Searchxstocks1Value;
+        _response422SearchxstocksSearchXStocksValue = response422SearchxstocksSearchXStocksValue;
     }
 
     private static SearchXStocksError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -32,8 +32,8 @@ public sealed class SearchXStocksError : ApiError
     private static SearchXStocksError AsRateLimitError(RateLimitError value) =>
         new(default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static SearchXStocksError AsResponse422Searchxstocks1(Response422Searchxstocks1 value) =>
-        new(default, default, Optional<Response422Searchxstocks1>.Some(value), default);
+    private static SearchXStocksError AsResponse422SearchxstocksSearchXStocks(Response422SearchxstocksSearchXStocks value) =>
+        new(default, default, Optional<Response422SearchxstocksSearchXStocks>.Some(value), default);
 
     private static SearchXStocksError AsFallback(RawError value) =>
         new(default, default, default, Optional<RawError>.Some(value));
@@ -44,33 +44,35 @@ public sealed class SearchXStocksError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Searchxstocks1([NotNullWhen(true)] out Response422Searchxstocks1? value) =>
-        _response422Searchxstocks1Value.TryGetValue(out value);
+    public bool TryGetResponse422SearchxstocksSearchXStocks([NotNullWhen(true)] out Response422SearchxstocksSearchXStocks? value) =>
+        _response422SearchxstocksSearchXStocksValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Searchxstocks1, TResult> onResponse422Searchxstocks1,
+        Func<Response422SearchxstocksSearchXStocks, TResult> onResponse422SearchxstocksSearchXStocks,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
             _ when TryGetErrorResponseModel(out var errorResponseModelValue) => onErrorResponseModel(
                 errorResponseModelValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Searchxstocks1(
-                out var response422Searchxstocks1Value) => onResponse422Searchxstocks1(response422Searchxstocks1Value),
+            _ when TryGetResponse422SearchxstocksSearchXStocks(
+                out var response422SearchxstocksSearchXStocksValue) => onResponse422SearchxstocksSearchXStocks(
+                response422SearchxstocksSearchXStocksValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(SearchXStocksError)} holds no value.")
         };
 
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Searchxstocks1> onResponse422Searchxstocks1,
+        Action<Response422SearchxstocksSearchXStocks> onResponse422SearchxstocksSearchXStocks,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Searchxstocks1(out var response422Searchxstocks1Value)) onResponse422Searchxstocks1(
-            response422Searchxstocks1Value);
+        else if (TryGetResponse422SearchxstocksSearchXStocks(
+            out var response422SearchxstocksSearchXStocksValue)) onResponse422SearchxstocksSearchXStocks(
+            response422SearchxstocksSearchXStocksValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(SearchXStocksError)} holds no value.");
     }
@@ -79,7 +81,7 @@ public sealed class SearchXStocksError : ApiError
         response.StatusCode switch
         {
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
-            422 => response.Json<Response422Searchxstocks1>().As(AsResponse422Searchxstocks1),
+            422 => response.Json<Response422SearchxstocksSearchXStocks>().As(AsResponse422SearchxstocksSearchXStocks),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

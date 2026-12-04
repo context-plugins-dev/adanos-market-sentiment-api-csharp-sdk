@@ -8,7 +8,7 @@
 | --- | --- |
 | SDK display name | Adanos Market Sentiment Api |
 | Root namespace | `AdanosMarketSentimentApi` |
-| Target framework | `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
+| Target frameworks | `net10.0`, `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
 | API spec version | `1.50.0` |
 | Generator | APIMatic |
 
@@ -21,7 +21,7 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 ## Getting a client
 
 ```csharp
-var httpClient = new HttpClient();
+var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 // TODO: configure more client options here
 var options = new AdanosMarketSentimentApiClientOptions
 {
@@ -53,26 +53,24 @@ All `AdanosMarketSentimentApiClientOptions` properties (source: `src/AdanosMarke
 | `Logging` | `LoggingOptions` |
 | `TimeProvider` | `TimeProvider` |
 | `Server` | `ServerOptions` |
-| `StreamReadTimeout` | `TimeSpan?` |
+| `Timeout` | `TimeSpan` |
+| `StreamReadTimeout` | `TimeSpan` |
 | `Hooks` | `IReadOnlyList<SdkHook>` |
 | `ApiKeyAuth` | `string?` |
 | `ApiKeyAuthProvider` | `CredentialProvider<string>?` |
 
 `ServerEnvironment` (source: `src/AdanosMarketSentimentApi/Servers/ServerEnvironment.cs`, namespace `AdanosMarketSentimentApi.Servers`)
 
-`RetryOptions` members (namespace `AdanosMarketSentimentApi.Core.Configuration` — add `using AdanosMarketSentimentApi.Core.Configuration;`; source: `src/AdanosMarketSentimentApi/Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
+`RetryOptions` members (namespace `AdanosMarketSentimentApi.Core.Configuration` — add `using AdanosMarketSentimentApi.Core.Configuration;`; source: `src/AdanosMarketSentimentApi/Core/Configuration/RetryOptions.cs`; every member has a default, so set only what you change, and `RetryOptions.Disabled()` turns retries off):
 
-| Member | Type |
-| --- | --- |
-| `StatusCodesToRetry` | `IReadOnlyList<HttpStatusCode>` |
-| `HttpMethodsToRetry` | `IReadOnlyList<HttpMethod>` |
-| `MaxRetries` | `int` |
-| `Delay` | `TimeSpan` |
-| `Timeout` | `TimeSpan?` |
-| `BackOffFactor` | `int` |
-| `UseExponentialBackoff` | `bool` |
-| `MaxJitter` | `TimeSpan` |
-| `OnRetry` | `Action<RetryAttempt>?` |
+| Member | Type | Default |
+| --- | --- | --- |
+| `StatusCodesToRetry` | `IReadOnlyList<HttpStatusCode>` | 408, 425, 429, 500, 502, 503, 504 |
+| `IdempotentMethods` | `IReadOnlyList<HttpMethod>` | `GET`, `HEAD`, `PUT`, `DELETE`, `OPTIONS` |
+| `MaxRetries` | `int` | 3 |
+| `Delay` | `TimeSpan` | 1 s |
+| `BackoffFactor` | `double` | 2 |
+| `MaxJitter` | `TimeSpan` | 500 ms |
 
 ---
 
@@ -166,8 +164,8 @@ Each links to a sub-page with one row per operation: signature, the request reco
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
 | Records (plain `record` data models) | 174 | `src/AdanosMarketSentimentApi/Models/` |
-| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 198 | `src/AdanosMarketSentimentApi/Models/AnyOf/` |
-| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 15 | `src/AdanosMarketSentimentApi/Models/Enums/` |
+| Unions (`AnyOf`) — variant factories + `TryGet…` + `Match` | 263 | `src/AdanosMarketSentimentApi/Models/AnyOf/` |
+| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 16 | `src/AdanosMarketSentimentApi/Models/Enums/` |
 | Typed error classes (`: ApiError`, one per Case A operation) | 64 | `src/AdanosMarketSentimentApi/Errors/` |
 | Request records (one per operation that takes input; never serialized) | 58 | `src/AdanosMarketSentimentApi/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
 
@@ -209,18 +207,16 @@ A required credential you never configured fails the call with `AuthSchemeExcept
 | Environment | Value | Hosting |
 | --- | --- | --- |
 | `ServerEnvironment.Production` *(default)* | `production` | Production |
-| `ServerEnvironment.Environment2` | `environment2` | Production (legacy, fully supported) |
 
-**2 server groups.** Base-URL templates and override points (`options.Server.…`):
+**3 server groups.** Base-URL templates and override points (`options.Server.…`):
 
-| Group | `Production` base URL | `Environment2` base URL | Override point |
-| --- | --- | --- | --- |
-| `Default` | `https://{defaultHost}` | `https://{defaultHost}` | `options.Server.Default.Production.BaseUrl` (and the other environments) |
-| `DefaultAdanosMarketSentimentApiDocumentationHealthCheckApi` | `https://api.adanos.com` | `https://api.adanos.org` | `options.Server.DefaultAdanosMarketSentimentApiDocumentationHealthCheckApi.Production.BaseUrl` (and the other environments) |
+| Group | `Production` base URL | Override point |
+| --- | --- | --- |
+| `Default` | `https://{defaultHost}` | `options.Server.Default.Production.BaseUrl` |
+| `DefaultAdanosMarketSentimentApiDocumentationHealthCheckApi` | `https://api.adanos.com` | `options.Server.DefaultAdanosMarketSentimentApiDocumentationHealthCheckApi.Production.BaseUrl` |
+| `Secondary` | `https://api.adanos.org` | `options.Server.Secondary.Production.BaseUrl` |
 
 `Default` · `Production` template variables: `{defaultHost}` defaults to `"www.example.com"` — override `options.Server.Default.Production.DefaultHost`.
 
-`Default` · `Environment2` template variables: `{defaultHost}` defaults to `"www.example.com"` — override `options.Server.Default.Environment2.DefaultHost`.
-
-Retry/resilience is configurable via `options.Retry` (`RetryOptions`, backed by Polly).
+Retry/resilience is configurable via `options.Retry` (`RetryOptions`) and `options.Timeout`, the per-attempt timeout.
 

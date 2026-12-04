@@ -1,6 +1,7 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using AdanosMarketSentimentApi.Core.Extensions;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation;
 
@@ -51,6 +52,43 @@ public record NegativeCountAdanosMarketSentimentApiDocumentationPolymarketStocks
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException(
             $"{nameof(NegativeCountAdanosMarketSentimentApiDocumentationPolymarketStocks)} holds no value.");
+    }
+
+    public virtual bool Equals(NegativeCountAdanosMarketSentimentApiDocumentationPolymarketStocks? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetInt(out var value) => other.TryGetInt(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetInt(out var intValue))
+        {
+            hash.Add(0);
+            hash.AddValue(intValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(1);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 

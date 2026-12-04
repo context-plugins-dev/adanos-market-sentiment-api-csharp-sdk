@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation.Attributes;
@@ -14,7 +15,11 @@ public record SubredditCountModel
     /// Subreddit name
     /// </summary>
     [JsonPropertyName("subreddit")]
-    public required string Subreddit { get; init; }
+    public required string Subreddit
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Attributed mentions in this subreddit
@@ -28,14 +33,14 @@ public record SubredditCountModel
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore6? SentimentScore { get; init; }
+    public SentimentScoreSubredditCount? SentimentScore { get; init; }
 
     /// <summary>
     /// Contributor-level buzz score for this subreddit in the selected period
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("buzz_score")]
-    public BuzzScore5? BuzzScore { get; init; }
+    public BuzzScoreSubredditCount? BuzzScore { get; init; }
 
     /// <summary>
     /// Deprecated alias for mentions. Use mentions instead.

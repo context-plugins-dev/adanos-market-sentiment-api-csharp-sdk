@@ -46,6 +46,43 @@ public record To
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(To)} holds no value.");
     }
+
+    public virtual bool Equals(To? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetDate(out var value) => other.TryGetDate(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetDate(out var dateValue))
+        {
+            hash.Add(0);
+            hash.AddValue(dateValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(1);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class ToConverter : JsonConverter<To>

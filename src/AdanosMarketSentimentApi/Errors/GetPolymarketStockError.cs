@@ -16,21 +16,21 @@ public sealed class GetPolymarketStockError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getpolymarketstock1> _response422Getpolymarketstock1Value;
+    private readonly Optional<Response422GetpolymarketstockGetPolymarketStock> _response422GetpolymarketstockGetPolymarketStockValue;
 
     private readonly Optional<UnsupportedAssetError> _unsupportedAssetErrorValue;
 
     private GetPolymarketStockError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getpolymarketstock1> response422Getpolymarketstock1Value,
+        Optional<Response422GetpolymarketstockGetPolymarketStock> response422GetpolymarketstockGetPolymarketStockValue,
         Optional<UnsupportedAssetError> unsupportedAssetErrorValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getpolymarketstock1Value = response422Getpolymarketstock1Value;
+        _response422GetpolymarketstockGetPolymarketStockValue = response422GetpolymarketstockGetPolymarketStockValue;
         _unsupportedAssetErrorValue = unsupportedAssetErrorValue;
     }
 
@@ -43,8 +43,14 @@ public sealed class GetPolymarketStockError : ApiError
     private static GetPolymarketStockError AsRateLimitError(RateLimitError value) =>
         new(default, default, Optional<RateLimitError>.Some(value), default, default, default);
 
-    private static GetPolymarketStockError AsResponse422Getpolymarketstock1(Response422Getpolymarketstock1 value) =>
-        new(default, default, default, Optional<Response422Getpolymarketstock1>.Some(value), default, default);
+    private static GetPolymarketStockError AsResponse422GetpolymarketstockGetPolymarketStock(Response422GetpolymarketstockGetPolymarketStock value) =>
+        new(
+            default,
+            default,
+            default,
+            Optional<Response422GetpolymarketstockGetPolymarketStock>.Some(value),
+            default,
+            default);
 
     private static GetPolymarketStockError AsUnsupportedAssetError(UnsupportedAssetError value) =>
         new(default, default, default, default, Optional<UnsupportedAssetError>.Some(value), default);
@@ -61,8 +67,8 @@ public sealed class GetPolymarketStockError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getpolymarketstock1([NotNullWhen(true)] out Response422Getpolymarketstock1? value) =>
-        _response422Getpolymarketstock1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetpolymarketstockGetPolymarketStock([NotNullWhen(true)] out Response422GetpolymarketstockGetPolymarketStock? value) =>
+        _response422GetpolymarketstockGetPolymarketStockValue.TryGetValue(out value);
 
     public bool TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value) =>
         _unsupportedAssetErrorValue.TryGetValue(out value);
@@ -70,7 +76,7 @@ public sealed class GetPolymarketStockError : ApiError
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getpolymarketstock1, TResult> onResponse422Getpolymarketstock1,
+        Func<Response422GetpolymarketstockGetPolymarketStock, TResult> onResponse422GetpolymarketstockGetPolymarketStock,
         Func<UnsupportedAssetError, TResult> onUnsupportedAssetError,
         Func<RawError, TResult> otherwise) =>
         this switch
@@ -80,9 +86,9 @@ public sealed class GetPolymarketStockError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getpolymarketstock1(
-                out var response422Getpolymarketstock1Value) => onResponse422Getpolymarketstock1(
-                response422Getpolymarketstock1Value),
+            _ when TryGetResponse422GetpolymarketstockGetPolymarketStock(
+                out var response422GetpolymarketstockGetPolymarketStockValue) => onResponse422GetpolymarketstockGetPolymarketStock(
+                response422GetpolymarketstockGetPolymarketStockValue),
             _ when TryGetUnsupportedAssetError(out var unsupportedAssetErrorValue) => onUnsupportedAssetError(
                 unsupportedAssetErrorValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
@@ -92,7 +98,7 @@ public sealed class GetPolymarketStockError : ApiError
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getpolymarketstock1> onResponse422Getpolymarketstock1,
+        Action<Response422GetpolymarketstockGetPolymarketStock> onResponse422GetpolymarketstockGetPolymarketStock,
         Action<UnsupportedAssetError> onUnsupportedAssetError,
         Action<RawError> otherwise)
     {
@@ -100,9 +106,9 @@ public sealed class GetPolymarketStockError : ApiError
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getpolymarketstock1(
-            out var response422Getpolymarketstock1Value)) onResponse422Getpolymarketstock1(
-            response422Getpolymarketstock1Value);
+        else if (TryGetResponse422GetpolymarketstockGetPolymarketStock(
+            out var response422GetpolymarketstockGetPolymarketStockValue)) onResponse422GetpolymarketstockGetPolymarketStock(
+            response422GetpolymarketstockGetPolymarketStockValue);
         else if (TryGetUnsupportedAssetError(out var unsupportedAssetErrorValue)) onUnsupportedAssetError(
             unsupportedAssetErrorValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
@@ -115,7 +121,8 @@ public sealed class GetPolymarketStockError : ApiError
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
             404 => response.Json<UnsupportedAssetError>().As(AsUnsupportedAssetError),
-            422 => response.Json<Response422Getpolymarketstock1>().As(AsResponse422Getpolymarketstock1),
+            422 => response.Json<Response422GetpolymarketstockGetPolymarketStock>().As(
+                AsResponse422GetpolymarketstockGetPolymarketStock),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

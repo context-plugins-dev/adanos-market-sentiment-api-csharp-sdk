@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -13,20 +14,28 @@ public record StockExplanationResponse
     /// Stock ticker symbol
     /// </summary>
     [JsonPropertyName("ticker")]
-    public required string Ticker { get; init; }
+    public required string Ticker
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Company name
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("company_name")]
-    public CompanyName2? CompanyName { get; init; }
+    public CompanyNameStockExplanationResponse? CompanyName { get; init; }
 
     /// <summary>
     /// AI-generated explanation of why this stock is trending
     /// </summary>
     [JsonPropertyName("explanation")]
-    public required string Explanation { get; init; }
+    public required string Explanation
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Whether the explanation was served from cache
@@ -38,7 +47,11 @@ public record StockExplanationResponse
     /// Timezone-aware UTC ISO timestamp when explanation was generated
     /// </summary>
     [JsonPropertyName("generated_at")]
-    public required string GeneratedAt { get; init; }
+    public required string GeneratedAt
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// LLM model used for generation

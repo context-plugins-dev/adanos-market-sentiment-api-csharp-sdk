@@ -19,20 +19,20 @@ public sealed class GetTrendingSectorsError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Gettrendingsectors1> _response422Gettrendingsectors1Value;
+    private readonly Optional<Response422GettrendingsectorsGetTrendingSectors> _response422GettrendingsectorsGetTrendingSectorsValue;
 
     private GetTrendingSectorsError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<JsonElement> jsonElementValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Gettrendingsectors1> response422Gettrendingsectors1Value,
+        Optional<Response422GettrendingsectorsGetTrendingSectors> response422GettrendingsectorsGetTrendingSectorsValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _jsonElementValue = jsonElementValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Gettrendingsectors1Value = response422Gettrendingsectors1Value;
+        _response422GettrendingsectorsGetTrendingSectorsValue = response422GettrendingsectorsGetTrendingSectorsValue;
     }
 
     private static GetTrendingSectorsError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -47,8 +47,14 @@ public sealed class GetTrendingSectorsError : ApiError
     private static GetTrendingSectorsError AsRateLimitError(RateLimitError value) =>
         new(default, default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetTrendingSectorsError AsResponse422Gettrendingsectors1(Response422Gettrendingsectors1 value) =>
-        new(default, default, default, default, Optional<Response422Gettrendingsectors1>.Some(value), default);
+    private static GetTrendingSectorsError AsResponse422GettrendingsectorsGetTrendingSectors(Response422GettrendingsectorsGetTrendingSectors value) =>
+        new(
+            default,
+            default,
+            default,
+            default,
+            Optional<Response422GettrendingsectorsGetTrendingSectors>.Some(value),
+            default);
 
     private static GetTrendingSectorsError AsFallback(RawError value) =>
         new(default, default, default, default, default, Optional<RawError>.Some(value));
@@ -64,14 +70,14 @@ public sealed class GetTrendingSectorsError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Gettrendingsectors1([NotNullWhen(true)] out Response422Gettrendingsectors1? value) =>
-        _response422Gettrendingsectors1Value.TryGetValue(out value);
+    public bool TryGetResponse422GettrendingsectorsGetTrendingSectors([NotNullWhen(true)] out Response422GettrendingsectorsGetTrendingSectors? value) =>
+        _response422GettrendingsectorsGetTrendingSectorsValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<JsonElement, TResult> onJsonElement,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Gettrendingsectors1, TResult> onResponse422Gettrendingsectors1,
+        Func<Response422GettrendingsectorsGetTrendingSectors, TResult> onResponse422GettrendingsectorsGetTrendingSectors,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -81,9 +87,9 @@ public sealed class GetTrendingSectorsError : ApiError
                 historicalLimitErrorValue),
             _ when TryGetJsonElement(out var jsonElementValue) => onJsonElement(jsonElementValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Gettrendingsectors1(
-                out var response422Gettrendingsectors1Value) => onResponse422Gettrendingsectors1(
-                response422Gettrendingsectors1Value),
+            _ when TryGetResponse422GettrendingsectorsGetTrendingSectors(
+                out var response422GettrendingsectorsGetTrendingSectorsValue) => onResponse422GettrendingsectorsGetTrendingSectors(
+                response422GettrendingsectorsGetTrendingSectorsValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetTrendingSectorsError)} holds no value.")
         };
@@ -92,7 +98,7 @@ public sealed class GetTrendingSectorsError : ApiError
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<JsonElement> onJsonElement,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Gettrendingsectors1> onResponse422Gettrendingsectors1,
+        Action<Response422GettrendingsectorsGetTrendingSectors> onResponse422GettrendingsectorsGetTrendingSectors,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
@@ -100,9 +106,9 @@ public sealed class GetTrendingSectorsError : ApiError
             historicalLimitErrorValue);
         else if (TryGetJsonElement(out var jsonElementValue)) onJsonElement(jsonElementValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Gettrendingsectors1(
-            out var response422Gettrendingsectors1Value)) onResponse422Gettrendingsectors1(
-            response422Gettrendingsectors1Value);
+        else if (TryGetResponse422GettrendingsectorsGetTrendingSectors(
+            out var response422GettrendingsectorsGetTrendingSectorsValue)) onResponse422GettrendingsectorsGetTrendingSectors(
+            response422GettrendingsectorsGetTrendingSectorsValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetTrendingSectorsError)} holds no value.");
     }
@@ -113,7 +119,8 @@ public sealed class GetTrendingSectorsError : ApiError
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
             404 => response.Json<JsonElement>().As(AsJsonElement),
-            422 => response.Json<Response422Gettrendingsectors1>().As(AsResponse422Gettrendingsectors1),
+            422 => response.Json<Response422GettrendingsectorsGetTrendingSectors>().As(
+                AsResponse422GettrendingsectorsGetTrendingSectors),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

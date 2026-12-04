@@ -18,20 +18,21 @@ public sealed class ComparePolymarketStocksError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Comparepolymarketstocks1> _response422Comparepolymarketstocks1Value;
+    private readonly Optional<Response422ComparepolymarketstocksComparePolymarketStocks> _response422ComparepolymarketstocksComparePolymarketStocksValue;
 
     private ComparePolymarketStocksError(Optional<CompareLimitError> compareLimitErrorValue,
         Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Comparepolymarketstocks1> response422Comparepolymarketstocks1Value,
+        Optional<Response422ComparepolymarketstocksComparePolymarketStocks> response422ComparepolymarketstocksComparePolymarketStocksValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _compareLimitErrorValue = compareLimitErrorValue;
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Comparepolymarketstocks1Value = response422Comparepolymarketstocks1Value;
+        _response422ComparepolymarketstocksComparePolymarketStocksValue =
+            response422ComparepolymarketstocksComparePolymarketStocksValue;
     }
 
     private static ComparePolymarketStocksError AsCompareLimitError(CompareLimitError value) =>
@@ -46,8 +47,14 @@ public sealed class ComparePolymarketStocksError : ApiError
     private static ComparePolymarketStocksError AsRateLimitError(RateLimitError value) =>
         new(default, default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static ComparePolymarketStocksError AsResponse422Comparepolymarketstocks1(Response422Comparepolymarketstocks1 value) =>
-        new(default, default, default, default, Optional<Response422Comparepolymarketstocks1>.Some(value), default);
+    private static ComparePolymarketStocksError AsResponse422ComparepolymarketstocksComparePolymarketStocks(Response422ComparepolymarketstocksComparePolymarketStocks value) =>
+        new(
+            default,
+            default,
+            default,
+            default,
+            Optional<Response422ComparepolymarketstocksComparePolymarketStocks>.Some(value),
+            default);
 
     private static ComparePolymarketStocksError AsFallback(RawError value) =>
         new(default, default, default, default, default, Optional<RawError>.Some(value));
@@ -64,14 +71,14 @@ public sealed class ComparePolymarketStocksError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Comparepolymarketstocks1([NotNullWhen(true)] out Response422Comparepolymarketstocks1? value) =>
-        _response422Comparepolymarketstocks1Value.TryGetValue(out value);
+    public bool TryGetResponse422ComparepolymarketstocksComparePolymarketStocks([NotNullWhen(true)] out Response422ComparepolymarketstocksComparePolymarketStocks? value) =>
+        _response422ComparepolymarketstocksComparePolymarketStocksValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<CompareLimitError, TResult> onCompareLimitError,
         Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Comparepolymarketstocks1, TResult> onResponse422Comparepolymarketstocks1,
+        Func<Response422ComparepolymarketstocksComparePolymarketStocks, TResult> onResponse422ComparepolymarketstocksComparePolymarketStocks,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -82,9 +89,9 @@ public sealed class ComparePolymarketStocksError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Comparepolymarketstocks1(
-                out var response422Comparepolymarketstocks1Value) => onResponse422Comparepolymarketstocks1(
-                response422Comparepolymarketstocks1Value),
+            _ when TryGetResponse422ComparepolymarketstocksComparePolymarketStocks(
+                out var response422ComparepolymarketstocksComparePolymarketStocksValue) => onResponse422ComparepolymarketstocksComparePolymarketStocks(
+                response422ComparepolymarketstocksComparePolymarketStocksValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(ComparePolymarketStocksError)} holds no value.")
         };
@@ -93,7 +100,7 @@ public sealed class ComparePolymarketStocksError : ApiError
         Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Comparepolymarketstocks1> onResponse422Comparepolymarketstocks1,
+        Action<Response422ComparepolymarketstocksComparePolymarketStocks> onResponse422ComparepolymarketstocksComparePolymarketStocks,
         Action<RawError> otherwise)
     {
         if (TryGetCompareLimitError(out var compareLimitErrorValue)) onCompareLimitError(compareLimitErrorValue);
@@ -102,9 +109,9 @@ public sealed class ComparePolymarketStocksError : ApiError
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Comparepolymarketstocks1(
-            out var response422Comparepolymarketstocks1Value)) onResponse422Comparepolymarketstocks1(
-            response422Comparepolymarketstocks1Value);
+        else if (TryGetResponse422ComparepolymarketstocksComparePolymarketStocks(
+            out var response422ComparepolymarketstocksComparePolymarketStocksValue)) onResponse422ComparepolymarketstocksComparePolymarketStocks(
+            response422ComparepolymarketstocksComparePolymarketStocksValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(ComparePolymarketStocksError)} holds no value.");
     }
@@ -115,7 +122,8 @@ public sealed class ComparePolymarketStocksError : ApiError
             400 => response.Json<CompareLimitError>().As(AsCompareLimitError),
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
-            422 => response.Json<Response422Comparepolymarketstocks1>().As(AsResponse422Comparepolymarketstocks1),
+            422 => response.Json<Response422ComparepolymarketstocksComparePolymarketStocks>().As(
+                AsResponse422ComparepolymarketstocksComparePolymarketStocks),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

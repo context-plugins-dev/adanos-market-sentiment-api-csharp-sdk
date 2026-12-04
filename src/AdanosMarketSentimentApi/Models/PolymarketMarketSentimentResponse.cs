@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using AdanosMarketSentimentApi.Core.Extensions;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation.Attributes;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -15,14 +17,18 @@ public record PolymarketMarketSentimentResponse
     /// Service-wide Polymarket heat score relative to the service's trailing 90-day baseline. Around 50 = normal activity, higher values = hotter-than-usual Polymarket activity.
     /// </summary>
     [JsonPropertyName("buzz_score")]
-    public required BuzzScore8 BuzzScore { get; init; }
+    public required BuzzScorePolymarketMarketSentimentResponse BuzzScore
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Flow momentum over the current 3 UTC days vs previous 3 UTC days using trades, volume, market breadth and liquidity; not price movement. Null when the selected window has no measurable Polymarket heat. For <c>from</c>/<c>to</c>, anchors at <c>to</c> (or now when <c>to</c> is today).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trend")]
-    public Trend5? Trend { get; init; }
+    public TrendPolymarketMarketSentimentResponse? Trend { get; init; }
 
     /// <summary>
     /// Service-wide trade count in the selected period
@@ -50,7 +56,7 @@ public record PolymarketMarketSentimentResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("unique_traders")]
-    public UniqueTraders4? UniqueTraders { get; init; }
+    public UniqueTradersPolymarketMarketSentimentResponse? UniqueTraders { get; init; }
 
     /// <summary>
     /// Windowed aggregated liquidity signal in USD over the selected period
@@ -71,7 +77,7 @@ public record PolymarketMarketSentimentResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore8? SentimentScore { get; init; }
+    public SentimentScorePolymarketMarketSentimentResponse? SentimentScore { get; init; }
 
     /// <summary>
     /// Deprecated. Outcome-aware bullish market count retained for v1 compatibility; prefer bullish_pct with trade_count and market_count for public analysis.
@@ -126,4 +132,56 @@ public record PolymarketMarketSentimentResponse
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PolymarketMarketSentimentResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return BuzzScore.ValueEquals(other.BuzzScore)
+            && Trend.ValueEquals(other.Trend)
+            && TradeCount.ValueEquals(other.TradeCount)
+            && MarketCount.ValueEquals(other.MarketCount)
+            && CurrentMarketCount.ValueEquals(other.CurrentMarketCount)
+            && UniqueTraders.ValueEquals(other.UniqueTraders)
+            && TotalLiquidity.ValueEquals(other.TotalLiquidity)
+            && ActiveTickers.ValueEquals(other.ActiveTickers)
+            && SentimentScore.ValueEquals(other.SentimentScore)
+            && PositiveCount.ValueEquals(other.PositiveCount)
+            && NegativeCount.ValueEquals(other.NegativeCount)
+            && NeutralCount.ValueEquals(other.NeutralCount)
+            && BullishPct.ValueEquals(other.BullishPct)
+            && BearishPct.ValueEquals(other.BearishPct)
+            && TrendHistory.ValueEquals(other.TrendHistory)
+            && Drivers.ValueEquals(other.Drivers)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(BuzzScore);
+        hash.AddValue(Trend);
+        hash.AddValue(TradeCount);
+        hash.AddValue(MarketCount);
+        hash.AddValue(CurrentMarketCount);
+        hash.AddValue(UniqueTraders);
+        hash.AddValue(TotalLiquidity);
+        hash.AddValue(ActiveTickers);
+        hash.AddValue(SentimentScore);
+        hash.AddValue(PositiveCount);
+        hash.AddValue(NegativeCount);
+        hash.AddValue(NeutralCount);
+        hash.AddValue(BullishPct);
+        hash.AddValue(BearishPct);
+        hash.AddValue(TrendHistory);
+        hash.AddValue(Drivers);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

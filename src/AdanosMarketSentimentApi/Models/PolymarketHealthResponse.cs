@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation.Attributes;
@@ -14,19 +15,31 @@ public record PolymarketHealthResponse
     /// Current health status
     /// </summary>
     [JsonPropertyName("status")]
-    public required string Status { get; init; }
+    public required string Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Service identifier
     /// </summary>
     [JsonPropertyName("service")]
-    public required string Service { get; init; }
+    public required string Service
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// API version
     /// </summary>
     [JsonPropertyName("version")]
-    public required string Version { get; init; }
+    public required string Version
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Mentions observed in the most recent scrape cycle; returns 0 when scrape telemetry is unavailable.

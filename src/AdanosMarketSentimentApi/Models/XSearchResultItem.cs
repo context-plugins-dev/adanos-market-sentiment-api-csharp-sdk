@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using AdanosMarketSentimentApi.Core.Extensions;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
 
@@ -14,20 +16,28 @@ public record XSearchResultItem
     /// Stock ticker symbol
     /// </summary>
     [JsonPropertyName("ticker")]
-    public required string Ticker { get; init; }
+    public required string Ticker
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Company name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Asset type (Stock, ETF, etc.)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("type")]
-    public Type2? Type { get; init; }
+    public TypeNewsSearchResultItem? Type { get; init; }
 
     /// <summary>
     /// Stock exchange
@@ -61,8 +71,48 @@ public record XSearchResultItem
     /// Last-7-days X summary for this asset
     /// </summary>
     [JsonPropertyName("summary")]
-    public required XSearchSummary2 Summary { get; init; }
+    public required XSearchSummaryXSearchResultItem Summary
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(XSearchResultItem? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Ticker.ValueEquals(other.Ticker)
+            && Name.ValueEquals(other.Name)
+            && Type.ValueEquals(other.Type)
+            && Exchange.ValueEquals(other.Exchange)
+            && Sector.ValueEquals(other.Sector)
+            && Country.ValueEquals(other.Country)
+            && Aliases.ValueEquals(other.Aliases)
+            && Summary.ValueEquals(other.Summary)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Ticker);
+        hash.AddValue(Name);
+        hash.AddValue(Type);
+        hash.AddValue(Exchange);
+        hash.AddValue(Sector);
+        hash.AddValue(Country);
+        hash.AddValue(Aliases);
+        hash.AddValue(Summary);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

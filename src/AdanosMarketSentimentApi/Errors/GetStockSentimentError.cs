@@ -16,21 +16,21 @@ public sealed class GetStockSentimentError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getstocksentiment1> _response422Getstocksentiment1Value;
+    private readonly Optional<Response422GetstocksentimentGetStockSentiment> _response422GetstocksentimentGetStockSentimentValue;
 
     private readonly Optional<UnsupportedAssetError> _unsupportedAssetErrorValue;
 
     private GetStockSentimentError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getstocksentiment1> response422Getstocksentiment1Value,
+        Optional<Response422GetstocksentimentGetStockSentiment> response422GetstocksentimentGetStockSentimentValue,
         Optional<UnsupportedAssetError> unsupportedAssetErrorValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getstocksentiment1Value = response422Getstocksentiment1Value;
+        _response422GetstocksentimentGetStockSentimentValue = response422GetstocksentimentGetStockSentimentValue;
         _unsupportedAssetErrorValue = unsupportedAssetErrorValue;
     }
 
@@ -43,8 +43,14 @@ public sealed class GetStockSentimentError : ApiError
     private static GetStockSentimentError AsRateLimitError(RateLimitError value) =>
         new(default, default, Optional<RateLimitError>.Some(value), default, default, default);
 
-    private static GetStockSentimentError AsResponse422Getstocksentiment1(Response422Getstocksentiment1 value) =>
-        new(default, default, default, Optional<Response422Getstocksentiment1>.Some(value), default, default);
+    private static GetStockSentimentError AsResponse422GetstocksentimentGetStockSentiment(Response422GetstocksentimentGetStockSentiment value) =>
+        new(
+            default,
+            default,
+            default,
+            Optional<Response422GetstocksentimentGetStockSentiment>.Some(value),
+            default,
+            default);
 
     private static GetStockSentimentError AsUnsupportedAssetError(UnsupportedAssetError value) =>
         new(default, default, default, default, Optional<UnsupportedAssetError>.Some(value), default);
@@ -61,8 +67,8 @@ public sealed class GetStockSentimentError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getstocksentiment1([NotNullWhen(true)] out Response422Getstocksentiment1? value) =>
-        _response422Getstocksentiment1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetstocksentimentGetStockSentiment([NotNullWhen(true)] out Response422GetstocksentimentGetStockSentiment? value) =>
+        _response422GetstocksentimentGetStockSentimentValue.TryGetValue(out value);
 
     public bool TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value) =>
         _unsupportedAssetErrorValue.TryGetValue(out value);
@@ -70,7 +76,7 @@ public sealed class GetStockSentimentError : ApiError
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getstocksentiment1, TResult> onResponse422Getstocksentiment1,
+        Func<Response422GetstocksentimentGetStockSentiment, TResult> onResponse422GetstocksentimentGetStockSentiment,
         Func<UnsupportedAssetError, TResult> onUnsupportedAssetError,
         Func<RawError, TResult> otherwise) =>
         this switch
@@ -80,9 +86,9 @@ public sealed class GetStockSentimentError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getstocksentiment1(
-                out var response422Getstocksentiment1Value) => onResponse422Getstocksentiment1(
-                response422Getstocksentiment1Value),
+            _ when TryGetResponse422GetstocksentimentGetStockSentiment(
+                out var response422GetstocksentimentGetStockSentimentValue) => onResponse422GetstocksentimentGetStockSentiment(
+                response422GetstocksentimentGetStockSentimentValue),
             _ when TryGetUnsupportedAssetError(out var unsupportedAssetErrorValue) => onUnsupportedAssetError(
                 unsupportedAssetErrorValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
@@ -92,7 +98,7 @@ public sealed class GetStockSentimentError : ApiError
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getstocksentiment1> onResponse422Getstocksentiment1,
+        Action<Response422GetstocksentimentGetStockSentiment> onResponse422GetstocksentimentGetStockSentiment,
         Action<UnsupportedAssetError> onUnsupportedAssetError,
         Action<RawError> otherwise)
     {
@@ -100,9 +106,9 @@ public sealed class GetStockSentimentError : ApiError
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getstocksentiment1(
-            out var response422Getstocksentiment1Value)) onResponse422Getstocksentiment1(
-            response422Getstocksentiment1Value);
+        else if (TryGetResponse422GetstocksentimentGetStockSentiment(
+            out var response422GetstocksentimentGetStockSentimentValue)) onResponse422GetstocksentimentGetStockSentiment(
+            response422GetstocksentimentGetStockSentimentValue);
         else if (TryGetUnsupportedAssetError(out var unsupportedAssetErrorValue)) onUnsupportedAssetError(
             unsupportedAssetErrorValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
@@ -115,7 +121,8 @@ public sealed class GetStockSentimentError : ApiError
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
             404 => response.Json<UnsupportedAssetError>().As(AsUnsupportedAssetError),
-            422 => response.Json<Response422Getstocksentiment1>().As(AsResponse422Getstocksentiment1),
+            422 => response.Json<Response422GetstocksentimentGetStockSentiment>().As(
+                AsResponse422GetstocksentimentGetStockSentiment),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

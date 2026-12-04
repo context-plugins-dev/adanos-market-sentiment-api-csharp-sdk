@@ -14,7 +14,11 @@ public record TopMention
     /// Clean Reddit paragraph around the detected ticker mention (up to 500 chars)
     /// </summary>
     [JsonPropertyName("text_snippet")]
-    public required string TextSnippet { get; init; }
+    public required string TextSnippet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Sentiment score (-1 to +1)
@@ -28,7 +32,11 @@ public record TopMention
     /// Sentiment label (positive/negative/neutral)
     /// </summary>
     [JsonPropertyName("sentiment_label")]
-    public required string SentimentLabel { get; init; }
+    public required string SentimentLabel
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Number of upvotes
@@ -40,7 +48,11 @@ public record TopMention
     /// Source subreddit
     /// </summary>
     [JsonPropertyName("subreddit")]
-    public required string Subreddit { get; init; }
+    public required string Subreddit
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// UTC timestamp of creation (ISO 8601)

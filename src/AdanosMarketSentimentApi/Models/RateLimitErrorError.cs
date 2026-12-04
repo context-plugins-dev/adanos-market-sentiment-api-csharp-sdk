@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 
@@ -12,7 +13,11 @@ public record RateLimitErrorError
     /// Structured rate-limit details
     /// </summary>
     [JsonPropertyName("detail")]
-    public required RateLimitErrorDetail2 Detail { get; init; }
+    public required RateLimitErrorDetailVariantUmschp Detail
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

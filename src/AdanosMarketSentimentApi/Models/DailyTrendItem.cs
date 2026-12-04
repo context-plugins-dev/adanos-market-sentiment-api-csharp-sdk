@@ -27,14 +27,14 @@ public record DailyTrendItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore1? SentimentScore { get; init; }
+    public SentimentScoreDailyTrendItem? SentimentScore { get; init; }
 
     /// <summary>
     /// Buzz score for this date (0-100); null until the day is aggregated, while the activity fields are already filled
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("buzz_score")]
-    public BuzzScore1? BuzzScore { get; init; }
+    public BuzzScoreDailyTrendItem? BuzzScore { get; init; }
 
     /// <summary>
     /// Bullish mention percentage for this date, calculated from positive sentiment-classified mentions

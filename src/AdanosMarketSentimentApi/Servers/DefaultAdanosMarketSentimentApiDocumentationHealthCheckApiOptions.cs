@@ -5,20 +5,12 @@ namespace AdanosMarketSentimentApi.Servers;
 public class DefaultAdanosMarketSentimentApiDocumentationHealthCheckApiOptions
 {
     public ProductionOptions Production { get; set; } = new();
-    public Environment2Options Environment2 { get; set; } = new();
 
     internal UrlTemplate Resolve(ServerEnvironment environment, string path) =>
-        environment.Match(
-            () => new UrlTemplate(Production.BaseUrl, path, []),
-            () => new UrlTemplate(Environment2.BaseUrl, path, []));
+        environment.Match(() => new UrlTemplate(Production.BaseUrl, path, []));
 
     public class ProductionOptions
     {
         public string BaseUrl { get; set; } = "https://api.adanos.com";
-    }
-
-    public class Environment2Options
-    {
-        public string BaseUrl { get; set; } = "https://api.adanos.org";
     }
 }

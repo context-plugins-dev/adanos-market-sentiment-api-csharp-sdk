@@ -15,7 +15,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 - **Query params (wire ← C#)**: `tickers` ← `Tickers`, `from` ← `From`, `to` ← `To`
 - **Returns**: `PolymarketCompareResponse`
 - **Error**: `ApiException<ComparePolymarketStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Comparepolymarketstocks1([NotNullWhen(true)] out Response422Comparepolymarketstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422ComparepolymarketstocksComparePolymarketStocks([NotNullWhen(true)] out Response422ComparepolymarketstocksComparePolymarketStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -27,7 +27,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 | `CompareLimitError` | `src/AdanosMarketSentimentApi/Models/CompareLimitError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Comparepolymarketstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Comparepolymarketstocks1.cs` |
+| `Response422ComparepolymarketstocksComparePolymarketStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422ComparepolymarketstocksComparePolymarketStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetPolymarketMarketSentiment
@@ -38,7 +38,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `PolymarketMarketSentimentResponse`
 - **Error**: `ApiException<GetPolymarketMarketSentimentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getpolymarketmarketsentiment1([NotNullWhen(true)] out Response422Getpolymarketmarketsentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetpolymarketmarketsentimentGetPolymarketMarketSentiment([NotNullWhen(true)] out Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -49,7 +49,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 | `GetPolymarketMarketSentimentError` | `src/AdanosMarketSentimentApi/Errors/GetPolymarketMarketSentimentError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getpolymarketmarketsentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getpolymarketmarketsentiment1.cs` |
+| `Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetpolymarketmarketsentimentGetPolymarketMarketSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetPolymarketStats
@@ -77,7 +77,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `PolymarketStockDetailResponse`
 - **Error**: `ApiException<GetPolymarketStockError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422Getpolymarketstock1([NotNullWhen(true)] out Response422Getpolymarketstock1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422GetpolymarketstockGetPolymarketStock([NotNullWhen(true)] out Response422GetpolymarketstockGetPolymarketStock? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -89,7 +89,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
 | `UnsupportedAssetError` | `src/AdanosMarketSentimentApi/Models/UnsupportedAssetError.cs` |
-| `Response422Getpolymarketstock1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getpolymarketstock1.cs` |
+| `Response422GetpolymarketstockGetPolymarketStock` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetpolymarketstockGetPolymarketStock.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetPolymarketStockRawMentions
@@ -101,7 +101,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `PolymarketRawMentionsResponse`
 - **Error**: `ApiException<GetPolymarketStockRawMentionsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422Getpolymarketstockrawmentions1([NotNullWhen(true)] out Response422Getpolymarketstockrawmentions1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions([NotNullWhen(true)] out Response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -113,7 +113,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
 | `UnsupportedAssetError` | `src/AdanosMarketSentimentApi/Models/UnsupportedAssetError.cs` |
-| `Response422Getpolymarketstockrawmentions1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getpolymarketstockrawmentions1.cs` |
+| `Response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetpolymarketstockrawmentionsGetPolymarketStockRawMentions.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetPolymarketTrendingCountries
@@ -124,7 +124,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `IReadOnlyList<PolymarketTrendingCountry>`
 - **Error**: `ApiException<GetPolymarketTrendingCountriesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getpolymarkettrendingcountries1([NotNullWhen(true)] out Response422Getpolymarkettrendingcountries1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries([NotNullWhen(true)] out Response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -135,7 +135,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 | `GetPolymarketTrendingCountriesError` | `src/AdanosMarketSentimentApi/Errors/GetPolymarketTrendingCountriesError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getpolymarkettrendingcountries1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getpolymarkettrendingcountries1.cs` |
+| `Response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetpolymarkettrendingcountriesGetPolymarketTrendingCountries.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetPolymarketTrendingSectors
@@ -146,7 +146,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `IReadOnlyList<PolymarketTrendingSector>`
 - **Error**: `ApiException<GetPolymarketTrendingSectorsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getpolymarkettrendingsectors1([NotNullWhen(true)] out Response422Getpolymarkettrendingsectors1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors([NotNullWhen(true)] out Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -157,7 +157,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 | `GetPolymarketTrendingSectorsError` | `src/AdanosMarketSentimentApi/Errors/GetPolymarketTrendingSectorsError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getpolymarkettrendingsectors1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getpolymarkettrendingsectors1.cs` |
+| `Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetpolymarkettrendingsectorsGetPolymarketTrendingSectors.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetPolymarketTrendingStocks
@@ -168,19 +168,19 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`, `type` ← `Type`
 - **Returns**: `IReadOnlyList<PolymarketTrendingStock>`
 - **Error**: `ApiException<GetPolymarketTrendingStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getpolymarkettrendingstocks1([NotNullWhen(true)] out Response422Getpolymarkettrendingstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetpolymarkettrendingstocksGetPolymarketTrendingStocks([NotNullWhen(true)] out Response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetPolymarketTrendingStocksRequest` | `src/AdanosMarketSentimentApi/Requests/PolymarketStocks/GetPolymarketTrendingStocksRequest.cs` |
 | `From` | `src/AdanosMarketSentimentApi/Models/AnyOf/From.cs` |
 | `To` | `src/AdanosMarketSentimentApi/Models/AnyOf/To.cs` |
-| `Type11` | `src/AdanosMarketSentimentApi/Models/AnyOf/Type11.cs` |
+| `TypeGetPolymarketTrendingStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/TypeGetPolymarketTrendingStocks.cs` |
 | `PolymarketTrendingStock` | `src/AdanosMarketSentimentApi/Models/PolymarketTrendingStock.cs` |
 | `GetPolymarketTrendingStocksError` | `src/AdanosMarketSentimentApi/Errors/GetPolymarketTrendingStocksError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getpolymarkettrendingstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getpolymarkettrendingstocks1.cs` |
+| `Response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetpolymarkettrendingstocksGetPolymarketTrendingStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### SearchPolymarketStocks
@@ -192,7 +192,7 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 - **Query params (wire ← C#)**: `q` ← `Q`, `limit` ← `Limit`
 - **Returns**: `PolymarketSearchResponse`
 - **Error**: `ApiException<SearchPolymarketStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422Searchpolymarketstocks1([NotNullWhen(true)] out Response422Searchpolymarketstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422SearchpolymarketstocksSearchPolymarketStocks([NotNullWhen(true)] out Response422SearchpolymarketstocksSearchPolymarketStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -200,6 +200,6 @@ Accessor: `client.PolymarketStocks` · Source: `src/AdanosMarketSentimentApi/Api
 | `PolymarketSearchResponse` | `src/AdanosMarketSentimentApi/Models/PolymarketSearchResponse.cs` |
 | `SearchPolymarketStocksError` | `src/AdanosMarketSentimentApi/Errors/SearchPolymarketStocksError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
-| `Response422Searchpolymarketstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Searchpolymarketstocks1.cs` |
+| `Response422SearchpolymarketstocksSearchPolymarketStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422SearchpolymarketstocksSearchPolymarketStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 

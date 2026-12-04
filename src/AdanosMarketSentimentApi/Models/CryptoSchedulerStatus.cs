@@ -20,7 +20,7 @@ public record CryptoSchedulerStatus
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("last_scrape")]
-    public LastScrape2? LastScrape { get; init; }
+    public LastScrapeCryptoSchedulerStatus? LastScrape { get; init; }
 
     /// <summary>
     /// Total scrapes
@@ -41,7 +41,7 @@ public record CryptoSchedulerStatus
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("success_rate")]
-    public SuccessRate1? SuccessRate { get; init; }
+    public SuccessRateCryptoSchedulerStatus? SuccessRate { get; init; }
 
     /// <summary>
     /// Timed-out collection attempts since the last successful reset.
@@ -55,7 +55,7 @@ public record CryptoSchedulerStatus
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("note")]
-    public Note2? Note { get; init; }
+    public NoteCryptoSchedulerStatus? Note { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

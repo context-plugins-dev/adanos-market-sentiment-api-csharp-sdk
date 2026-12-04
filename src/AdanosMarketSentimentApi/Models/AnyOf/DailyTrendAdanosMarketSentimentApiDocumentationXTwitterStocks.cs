@@ -55,6 +55,43 @@ public record DailyTrendAdanosMarketSentimentApiDocumentationXTwitterStocks
         else throw new InvalidOperationException(
             $"{nameof(DailyTrendAdanosMarketSentimentApiDocumentationXTwitterStocks)} holds no value.");
     }
+
+    public virtual bool Equals(DailyTrendAdanosMarketSentimentApiDocumentationXTwitterStocks? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetListOfXDailyTrendItem(out var value) => other.TryGetListOfXDailyTrendItem(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetListOfXDailyTrendItem(out var listOfXDailyTrendItemValue))
+        {
+            hash.Add(0);
+            hash.AddValue(listOfXDailyTrendItemValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(1);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class DailyTrendAdanosMarketSentimentApiDocumentationXTwitterStocksConverter : JsonConverter<DailyTrendAdanosMarketSentimentApiDocumentationXTwitterStocks>

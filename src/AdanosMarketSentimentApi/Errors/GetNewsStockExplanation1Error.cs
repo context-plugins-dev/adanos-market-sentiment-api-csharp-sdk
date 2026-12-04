@@ -19,20 +19,21 @@ public sealed class GetNewsStockExplanation1Error : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getnewsstockexplanation1> _response422Getnewsstockexplanation1Value;
+    private readonly Optional<Response422GetnewsstockexplanationGetNewsStockExplanation> _response422GetnewsstockexplanationGetNewsStockExplanationValue;
 
     private GetNewsStockExplanation1Error(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<JsonElement> jsonElementValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getnewsstockexplanation1> response422Getnewsstockexplanation1Value,
+        Optional<Response422GetnewsstockexplanationGetNewsStockExplanation> response422GetnewsstockexplanationGetNewsStockExplanationValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _jsonElementValue = jsonElementValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getnewsstockexplanation1Value = response422Getnewsstockexplanation1Value;
+        _response422GetnewsstockexplanationGetNewsStockExplanationValue =
+            response422GetnewsstockexplanationGetNewsStockExplanationValue;
     }
 
     private static GetNewsStockExplanation1Error AsErrorResponseModel(ErrorResponseModel value) =>
@@ -47,8 +48,14 @@ public sealed class GetNewsStockExplanation1Error : ApiError
     private static GetNewsStockExplanation1Error AsRateLimitError(RateLimitError value) =>
         new(default, default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetNewsStockExplanation1Error AsResponse422Getnewsstockexplanation1(Response422Getnewsstockexplanation1 value) =>
-        new(default, default, default, default, Optional<Response422Getnewsstockexplanation1>.Some(value), default);
+    private static GetNewsStockExplanation1Error AsResponse422GetnewsstockexplanationGetNewsStockExplanation(Response422GetnewsstockexplanationGetNewsStockExplanation value) =>
+        new(
+            default,
+            default,
+            default,
+            default,
+            Optional<Response422GetnewsstockexplanationGetNewsStockExplanation>.Some(value),
+            default);
 
     private static GetNewsStockExplanation1Error AsFallback(RawError value) =>
         new(default, default, default, default, default, Optional<RawError>.Some(value));
@@ -64,14 +71,14 @@ public sealed class GetNewsStockExplanation1Error : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getnewsstockexplanation1([NotNullWhen(true)] out Response422Getnewsstockexplanation1? value) =>
-        _response422Getnewsstockexplanation1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetnewsstockexplanationGetNewsStockExplanation([NotNullWhen(true)] out Response422GetnewsstockexplanationGetNewsStockExplanation? value) =>
+        _response422GetnewsstockexplanationGetNewsStockExplanationValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<JsonElement, TResult> onJsonElement,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getnewsstockexplanation1, TResult> onResponse422Getnewsstockexplanation1,
+        Func<Response422GetnewsstockexplanationGetNewsStockExplanation, TResult> onResponse422GetnewsstockexplanationGetNewsStockExplanation,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -81,9 +88,9 @@ public sealed class GetNewsStockExplanation1Error : ApiError
                 historicalLimitErrorValue),
             _ when TryGetJsonElement(out var jsonElementValue) => onJsonElement(jsonElementValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getnewsstockexplanation1(
-                out var response422Getnewsstockexplanation1Value) => onResponse422Getnewsstockexplanation1(
-                response422Getnewsstockexplanation1Value),
+            _ when TryGetResponse422GetnewsstockexplanationGetNewsStockExplanation(
+                out var response422GetnewsstockexplanationGetNewsStockExplanationValue) => onResponse422GetnewsstockexplanationGetNewsStockExplanation(
+                response422GetnewsstockexplanationGetNewsStockExplanationValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetNewsStockExplanation1Error)} holds no value.")
         };
@@ -92,7 +99,7 @@ public sealed class GetNewsStockExplanation1Error : ApiError
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<JsonElement> onJsonElement,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getnewsstockexplanation1> onResponse422Getnewsstockexplanation1,
+        Action<Response422GetnewsstockexplanationGetNewsStockExplanation> onResponse422GetnewsstockexplanationGetNewsStockExplanation,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
@@ -100,9 +107,9 @@ public sealed class GetNewsStockExplanation1Error : ApiError
             historicalLimitErrorValue);
         else if (TryGetJsonElement(out var jsonElementValue)) onJsonElement(jsonElementValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getnewsstockexplanation1(
-            out var response422Getnewsstockexplanation1Value)) onResponse422Getnewsstockexplanation1(
-            response422Getnewsstockexplanation1Value);
+        else if (TryGetResponse422GetnewsstockexplanationGetNewsStockExplanation(
+            out var response422GetnewsstockexplanationGetNewsStockExplanationValue)) onResponse422GetnewsstockexplanationGetNewsStockExplanation(
+            response422GetnewsstockexplanationGetNewsStockExplanationValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetNewsStockExplanation1Error)} holds no value.");
     }
@@ -112,7 +119,8 @@ public sealed class GetNewsStockExplanation1Error : ApiError
         {
             401 or 404 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
-            422 => response.Json<Response422Getnewsstockexplanation1>().As(AsResponse422Getnewsstockexplanation1),
+            422 => response.Json<Response422GetnewsstockexplanationGetNewsStockExplanation>().As(
+                AsResponse422GetnewsstockexplanationGetNewsStockExplanation),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             503 => response.Json<JsonElement>().As(AsJsonElement),
             _ => response.RawBody().As(AsFallback)

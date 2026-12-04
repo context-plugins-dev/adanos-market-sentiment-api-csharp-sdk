@@ -34,7 +34,7 @@ public sealed class NewsStocks
     /// Compare stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsCompareResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompareNewsStocksError"/> when the server returns an error response.</exception>
@@ -67,7 +67,7 @@ public sealed class NewsStocks
     /// Compare stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsCompareResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class NewsStocks
     /// Market sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsMarketSentimentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsMarketSentimentError"/> when the server returns an error response.</exception>
@@ -143,7 +143,7 @@ public sealed class NewsStocks
     /// Market Sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsMarketSentimentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsMarketSentimentAdanosMarketSentimentApiDocumentationNewsStocksApiError"/> when the server returns an error response.</exception>
@@ -187,7 +187,7 @@ public sealed class NewsStocks
     /// <summary>
     /// Dataset statistics
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsStatsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsStatsError"/> when the server returns an error response.</exception>
@@ -220,7 +220,7 @@ public sealed class NewsStocks
     /// AI explanation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StockExplanationResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsStockExplanationError"/> when the server returns an error response.</exception>
@@ -255,7 +255,7 @@ public sealed class NewsStocks
     /// AI explanation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StockExplanationResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsStockExplanation1Error"/> when the server returns an error response.</exception>
@@ -289,7 +289,7 @@ public sealed class NewsStocks
     /// Raw mentions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsRawMentionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsStockMentionsError"/> when the server returns an error response.</exception>
@@ -336,7 +336,7 @@ public sealed class NewsStocks
     /// Raw Mentions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsRawMentionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsStockMentionsAdanosMarketSentimentApiDocumentationNewsStocksApiError"/> when the server returns an error response.</exception>
@@ -382,7 +382,7 @@ public sealed class NewsStocks
     /// Stock sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsStockSentiment"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsStockSentimentError"/> when the server returns an error response.</exception>
@@ -424,7 +424,7 @@ public sealed class NewsStocks
     /// Stock Sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsStockSentiment"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsStockSentimentAdanosMarketSentimentApiDocumentationNewsStocksApiError"/> when the server returns an error response.</exception>
@@ -470,7 +470,7 @@ public sealed class NewsStocks
     /// Trending countries
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsTrendingCountry"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsTrendingCountriesError"/> when the server returns an error response.</exception>
@@ -514,7 +514,7 @@ public sealed class NewsStocks
     /// Trending countries
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsTrendingCountry"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsTrendingCountriesAdanosMarketSentimentApiDocumentationNewsStocksApiError"/> when the server returns an error response.</exception>
@@ -559,7 +559,7 @@ public sealed class NewsStocks
     /// Trending sectors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsTrendingSector"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsTrendingSectorsError"/> when the server returns an error response.</exception>
@@ -603,7 +603,7 @@ public sealed class NewsStocks
     /// Trending sectors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsTrendingSector"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsTrendingSectorsAdanosMarketSentimentApiDocumentationNewsStocksApiError"/> when the server returns an error response.</exception>
@@ -648,7 +648,7 @@ public sealed class NewsStocks
     /// Trending stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsTrendingStock"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsTrendingStocksError"/> when the server returns an error response.</exception>
@@ -693,7 +693,7 @@ public sealed class NewsStocks
     /// Trending stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="NewsTrendingStock"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetNewsTrendingStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError"/> when the server returns an error response.</exception>
@@ -739,7 +739,7 @@ public sealed class NewsStocks
     /// Search stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsSearchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchNewsStocksError"/> when the server returns an error response.</exception>
@@ -766,7 +766,7 @@ public sealed class NewsStocks
     /// Search stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="NewsSearchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchNewsStocks1Error"/> when the server returns an error response.</exception>

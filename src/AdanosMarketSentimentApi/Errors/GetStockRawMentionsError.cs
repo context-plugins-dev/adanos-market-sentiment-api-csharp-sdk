@@ -16,18 +16,19 @@ public sealed class GetStockRawMentionsError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getstockrawmentions1> _response422Getstockrawmentions1Value;
+    private readonly Optional<Response422GetstockrawmentionsGetStockRawMentions> _response422GetstockrawmentionsGetStockRawMentionsValue;
 
     private GetStockRawMentionsError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getstockrawmentions1> response422Getstockrawmentions1Value,
+        Optional<Response422GetstockrawmentionsGetStockRawMentions> response422GetstockrawmentionsGetStockRawMentionsValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getstockrawmentions1Value = response422Getstockrawmentions1Value;
+        _response422GetstockrawmentionsGetStockRawMentionsValue =
+            response422GetstockrawmentionsGetStockRawMentionsValue;
     }
 
     private static GetStockRawMentionsError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -39,8 +40,13 @@ public sealed class GetStockRawMentionsError : ApiError
     private static GetStockRawMentionsError AsRateLimitError(RateLimitError value) =>
         new(default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetStockRawMentionsError AsResponse422Getstockrawmentions1(Response422Getstockrawmentions1 value) =>
-        new(default, default, default, Optional<Response422Getstockrawmentions1>.Some(value), default);
+    private static GetStockRawMentionsError AsResponse422GetstockrawmentionsGetStockRawMentions(Response422GetstockrawmentionsGetStockRawMentions value) =>
+        new(
+            default,
+            default,
+            default,
+            Optional<Response422GetstockrawmentionsGetStockRawMentions>.Some(value),
+            default);
 
     private static GetStockRawMentionsError AsFallback(RawError value) =>
         new(default, default, default, default, Optional<RawError>.Some(value));
@@ -54,13 +60,13 @@ public sealed class GetStockRawMentionsError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getstockrawmentions1([NotNullWhen(true)] out Response422Getstockrawmentions1? value) =>
-        _response422Getstockrawmentions1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetstockrawmentionsGetStockRawMentions([NotNullWhen(true)] out Response422GetstockrawmentionsGetStockRawMentions? value) =>
+        _response422GetstockrawmentionsGetStockRawMentionsValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getstockrawmentions1, TResult> onResponse422Getstockrawmentions1,
+        Func<Response422GetstockrawmentionsGetStockRawMentions, TResult> onResponse422GetstockrawmentionsGetStockRawMentions,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -69,9 +75,9 @@ public sealed class GetStockRawMentionsError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getstockrawmentions1(
-                out var response422Getstockrawmentions1Value) => onResponse422Getstockrawmentions1(
-                response422Getstockrawmentions1Value),
+            _ when TryGetResponse422GetstockrawmentionsGetStockRawMentions(
+                out var response422GetstockrawmentionsGetStockRawMentionsValue) => onResponse422GetstockrawmentionsGetStockRawMentions(
+                response422GetstockrawmentionsGetStockRawMentionsValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetStockRawMentionsError)} holds no value.")
         };
@@ -79,16 +85,16 @@ public sealed class GetStockRawMentionsError : ApiError
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getstockrawmentions1> onResponse422Getstockrawmentions1,
+        Action<Response422GetstockrawmentionsGetStockRawMentions> onResponse422GetstockrawmentionsGetStockRawMentions,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getstockrawmentions1(
-            out var response422Getstockrawmentions1Value)) onResponse422Getstockrawmentions1(
-            response422Getstockrawmentions1Value);
+        else if (TryGetResponse422GetstockrawmentionsGetStockRawMentions(
+            out var response422GetstockrawmentionsGetStockRawMentionsValue)) onResponse422GetstockrawmentionsGetStockRawMentions(
+            response422GetstockrawmentionsGetStockRawMentionsValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetStockRawMentionsError)} holds no value.");
     }
@@ -98,7 +104,8 @@ public sealed class GetStockRawMentionsError : ApiError
         {
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
-            422 => response.Json<Response422Getstockrawmentions1>().As(AsResponse422Getstockrawmentions1),
+            422 => response.Json<Response422GetstockrawmentionsGetStockRawMentions>().As(
+                AsResponse422GetstockrawmentionsGetStockRawMentions),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

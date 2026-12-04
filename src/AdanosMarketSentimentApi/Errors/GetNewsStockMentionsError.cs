@@ -16,21 +16,22 @@ public sealed class GetNewsStockMentionsError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getnewsstockmentions1> _response422Getnewsstockmentions1Value;
+    private readonly Optional<Response422GetnewsstockmentionsGetNewsStockMentions> _response422GetnewsstockmentionsGetNewsStockMentionsValue;
 
     private readonly Optional<UnsupportedAssetError> _unsupportedAssetErrorValue;
 
     private GetNewsStockMentionsError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getnewsstockmentions1> response422Getnewsstockmentions1Value,
+        Optional<Response422GetnewsstockmentionsGetNewsStockMentions> response422GetnewsstockmentionsGetNewsStockMentionsValue,
         Optional<UnsupportedAssetError> unsupportedAssetErrorValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getnewsstockmentions1Value = response422Getnewsstockmentions1Value;
+        _response422GetnewsstockmentionsGetNewsStockMentionsValue =
+            response422GetnewsstockmentionsGetNewsStockMentionsValue;
         _unsupportedAssetErrorValue = unsupportedAssetErrorValue;
     }
 
@@ -43,8 +44,14 @@ public sealed class GetNewsStockMentionsError : ApiError
     private static GetNewsStockMentionsError AsRateLimitError(RateLimitError value) =>
         new(default, default, Optional<RateLimitError>.Some(value), default, default, default);
 
-    private static GetNewsStockMentionsError AsResponse422Getnewsstockmentions1(Response422Getnewsstockmentions1 value) =>
-        new(default, default, default, Optional<Response422Getnewsstockmentions1>.Some(value), default, default);
+    private static GetNewsStockMentionsError AsResponse422GetnewsstockmentionsGetNewsStockMentions(Response422GetnewsstockmentionsGetNewsStockMentions value) =>
+        new(
+            default,
+            default,
+            default,
+            Optional<Response422GetnewsstockmentionsGetNewsStockMentions>.Some(value),
+            default,
+            default);
 
     private static GetNewsStockMentionsError AsUnsupportedAssetError(UnsupportedAssetError value) =>
         new(default, default, default, default, Optional<UnsupportedAssetError>.Some(value), default);
@@ -61,8 +68,8 @@ public sealed class GetNewsStockMentionsError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getnewsstockmentions1([NotNullWhen(true)] out Response422Getnewsstockmentions1? value) =>
-        _response422Getnewsstockmentions1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetnewsstockmentionsGetNewsStockMentions([NotNullWhen(true)] out Response422GetnewsstockmentionsGetNewsStockMentions? value) =>
+        _response422GetnewsstockmentionsGetNewsStockMentionsValue.TryGetValue(out value);
 
     public bool TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value) =>
         _unsupportedAssetErrorValue.TryGetValue(out value);
@@ -70,7 +77,7 @@ public sealed class GetNewsStockMentionsError : ApiError
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getnewsstockmentions1, TResult> onResponse422Getnewsstockmentions1,
+        Func<Response422GetnewsstockmentionsGetNewsStockMentions, TResult> onResponse422GetnewsstockmentionsGetNewsStockMentions,
         Func<UnsupportedAssetError, TResult> onUnsupportedAssetError,
         Func<RawError, TResult> otherwise) =>
         this switch
@@ -80,9 +87,9 @@ public sealed class GetNewsStockMentionsError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getnewsstockmentions1(
-                out var response422Getnewsstockmentions1Value) => onResponse422Getnewsstockmentions1(
-                response422Getnewsstockmentions1Value),
+            _ when TryGetResponse422GetnewsstockmentionsGetNewsStockMentions(
+                out var response422GetnewsstockmentionsGetNewsStockMentionsValue) => onResponse422GetnewsstockmentionsGetNewsStockMentions(
+                response422GetnewsstockmentionsGetNewsStockMentionsValue),
             _ when TryGetUnsupportedAssetError(out var unsupportedAssetErrorValue) => onUnsupportedAssetError(
                 unsupportedAssetErrorValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
@@ -92,7 +99,7 @@ public sealed class GetNewsStockMentionsError : ApiError
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getnewsstockmentions1> onResponse422Getnewsstockmentions1,
+        Action<Response422GetnewsstockmentionsGetNewsStockMentions> onResponse422GetnewsstockmentionsGetNewsStockMentions,
         Action<UnsupportedAssetError> onUnsupportedAssetError,
         Action<RawError> otherwise)
     {
@@ -100,9 +107,9 @@ public sealed class GetNewsStockMentionsError : ApiError
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getnewsstockmentions1(
-            out var response422Getnewsstockmentions1Value)) onResponse422Getnewsstockmentions1(
-            response422Getnewsstockmentions1Value);
+        else if (TryGetResponse422GetnewsstockmentionsGetNewsStockMentions(
+            out var response422GetnewsstockmentionsGetNewsStockMentionsValue)) onResponse422GetnewsstockmentionsGetNewsStockMentions(
+            response422GetnewsstockmentionsGetNewsStockMentionsValue);
         else if (TryGetUnsupportedAssetError(out var unsupportedAssetErrorValue)) onUnsupportedAssetError(
             unsupportedAssetErrorValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
@@ -115,7 +122,8 @@ public sealed class GetNewsStockMentionsError : ApiError
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
             404 => response.Json<UnsupportedAssetError>().As(AsUnsupportedAssetError),
-            422 => response.Json<Response422Getnewsstockmentions1>().As(AsResponse422Getnewsstockmentions1),
+            422 => response.Json<Response422GetnewsstockmentionsGetNewsStockMentions>().As(
+                AsResponse422GetnewsstockmentionsGetNewsStockMentions),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

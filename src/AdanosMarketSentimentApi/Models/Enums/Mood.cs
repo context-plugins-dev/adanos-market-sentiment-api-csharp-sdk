@@ -8,7 +8,7 @@ namespace AdanosMarketSentimentApi.Models.Enums;
 /// Current compact Polymarket interpretation for this ticker
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Mood>))]
-public sealed record Mood : OpenStringEnum<Mood>
+public sealed class Mood : OpenStringEnum<Mood>
 {
     private Mood(string value) : base(value)
     {

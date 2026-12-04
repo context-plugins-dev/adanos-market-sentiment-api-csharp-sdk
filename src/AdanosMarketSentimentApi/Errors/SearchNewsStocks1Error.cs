@@ -14,16 +14,16 @@ public sealed class SearchNewsStocks1Error : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Searchnewsstocks1> _response422Searchnewsstocks1Value;
+    private readonly Optional<Response422SearchnewsstocksSearchNewsStocks> _response422SearchnewsstocksSearchNewsStocksValue;
 
     private SearchNewsStocks1Error(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Searchnewsstocks1> response422Searchnewsstocks1Value,
+        Optional<Response422SearchnewsstocksSearchNewsStocks> response422SearchnewsstocksSearchNewsStocksValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Searchnewsstocks1Value = response422Searchnewsstocks1Value;
+        _response422SearchnewsstocksSearchNewsStocksValue = response422SearchnewsstocksSearchNewsStocksValue;
     }
 
     private static SearchNewsStocks1Error AsErrorResponseModel(ErrorResponseModel value) =>
@@ -32,8 +32,8 @@ public sealed class SearchNewsStocks1Error : ApiError
     private static SearchNewsStocks1Error AsRateLimitError(RateLimitError value) =>
         new(default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static SearchNewsStocks1Error AsResponse422Searchnewsstocks1(Response422Searchnewsstocks1 value) =>
-        new(default, default, Optional<Response422Searchnewsstocks1>.Some(value), default);
+    private static SearchNewsStocks1Error AsResponse422SearchnewsstocksSearchNewsStocks(Response422SearchnewsstocksSearchNewsStocks value) =>
+        new(default, default, Optional<Response422SearchnewsstocksSearchNewsStocks>.Some(value), default);
 
     private static SearchNewsStocks1Error AsFallback(RawError value) =>
         new(default, default, default, Optional<RawError>.Some(value));
@@ -44,35 +44,35 @@ public sealed class SearchNewsStocks1Error : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Searchnewsstocks1([NotNullWhen(true)] out Response422Searchnewsstocks1? value) =>
-        _response422Searchnewsstocks1Value.TryGetValue(out value);
+    public bool TryGetResponse422SearchnewsstocksSearchNewsStocks([NotNullWhen(true)] out Response422SearchnewsstocksSearchNewsStocks? value) =>
+        _response422SearchnewsstocksSearchNewsStocksValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Searchnewsstocks1, TResult> onResponse422Searchnewsstocks1,
+        Func<Response422SearchnewsstocksSearchNewsStocks, TResult> onResponse422SearchnewsstocksSearchNewsStocks,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
             _ when TryGetErrorResponseModel(out var errorResponseModelValue) => onErrorResponseModel(
                 errorResponseModelValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Searchnewsstocks1(
-                out var response422Searchnewsstocks1Value) => onResponse422Searchnewsstocks1(
-                response422Searchnewsstocks1Value),
+            _ when TryGetResponse422SearchnewsstocksSearchNewsStocks(
+                out var response422SearchnewsstocksSearchNewsStocksValue) => onResponse422SearchnewsstocksSearchNewsStocks(
+                response422SearchnewsstocksSearchNewsStocksValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(SearchNewsStocks1Error)} holds no value.")
         };
 
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Searchnewsstocks1> onResponse422Searchnewsstocks1,
+        Action<Response422SearchnewsstocksSearchNewsStocks> onResponse422SearchnewsstocksSearchNewsStocks,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Searchnewsstocks1(
-            out var response422Searchnewsstocks1Value)) onResponse422Searchnewsstocks1(
-            response422Searchnewsstocks1Value);
+        else if (TryGetResponse422SearchnewsstocksSearchNewsStocks(
+            out var response422SearchnewsstocksSearchNewsStocksValue)) onResponse422SearchnewsstocksSearchNewsStocks(
+            response422SearchnewsstocksSearchNewsStocksValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(SearchNewsStocks1Error)} holds no value.");
     }
@@ -81,7 +81,8 @@ public sealed class SearchNewsStocks1Error : ApiError
         response.StatusCode switch
         {
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
-            422 => response.Json<Response422Searchnewsstocks1>().As(AsResponse422Searchnewsstocks1),
+            422 => response.Json<Response422SearchnewsstocksSearchNewsStocks>().As(
+                AsResponse422SearchnewsstocksSearchNewsStocks),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using AdanosMarketSentimentApi.Core.Extensions;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation.Attributes;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -16,26 +18,38 @@ public record PolymarketTrendingStock
     /// Instrument Graph key: the company key for a stock (AAPL, BNY), the product key for an ETF (EWG)
     /// </summary>
     [JsonPropertyName("ticker")]
-    public required string Ticker { get; init; }
+    public required string Ticker
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Instrument Graph company name; the product name for an ETF
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("company_name")]
-    public CompanyName1? CompanyName { get; init; }
+    public CompanyNamePolymarketStockDetailResponse? CompanyName { get; init; }
 
     /// <summary>
     /// Polymarket activity/flow discovery score (0-100); not directional sentiment
     /// </summary>
     [JsonPropertyName("buzz_score")]
-    public required BuzzScore6 BuzzScore { get; init; }
+    public required BuzzScorePolymarketTrendingStock BuzzScore
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Flow momentum over the current 3 UTC days vs previous 3 UTC days using trades, volume, market breadth and liquidity; not price movement. For <c>from</c>/<c>to</c>, anchors at <c>to</c> (or now when <c>to</c> is today).
     /// </summary>
     [JsonPropertyName("trend")]
-    public required Trend3 Trend { get; init; }
+    public required TrendVariantRntajf Trend
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trade count in selected period
@@ -70,7 +84,7 @@ public record PolymarketTrendingStock
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore6? SentimentScore { get; init; }
+    public SentimentScorePolymarketTrendingStock? SentimentScore { get; init; }
 
     /// <summary>
     /// Outcome-aware bullish market percentage
@@ -104,4 +118,50 @@ public record PolymarketTrendingStock
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PolymarketTrendingStock? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Ticker.ValueEquals(other.Ticker)
+            && CompanyName.ValueEquals(other.CompanyName)
+            && BuzzScore.ValueEquals(other.BuzzScore)
+            && Trend.ValueEquals(other.Trend)
+            && TradeCount.ValueEquals(other.TradeCount)
+            && MarketCount.ValueEquals(other.MarketCount)
+            && CurrentMarketCount.ValueEquals(other.CurrentMarketCount)
+            && UniqueTraders.ValueEquals(other.UniqueTraders)
+            && SentimentScore.ValueEquals(other.SentimentScore)
+            && BullishPct.ValueEquals(other.BullishPct)
+            && BearishPct.ValueEquals(other.BearishPct)
+            && TotalLiquidity.ValueEquals(other.TotalLiquidity)
+            && TrendHistory.ValueEquals(other.TrendHistory)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Ticker);
+        hash.AddValue(CompanyName);
+        hash.AddValue(BuzzScore);
+        hash.AddValue(Trend);
+        hash.AddValue(TradeCount);
+        hash.AddValue(MarketCount);
+        hash.AddValue(CurrentMarketCount);
+        hash.AddValue(UniqueTraders);
+        hash.AddValue(SentimentScore);
+        hash.AddValue(BullishPct);
+        hash.AddValue(BearishPct);
+        hash.AddValue(TotalLiquidity);
+        hash.AddValue(TrendHistory);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

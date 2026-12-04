@@ -8,7 +8,7 @@ namespace AdanosMarketSentimentApi.Models.Enums;
 /// Compact current market status derived from active, closed, accepting_orders and end_date
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<MarketStatus>))]
-public sealed record MarketStatus : OpenStringEnum<MarketStatus>
+public sealed class MarketStatus : OpenStringEnum<MarketStatus>
 {
     private MarketStatus(string value) : base(value)
     {

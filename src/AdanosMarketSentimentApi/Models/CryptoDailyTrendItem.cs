@@ -27,28 +27,28 @@ public record CryptoDailyTrendItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore2? SentimentScore { get; init; }
+    public SentimentScoreCryptoDailyTrendItem? SentimentScore { get; init; }
 
     /// <summary>
     /// Buzz score for this date (0-100); null until the day is aggregated, while the activity fields are already filled
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("buzz_score")]
-    public BuzzScore2? BuzzScore { get; init; }
+    public BuzzScoreCryptoDailyTrendItem? BuzzScore { get; init; }
 
     /// <summary>
     /// Bullish mention percentage for the day, calculated from positive sentiment-classified mentions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bullish_pct")]
-    public BullishPct1? BullishPct { get; init; }
+    public BullishPctCryptoDailyTrendItem? BullishPct { get; init; }
 
     /// <summary>
     /// Bearish mention percentage for the day, calculated from negative sentiment-classified mentions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bearish_pct")]
-    public BearishPct1? BearishPct { get; init; }
+    public BearishPctCryptoDailyTrendItem? BearishPct { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

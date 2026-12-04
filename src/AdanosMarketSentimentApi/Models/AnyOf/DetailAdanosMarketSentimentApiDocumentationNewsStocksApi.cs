@@ -76,6 +76,51 @@ public record DetailAdanosMarketSentimentApiDocumentationNewsStocksApi
         else throw new InvalidOperationException(
             $"{nameof(DetailAdanosMarketSentimentApiDocumentationNewsStocksApi)} holds no value.");
     }
+
+    public virtual bool Equals(DetailAdanosMarketSentimentApiDocumentationNewsStocksApi? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetInvalidSearchParametersErrorDetail(
+                out var value) => other.TryGetInvalidSearchParametersErrorDetail(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetString(out var value) => other.TryGetString(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetInvalidSearchParametersErrorDetail(out var invalidSearchParametersErrorDetailValue))
+        {
+            hash.Add(0);
+            hash.AddValue(invalidSearchParametersErrorDetailValue);
+        }
+        else if (TryGetString(out var stringValue))
+        {
+            hash.Add(1);
+            hash.AddValue(stringValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class DetailAdanosMarketSentimentApiDocumentationNewsStocksApiConverter : JsonConverter<DetailAdanosMarketSentimentApiDocumentationNewsStocksApi>

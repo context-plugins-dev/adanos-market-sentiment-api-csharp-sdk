@@ -33,7 +33,7 @@ public sealed class PolymarketStocks
     /// Compare stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PolymarketCompareResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ComparePolymarketStocksError"/> when the server returns an error response.</exception>
@@ -66,7 +66,7 @@ public sealed class PolymarketStocks
     /// Market sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PolymarketMarketSentimentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPolymarketMarketSentimentError"/> when the server returns an error response.</exception>
@@ -105,7 +105,7 @@ public sealed class PolymarketStocks
     /// <summary>
     /// Dataset statistics
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PolymarketStatsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPolymarketStatsError"/> when the server returns an error response.</exception>
@@ -140,7 +140,7 @@ public sealed class PolymarketStocks
     /// Stock sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PolymarketStockDetailResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPolymarketStockError"/> when the server returns an error response.</exception>
@@ -194,7 +194,7 @@ public sealed class PolymarketStocks
     /// Raw mentions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PolymarketRawMentionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPolymarketStockRawMentionsError"/> when the server returns an error response.</exception>
@@ -244,7 +244,7 @@ public sealed class PolymarketStocks
     /// Trending countries
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PolymarketTrendingCountry"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPolymarketTrendingCountriesError"/> when the server returns an error response.</exception>
@@ -285,7 +285,7 @@ public sealed class PolymarketStocks
     /// Trending sectors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PolymarketTrendingSector"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPolymarketTrendingSectorsError"/> when the server returns an error response.</exception>
@@ -326,7 +326,7 @@ public sealed class PolymarketStocks
     /// Trending stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="PolymarketTrendingStock"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPolymarketTrendingStocksError"/> when the server returns an error response.</exception>
@@ -367,7 +367,7 @@ public sealed class PolymarketStocks
     /// Search stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PolymarketSearchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchPolymarketStocksError"/> when the server returns an error response.</exception>

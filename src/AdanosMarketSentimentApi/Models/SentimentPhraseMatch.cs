@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 
@@ -12,7 +13,11 @@ public record SentimentPhraseMatch
     /// Matched finance phrase
     /// </summary>
     [JsonPropertyName("phrase")]
-    public required string Phrase { get; init; }
+    public required string Phrase
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Internal phrase sentiment score

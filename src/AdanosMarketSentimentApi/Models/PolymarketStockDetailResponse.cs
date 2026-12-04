@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -13,14 +14,18 @@ public record PolymarketStockDetailResponse
     /// Instrument Graph key: the company key for a stock (AAPL, BNY), the product key for an ETF (EWG)
     /// </summary>
     [JsonPropertyName("ticker")]
-    public required string Ticker { get; init; }
+    public required string Ticker
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Instrument Graph company name; the product name for an ETF
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("company_name")]
-    public CompanyName1? CompanyName { get; init; }
+    public CompanyNamePolymarketStockDetailResponse? CompanyName { get; init; }
 
     /// <summary>
     /// Legacy v1 data-availability flag. <c>true</c> means this service has qualifying data for this asset/window. <c>false</c> means the asset is supported, but this service has no qualifying data for the requested window. Planned for removal in v2.
@@ -40,7 +45,7 @@ public record PolymarketStockDetailResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trend")]
-    public Trend11? Trend { get; init; }
+    public TrendPolymarketStockDetailResponse? Trend { get; init; }
 
     /// <summary>
     /// Analysis period in days
@@ -82,7 +87,7 @@ public record PolymarketStockDetailResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore1? SentimentScore { get; init; }
+    public SentimentScorePolymarketStockDetailResponse? SentimentScore { get; init; }
 
     /// <summary>
     /// Deprecated. Outcome-aware bullish market count retained for v1 compatibility; prefer bullish_pct with trade_count and market_count for public analysis.

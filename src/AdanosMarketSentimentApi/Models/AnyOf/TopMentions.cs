@@ -53,6 +53,43 @@ public record TopMentions
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(TopMentions)} holds no value.");
     }
+
+    public virtual bool Equals(TopMentions? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetListOfNewsTopMention(out var value) => other.TryGetListOfNewsTopMention(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetListOfNewsTopMention(out var listOfNewsTopMentionValue))
+        {
+            hash.Add(0);
+            hash.AddValue(listOfNewsTopMentionValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(1);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class TopMentionsConverter : JsonConverter<TopMentions>

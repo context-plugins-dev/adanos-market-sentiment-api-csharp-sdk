@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -13,7 +14,11 @@ public record CryptoTokenSentiment
     /// Token symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Token name
@@ -96,7 +101,7 @@ public record CryptoTokenSentiment
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trend")]
-    public Trend2AdanosFinanceSentimentApi? Trend { get; init; }
+    public TrendNewsSearchSummary? Trend { get; init; }
 
     /// <summary>
     /// Bullish mention percentage

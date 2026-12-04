@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
@@ -15,7 +16,11 @@ public record XRawMentionItem
     /// Tweet identifier
     /// </summary>
     [JsonPropertyName("tweet_id")]
-    public required string TweetId { get; init; }
+    public required string TweetId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Public X/Twitter username, if scraped
@@ -29,7 +34,11 @@ public record XRawMentionItem
     /// </summary>
     [JsonPropertyName("text_snippet")]
     [MaxLength(280)]
-    public required string TextSnippet { get; init; }
+    public required string TextSnippet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Tweet creation time in UTC (ISO 8601) when available
@@ -77,7 +86,7 @@ public record XRawMentionItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore3? SentimentScore { get; init; }
+    public SentimentScoreXRawMentionItem? SentimentScore { get; init; }
 
     /// <summary>
     /// Sentiment label (positive/negative/neutral)

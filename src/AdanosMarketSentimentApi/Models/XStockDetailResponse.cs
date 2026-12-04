@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -13,7 +14,11 @@ public record XStockDetailResponse
     /// Stock ticker symbol
     /// </summary>
     [JsonPropertyName("ticker")]
-    public required string Ticker { get; init; }
+    public required string Ticker
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Company name
@@ -34,7 +39,7 @@ public record XStockDetailResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("buzz_score")]
-    public BuzzScore6? BuzzScore { get; init; }
+    public BuzzScoreXStockDetailResponse? BuzzScore { get; init; }
 
     /// <summary>
     /// Total tweet mentions within the selected period
@@ -76,7 +81,7 @@ public record XStockDetailResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("total_upvotes")]
-    public TotalUpvotes1? TotalUpvotes { get; init; }
+    public TotalUpvotesXStockDetailResponse? TotalUpvotes { get; init; }
 
     /// <summary>
     /// Number of unique tweets (distinct tweet_id)
@@ -90,7 +95,7 @@ public record XStockDetailResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trend")]
-    public Trend11? Trend { get; init; }
+    public TrendXStockDetailResponse? Trend { get; init; }
 
     /// <summary>
     /// Percentage of bullish tweet mentions

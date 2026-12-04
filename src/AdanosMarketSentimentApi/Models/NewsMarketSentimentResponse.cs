@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using AdanosMarketSentimentApi.Core.Extensions;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation.Attributes;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -15,14 +17,18 @@ public record NewsMarketSentimentResponse
     /// Service-wide News heat score relative to the service's trailing 90-day baseline. Around 50 = normal coverage heat, higher values = hotter-than-usual coverage.
     /// </summary>
     [JsonPropertyName("buzz_score")]
-    public required BuzzScore6 BuzzScore { get; init; }
+    public required BuzzScoreNewsMarketSentimentResponse BuzzScore
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions/articles and source breadth; not price movement. For <c>from</c>/<c>to</c>, anchors at <c>to</c> (or now when <c>to</c> is today).
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trend")]
-    public Trend2AdanosFinanceSentimentApi? Trend { get; init; }
+    public TrendNewsSearchSummary? Trend { get; init; }
 
     /// <summary>
     /// News mentions across the selected period
@@ -57,7 +63,7 @@ public record NewsMarketSentimentResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore7? SentimentScore { get; init; }
+    public SentimentScoreNewsMarketSentimentResponse? SentimentScore { get; init; }
 
     /// <summary>
     /// Deprecated. Prefer bullish_pct with mentions for public analysis; retained for v1 compatibility.
@@ -112,4 +118,52 @@ public record NewsMarketSentimentResponse
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(NewsMarketSentimentResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return BuzzScore.ValueEquals(other.BuzzScore)
+            && Trend.ValueEquals(other.Trend)
+            && Mentions.ValueEquals(other.Mentions)
+            && UniqueArticles.ValueEquals(other.UniqueArticles)
+            && SourceCount.ValueEquals(other.SourceCount)
+            && ActiveTickers.ValueEquals(other.ActiveTickers)
+            && SentimentScore.ValueEquals(other.SentimentScore)
+            && PositiveCount.ValueEquals(other.PositiveCount)
+            && NegativeCount.ValueEquals(other.NegativeCount)
+            && NeutralCount.ValueEquals(other.NeutralCount)
+            && BullishPct.ValueEquals(other.BullishPct)
+            && BearishPct.ValueEquals(other.BearishPct)
+            && TrendHistory.ValueEquals(other.TrendHistory)
+            && Drivers.ValueEquals(other.Drivers)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(BuzzScore);
+        hash.AddValue(Trend);
+        hash.AddValue(Mentions);
+        hash.AddValue(UniqueArticles);
+        hash.AddValue(SourceCount);
+        hash.AddValue(ActiveTickers);
+        hash.AddValue(SentimentScore);
+        hash.AddValue(PositiveCount);
+        hash.AddValue(NegativeCount);
+        hash.AddValue(NeutralCount);
+        hash.AddValue(BullishPct);
+        hash.AddValue(BearishPct);
+        hash.AddValue(TrendHistory);
+        hash.AddValue(Drivers);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

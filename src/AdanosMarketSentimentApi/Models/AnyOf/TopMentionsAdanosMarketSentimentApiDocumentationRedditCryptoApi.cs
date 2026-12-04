@@ -55,6 +55,43 @@ public record TopMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApi
         else throw new InvalidOperationException(
             $"{nameof(TopMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApi)} holds no value.");
     }
+
+    public virtual bool Equals(TopMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApi? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetListOfCryptoTopMention(out var value) => other.TryGetListOfCryptoTopMention(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetListOfCryptoTopMention(out var listOfCryptoTopMentionValue))
+        {
+            hash.Add(0);
+            hash.AddValue(listOfCryptoTopMentionValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(1);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class TopMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApiConverter : JsonConverter<TopMentionsAdanosMarketSentimentApiDocumentationRedditCryptoApi>

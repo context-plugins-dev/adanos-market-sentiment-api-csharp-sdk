@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -13,19 +14,31 @@ public record XHealthResponse
     /// Current health status (healthy/unhealthy)
     /// </summary>
     [JsonPropertyName("status")]
-    public required string Status { get; init; }
+    public required string Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Service identifier
     /// </summary>
     [JsonPropertyName("service")]
-    public required string Service { get; init; }
+    public required string Service
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Current API version
     /// </summary>
     [JsonPropertyName("version")]
-    public required string Version { get; init; }
+    public required string Version
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Mentions observed in the most recent scrape cycle; returns 0 when scrape telemetry is unavailable.
@@ -44,14 +57,14 @@ public record XHealthResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("scheduler")]
-    public Scheduler3? Scheduler { get; init; }
+    public SchedulerXHealthResponse? Scheduler { get; init; }
 
     /// <summary>
     /// Error message if unhealthy
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("error")]
-    public Error1? Error { get; init; }
+    public ErrorHealthResponse? Error { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

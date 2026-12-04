@@ -42,7 +42,11 @@ public record CryptoRawMentionItem
     /// Stored mention snippet (truncated at ingestion time)
     /// </summary>
     [JsonPropertyName("text_snippet")]
-    public required string TextSnippet { get; init; }
+    public required string TextSnippet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// UTC timestamp of creation (ISO 8601)
@@ -61,14 +65,14 @@ public record CryptoRawMentionItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore3? SentimentScore { get; init; }
+    public SentimentScoreCryptoRawMentionItem? SentimentScore { get; init; }
 
     /// <summary>
     /// Sentiment label (positive/negative/neutral)
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_label")]
-    public SentimentLabelAdanosMarketSentimentApiDocumentationNewsStocksApi? SentimentLabel { get; init; }
+    public SentimentLabelCryptoRawMentionItem? SentimentLabel { get; init; }
 
     /// <summary>
     /// Whether symbol context was inherited from the parent thread instead of directly mentioned

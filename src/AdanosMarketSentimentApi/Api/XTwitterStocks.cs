@@ -33,7 +33,7 @@ public sealed class XTwitterStocks
     /// Compare stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="XCompareResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompareXStocksError"/> when the server returns an error response.</exception>
@@ -66,7 +66,7 @@ public sealed class XTwitterStocks
     /// Market sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="XMarketSentimentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetXMarketSentimentError"/> when the server returns an error response.</exception>
@@ -104,7 +104,7 @@ public sealed class XTwitterStocks
     /// <summary>
     /// Dataset statistics
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="XStatsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetXStatsError"/> when the server returns an error response.</exception>
@@ -137,7 +137,7 @@ public sealed class XTwitterStocks
     /// AI explanation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StockExplanationResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetXStockExplanationError"/> when the server returns an error response.</exception>
@@ -171,7 +171,7 @@ public sealed class XTwitterStocks
     /// Raw mentions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="XRawMentionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetXStockRawMentionsError"/> when the server returns an error response.</exception>
@@ -216,7 +216,7 @@ public sealed class XTwitterStocks
     /// Stock sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="XStockDetailResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetXStockSentimentError"/> when the server returns an error response.</exception>
@@ -257,7 +257,7 @@ public sealed class XTwitterStocks
     /// Trending countries
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="XTrendingCountry"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetXTrendingCountriesError"/> when the server returns an error response.</exception>
@@ -298,7 +298,7 @@ public sealed class XTwitterStocks
     /// Trending sectors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="XTrendingSector"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetXTrendingSectorsError"/> when the server returns an error response.</exception>
@@ -339,7 +339,7 @@ public sealed class XTwitterStocks
     /// Trending stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="XTrendingStock"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetXTrendingStocksError"/> when the server returns an error response.</exception>
@@ -380,7 +380,7 @@ public sealed class XTwitterStocks
     /// Search stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="XSearchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchXStocksError"/> when the server returns an error response.</exception>

@@ -10,7 +10,7 @@ public record Response422Getnewstrendingsectors
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("detail")]
-    public InvalidPeriodErrorDetail1? Detail { get; init; }
+    public InvalidPeriodErrorDetailVariantLnrlwc? Detail { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using AdanosMarketSentimentApi.Core.Extensions;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
 using AdanosMarketSentimentApi.Models.Enums;
@@ -16,13 +18,21 @@ public record XTrendingSector
     /// Aggregated Buzz Score (0-100) from X mentions
     /// </summary>
     [JsonPropertyName("buzz_score")]
-    public required BuzzScore BuzzScore { get; init; }
+    public required BuzzScore BuzzScore
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Activity momentum over the current 3 UTC days vs previous 3 UTC days using mentions, likes and author breadth; not price movement. For <c>from</c>/<c>to</c>, anchors at <c>to</c> (or now when <c>to</c> is today).
     /// </summary>
     [JsonPropertyName("trend")]
-    public required Trend2 Trend { get; init; }
+    public required TrendVariantOqwhuq Trend
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Total tweet mentions
@@ -47,21 +57,21 @@ public record XTrendingSector
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore5? SentimentScore { get; init; }
+    public SentimentScoreXTrendingSector? SentimentScore { get; init; }
 
     /// <summary>
     /// Percentage of bullish mentions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bullish_pct")]
-    public BullishPct1? BullishPct { get; init; }
+    public BullishPctXTrendingSector? BullishPct { get; init; }
 
     /// <summary>
     /// Percentage of bearish mentions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bearish_pct")]
-    public BearishPct1? BearishPct { get; init; }
+    public BearishPctXTrendingSector? BearishPct { get; init; }
 
     /// <summary>
     /// Total likes across all mentions
@@ -74,21 +84,77 @@ public record XTrendingSector
     /// Daily dimension buzz scores (oldest to newest). Length follows the resolved period, with a minimum of 7 values. Every slot describes only its UTC calendar day. The live final value describes today so far and can differ from period buzz_score. Closed historical windows end at <c>to</c>. Historical author breadth is rebuilt from daily author_distribution where available and may conservatively approximate exact cross-ticker author de-duplication.
     /// </summary>
     [JsonPropertyName("trend_history")]
-    public required IReadOnlyList<double> TrendHistory { get; init; }
+    public required IReadOnlyList<double> TrendHistory
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Top 5 tickers by mention count in this dimension
     /// </summary>
     [JsonPropertyName("top_tickers")]
     [MaxLength(5)]
-    public required IReadOnlyList<string> TopTickers { get; init; }
+    public required IReadOnlyList<string> TopTickers
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Industry sector name
     /// </summary>
     [JsonPropertyName("sector")]
-    public required string Sector { get; init; }
+    public required string Sector
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(XTrendingSector? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return BuzzScore.ValueEquals(other.BuzzScore)
+            && Trend.ValueEquals(other.Trend)
+            && Mentions.ValueEquals(other.Mentions)
+            && UniqueTickers.ValueEquals(other.UniqueTickers)
+            && UniqueAuthors.ValueEquals(other.UniqueAuthors)
+            && SentimentScore.ValueEquals(other.SentimentScore)
+            && BullishPct.ValueEquals(other.BullishPct)
+            && BearishPct.ValueEquals(other.BearishPct)
+            && TotalUpvotes.ValueEquals(other.TotalUpvotes)
+            && TrendHistory.ValueEquals(other.TrendHistory)
+            && TopTickers.ValueEquals(other.TopTickers)
+            && Sector.ValueEquals(other.Sector)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(BuzzScore);
+        hash.AddValue(Trend);
+        hash.AddValue(Mentions);
+        hash.AddValue(UniqueTickers);
+        hash.AddValue(UniqueAuthors);
+        hash.AddValue(SentimentScore);
+        hash.AddValue(BullishPct);
+        hash.AddValue(BearishPct);
+        hash.AddValue(TotalUpvotes);
+        hash.AddValue(TrendHistory);
+        hash.AddValue(TopTickers);
+        hash.AddValue(Sector);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

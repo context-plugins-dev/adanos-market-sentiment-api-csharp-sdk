@@ -15,7 +15,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `tickers` ← `Tickers`, `from` ← `From`, `to` ← `To`
 - **Returns**: `CompareResponse`
 - **Error**: `ApiException<CompareStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Comparestocks1([NotNullWhen(true)] out Response422Comparestocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422ComparestocksCompareStocks([NotNullWhen(true)] out Response422ComparestocksCompareStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -27,7 +27,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `CompareLimitError` | `src/AdanosMarketSentimentApi/Models/CompareLimitError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Comparestocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Comparestocks1.cs` |
+| `Response422ComparestocksCompareStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422ComparestocksCompareStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetRedditMarketSentiment
@@ -38,7 +38,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `RedditMarketSentimentResponse`
 - **Error**: `ApiException<GetRedditMarketSentimentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getredditmarketsentiment1([NotNullWhen(true)] out Response422Getredditmarketsentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetredditmarketsentimentGetRedditMarketSentiment([NotNullWhen(true)] out Response422GetredditmarketsentimentGetRedditMarketSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -49,7 +49,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetRedditMarketSentimentError` | `src/AdanosMarketSentimentApi/Errors/GetRedditMarketSentimentError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getredditmarketsentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getredditmarketsentiment1.cs` |
+| `Response422GetredditmarketsentimentGetRedditMarketSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetredditmarketsentimentGetRedditMarketSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetStats
@@ -76,7 +76,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
   - required: `Ticker`
 - **Returns**: `StockExplanationResponse`
 - **Error**: `ApiException<GetStockExplanationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getstockexplanation1([NotNullWhen(true)] out Response422Getstockexplanation1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetJsonElement(out JsonElement value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetstockexplanationGetStockExplanation([NotNullWhen(true)] out Response422GetstockexplanationGetStockExplanation? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetJsonElement(out JsonElement value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -85,7 +85,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetStockExplanationError` | `src/AdanosMarketSentimentApi/Errors/GetStockExplanationError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getstockexplanation1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getstockexplanation1.cs` |
+| `Response422GetstockexplanationGetStockExplanation` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetstockexplanationGetStockExplanation.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetStockRawMentions
@@ -97,7 +97,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`, `include_inherited` ← `IncludeInherited`
 - **Returns**: `RedditRawMentionsResponse`
 - **Error**: `ApiException<GetStockRawMentionsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getstockrawmentions1([NotNullWhen(true)] out Response422Getstockrawmentions1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetstockrawmentionsGetStockRawMentions([NotNullWhen(true)] out Response422GetstockrawmentionsGetStockRawMentions? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -108,7 +108,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetStockRawMentionsError` | `src/AdanosMarketSentimentApi/Errors/GetStockRawMentionsError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getstockrawmentions1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getstockrawmentions1.cs` |
+| `Response422GetstockrawmentionsGetStockRawMentions` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetstockrawmentionsGetStockRawMentions.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetStockSentiment
@@ -120,7 +120,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `StockSentiment`
 - **Error**: `ApiException<GetStockSentimentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422Getstocksentiment1([NotNullWhen(true)] out Response422Getstocksentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422GetstocksentimentGetStockSentiment([NotNullWhen(true)] out Response422GetstocksentimentGetStockSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -132,7 +132,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
 | `UnsupportedAssetError` | `src/AdanosMarketSentimentApi/Models/UnsupportedAssetError.cs` |
-| `Response422Getstocksentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getstocksentiment1.cs` |
+| `Response422GetstocksentimentGetStockSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetstocksentimentGetStockSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetTrendingCountries
@@ -143,7 +143,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `IReadOnlyList<TrendingCountry>`
 - **Error**: `ApiException<GetTrendingCountriesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Gettrendingcountries1([NotNullWhen(true)] out Response422Gettrendingcountries1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GettrendingcountriesGetTrendingCountries([NotNullWhen(true)] out Response422GettrendingcountriesGetTrendingCountries? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -154,7 +154,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetTrendingCountriesError` | `src/AdanosMarketSentimentApi/Errors/GetTrendingCountriesError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Gettrendingcountries1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Gettrendingcountries1.cs` |
+| `Response422GettrendingcountriesGetTrendingCountries` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GettrendingcountriesGetTrendingCountries.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetTrendingSectors
@@ -165,7 +165,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `IReadOnlyList<TrendingSector>`
 - **Error**: `ApiException<GetTrendingSectorsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Gettrendingsectors1([NotNullWhen(true)] out Response422Gettrendingsectors1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GettrendingsectorsGetTrendingSectors([NotNullWhen(true)] out Response422GettrendingsectorsGetTrendingSectors? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -176,7 +176,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `GetTrendingSectorsError` | `src/AdanosMarketSentimentApi/Errors/GetTrendingSectorsError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Gettrendingsectors1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Gettrendingsectors1.cs` |
+| `Response422GettrendingsectorsGetTrendingSectors` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GettrendingsectorsGetTrendingSectors.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetTrendingStocks
@@ -187,19 +187,19 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`, `type` ← `Type`
 - **Returns**: `IReadOnlyList<TrendingStock>`
 - **Error**: `ApiException<GetTrendingStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Gettrendingstocks1([NotNullWhen(true)] out Response422Gettrendingstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GettrendingstocksGetTrendingStocks([NotNullWhen(true)] out Response422GettrendingstocksGetTrendingStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetTrendingStocksRequest` | `src/AdanosMarketSentimentApi/Requests/RedditStocks/GetTrendingStocksRequest.cs` |
 | `From` | `src/AdanosMarketSentimentApi/Models/AnyOf/From.cs` |
 | `To` | `src/AdanosMarketSentimentApi/Models/AnyOf/To.cs` |
-| `Type11` | `src/AdanosMarketSentimentApi/Models/AnyOf/Type11.cs` |
+| `TypeGetTrendingStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/TypeGetTrendingStocks.cs` |
 | `TrendingStock` | `src/AdanosMarketSentimentApi/Models/TrendingStock.cs` |
 | `GetTrendingStocksError` | `src/AdanosMarketSentimentApi/Errors/GetTrendingStocksError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Gettrendingstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Gettrendingstocks1.cs` |
+| `Response422GettrendingstocksGetTrendingStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GettrendingstocksGetTrendingStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### SearchStocks
@@ -211,7 +211,7 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 - **Query params (wire ← C#)**: `q` ← `Q`, `limit` ← `Limit`
 - **Returns**: `SearchResponse`
 - **Error**: `ApiException<SearchStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422Searchstocks1([NotNullWhen(true)] out Response422Searchstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422SearchstocksSearchStocks([NotNullWhen(true)] out Response422SearchstocksSearchStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -219,6 +219,6 @@ Accessor: `client.RedditStocks` · Source: `src/AdanosMarketSentimentApi/Api/Red
 | `SearchResponse` | `src/AdanosMarketSentimentApi/Models/SearchResponse.cs` |
 | `SearchStocksError` | `src/AdanosMarketSentimentApi/Errors/SearchStocksError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
-| `Response422Searchstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Searchstocks1.cs` |
+| `Response422SearchstocksSearchStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422SearchstocksSearchStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 

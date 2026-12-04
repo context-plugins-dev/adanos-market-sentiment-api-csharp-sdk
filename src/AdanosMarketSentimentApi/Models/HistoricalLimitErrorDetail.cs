@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -13,13 +14,21 @@ public record HistoricalLimitErrorDetail
     /// Error type identifier
     /// </summary>
     [JsonPropertyName("error")]
-    public required string Error { get; init; }
+    public required string Error
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Human-readable error message
     /// </summary>
     [JsonPropertyName("message")]
-    public required string Message { get; init; }
+    public required string Message
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Number of days requested
@@ -44,7 +53,11 @@ public record HistoricalLimitErrorDetail
     /// User's account type (free, hobby, professional, premium)
     /// </summary>
     [JsonPropertyName("account_type")]
-    public required string AccountType { get; init; }
+    public required string AccountType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

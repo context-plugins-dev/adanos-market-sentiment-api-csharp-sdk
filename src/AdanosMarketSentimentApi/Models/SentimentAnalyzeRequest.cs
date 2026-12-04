@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
@@ -14,7 +15,11 @@ public record SentimentAnalyzeRequest
     /// </summary>
     [JsonPropertyName("text")]
     [StringLength(2048, MinimumLength = 1)]
-    public required string Text { get; init; }
+    public required string Text
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

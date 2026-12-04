@@ -18,20 +18,20 @@ public sealed class CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsSt
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Comparenewsstocks1> _response422Comparenewsstocks1Value;
+    private readonly Optional<Response422ComparenewsstocksCompareNewsStocks> _response422ComparenewsstocksCompareNewsStocksValue;
 
     private CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError(Optional<CompareLimitError> compareLimitErrorValue,
         Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Comparenewsstocks1> response422Comparenewsstocks1Value,
+        Optional<Response422ComparenewsstocksCompareNewsStocks> response422ComparenewsstocksCompareNewsStocksValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _compareLimitErrorValue = compareLimitErrorValue;
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Comparenewsstocks1Value = response422Comparenewsstocks1Value;
+        _response422ComparenewsstocksCompareNewsStocksValue = response422ComparenewsstocksCompareNewsStocksValue;
     }
 
     private static CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError AsCompareLimitError(CompareLimitError value) =>
@@ -46,8 +46,14 @@ public sealed class CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsSt
     private static CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError AsRateLimitError(RateLimitError value) =>
         new(default, default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError AsResponse422Comparenewsstocks1(Response422Comparenewsstocks1 value) =>
-        new(default, default, default, default, Optional<Response422Comparenewsstocks1>.Some(value), default);
+    private static CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError AsResponse422ComparenewsstocksCompareNewsStocks(Response422ComparenewsstocksCompareNewsStocks value) =>
+        new(
+            default,
+            default,
+            default,
+            default,
+            Optional<Response422ComparenewsstocksCompareNewsStocks>.Some(value),
+            default);
 
     private static CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError AsFallback(RawError value) =>
         new(default, default, default, default, default, Optional<RawError>.Some(value));
@@ -64,14 +70,14 @@ public sealed class CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsSt
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Comparenewsstocks1([NotNullWhen(true)] out Response422Comparenewsstocks1? value) =>
-        _response422Comparenewsstocks1Value.TryGetValue(out value);
+    public bool TryGetResponse422ComparenewsstocksCompareNewsStocks([NotNullWhen(true)] out Response422ComparenewsstocksCompareNewsStocks? value) =>
+        _response422ComparenewsstocksCompareNewsStocksValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<CompareLimitError, TResult> onCompareLimitError,
         Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Comparenewsstocks1, TResult> onResponse422Comparenewsstocks1,
+        Func<Response422ComparenewsstocksCompareNewsStocks, TResult> onResponse422ComparenewsstocksCompareNewsStocks,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -82,9 +88,9 @@ public sealed class CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsSt
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Comparenewsstocks1(
-                out var response422Comparenewsstocks1Value) => onResponse422Comparenewsstocks1(
-                response422Comparenewsstocks1Value),
+            _ when TryGetResponse422ComparenewsstocksCompareNewsStocks(
+                out var response422ComparenewsstocksCompareNewsStocksValue) => onResponse422ComparenewsstocksCompareNewsStocks(
+                response422ComparenewsstocksCompareNewsStocksValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException(
                 $"{nameof(CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError)} holds no value.")
@@ -94,7 +100,7 @@ public sealed class CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsSt
         Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Comparenewsstocks1> onResponse422Comparenewsstocks1,
+        Action<Response422ComparenewsstocksCompareNewsStocks> onResponse422ComparenewsstocksCompareNewsStocks,
         Action<RawError> otherwise)
     {
         if (TryGetCompareLimitError(out var compareLimitErrorValue)) onCompareLimitError(compareLimitErrorValue);
@@ -103,9 +109,9 @@ public sealed class CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsSt
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Comparenewsstocks1(
-            out var response422Comparenewsstocks1Value)) onResponse422Comparenewsstocks1(
-            response422Comparenewsstocks1Value);
+        else if (TryGetResponse422ComparenewsstocksCompareNewsStocks(
+            out var response422ComparenewsstocksCompareNewsStocksValue)) onResponse422ComparenewsstocksCompareNewsStocks(
+            response422ComparenewsstocksCompareNewsStocksValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException(
             $"{nameof(CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError)} holds no value.");
@@ -117,7 +123,8 @@ public sealed class CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsSt
             400 => response.Json<CompareLimitError>().As(AsCompareLimitError),
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
-            422 => response.Json<Response422Comparenewsstocks1>().As(AsResponse422Comparenewsstocks1),
+            422 => response.Json<Response422ComparenewsstocksCompareNewsStocks>().As(
+                AsResponse422ComparenewsstocksCompareNewsStocks),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

@@ -14,16 +14,16 @@ public sealed class SearchRedditCryptoError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Searchredditcrypto1> _response422Searchredditcrypto1Value;
+    private readonly Optional<Response422SearchredditcryptoSearchRedditCrypto> _response422SearchredditcryptoSearchRedditCryptoValue;
 
     private SearchRedditCryptoError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Searchredditcrypto1> response422Searchredditcrypto1Value,
+        Optional<Response422SearchredditcryptoSearchRedditCrypto> response422SearchredditcryptoSearchRedditCryptoValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Searchredditcrypto1Value = response422Searchredditcrypto1Value;
+        _response422SearchredditcryptoSearchRedditCryptoValue = response422SearchredditcryptoSearchRedditCryptoValue;
     }
 
     private static SearchRedditCryptoError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -32,8 +32,8 @@ public sealed class SearchRedditCryptoError : ApiError
     private static SearchRedditCryptoError AsRateLimitError(RateLimitError value) =>
         new(default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static SearchRedditCryptoError AsResponse422Searchredditcrypto1(Response422Searchredditcrypto1 value) =>
-        new(default, default, Optional<Response422Searchredditcrypto1>.Some(value), default);
+    private static SearchRedditCryptoError AsResponse422SearchredditcryptoSearchRedditCrypto(Response422SearchredditcryptoSearchRedditCrypto value) =>
+        new(default, default, Optional<Response422SearchredditcryptoSearchRedditCrypto>.Some(value), default);
 
     private static SearchRedditCryptoError AsFallback(RawError value) =>
         new(default, default, default, Optional<RawError>.Some(value));
@@ -44,35 +44,35 @@ public sealed class SearchRedditCryptoError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Searchredditcrypto1([NotNullWhen(true)] out Response422Searchredditcrypto1? value) =>
-        _response422Searchredditcrypto1Value.TryGetValue(out value);
+    public bool TryGetResponse422SearchredditcryptoSearchRedditCrypto([NotNullWhen(true)] out Response422SearchredditcryptoSearchRedditCrypto? value) =>
+        _response422SearchredditcryptoSearchRedditCryptoValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Searchredditcrypto1, TResult> onResponse422Searchredditcrypto1,
+        Func<Response422SearchredditcryptoSearchRedditCrypto, TResult> onResponse422SearchredditcryptoSearchRedditCrypto,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
             _ when TryGetErrorResponseModel(out var errorResponseModelValue) => onErrorResponseModel(
                 errorResponseModelValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Searchredditcrypto1(
-                out var response422Searchredditcrypto1Value) => onResponse422Searchredditcrypto1(
-                response422Searchredditcrypto1Value),
+            _ when TryGetResponse422SearchredditcryptoSearchRedditCrypto(
+                out var response422SearchredditcryptoSearchRedditCryptoValue) => onResponse422SearchredditcryptoSearchRedditCrypto(
+                response422SearchredditcryptoSearchRedditCryptoValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(SearchRedditCryptoError)} holds no value.")
         };
 
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Searchredditcrypto1> onResponse422Searchredditcrypto1,
+        Action<Response422SearchredditcryptoSearchRedditCrypto> onResponse422SearchredditcryptoSearchRedditCrypto,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Searchredditcrypto1(
-            out var response422Searchredditcrypto1Value)) onResponse422Searchredditcrypto1(
-            response422Searchredditcrypto1Value);
+        else if (TryGetResponse422SearchredditcryptoSearchRedditCrypto(
+            out var response422SearchredditcryptoSearchRedditCryptoValue)) onResponse422SearchredditcryptoSearchRedditCrypto(
+            response422SearchredditcryptoSearchRedditCryptoValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(SearchRedditCryptoError)} holds no value.");
     }
@@ -81,7 +81,8 @@ public sealed class SearchRedditCryptoError : ApiError
         response.StatusCode switch
         {
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
-            422 => response.Json<Response422Searchredditcrypto1>().As(AsResponse422Searchredditcrypto1),
+            422 => response.Json<Response422SearchredditcryptoSearchRedditCrypto>().As(
+                AsResponse422SearchredditcryptoSearchRedditCrypto),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation.Attributes;
@@ -13,7 +14,11 @@ public record NewsTopMention
     /// Excerpt from the mention
     /// </summary>
     [JsonPropertyName("text_snippet")]
-    public required string TextSnippet { get; init; }
+    public required string TextSnippet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Sentiment score (-1 to +1)
@@ -27,19 +32,31 @@ public record NewsTopMention
     /// Sentiment label (positive/negative/neutral)
     /// </summary>
     [JsonPropertyName("sentiment_label")]
-    public required string SentimentLabel { get; init; }
+    public required string SentimentLabel
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Source publication identifier
     /// </summary>
     [JsonPropertyName("source")]
-    public required string Source { get; init; }
+    public required string Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO timestamp of creation
     /// </summary>
     [JsonPropertyName("created_utc")]
-    public required string CreatedUtc { get; init; }
+    public required string CreatedUtc
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -34,5 +34,5 @@ public sealed record GetXTrendingStocksRequest
     /// <summary>
     /// Filter by asset type. Omit or use 'all' for all assets.
     /// </summary>
-    public Type11? Type { get; init; }
+    public TypeGetXTrendingStocks? Type { get; init; }
 }

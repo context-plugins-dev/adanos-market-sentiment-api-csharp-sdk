@@ -22,7 +22,6 @@ public sealed class AdanosMarketSentimentApiClient
         var queryParameterFactory = new QueryParameterFactory([]);
         var templateParamsFactory = new TemplateParamsFactory([]);
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
-        var httpStatusPolicy = new HttpStatusPolicy([]);
         var headersFactory = new HeadersFactory([
             new HeaderParam("User-Agent", "AdanosMarketSentimentApiClient/1.50.0 CSharp"),
             new HeaderParam("X-APIMatic-Lang", "CSharp"),
@@ -31,7 +30,8 @@ public sealed class AdanosMarketSentimentApiClient
             new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
             new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime),
         ]);
-        var resiliencePipelineFactory = new ResiliencePipelineFactory(options.Retry, options.TimeProvider);
+        var retryPolicy = new RetryPolicy(options.Retry, options.TimeProvider);
+        var sendTimeout = SendTimeout.Create(options.Timeout, options.TimeProvider);
         var httpLogger = new HttpLogger(
             options.Logging.WithEnvironmentDefaults("ADANOS_MARKET_SENTIMENT_API_LOG"),
             "AdanosMarketSentimentApiClient",
@@ -41,9 +41,9 @@ public sealed class AdanosMarketSentimentApiClient
             new RawClient(
                 httpClient,
                 urlFactory,
-                httpStatusPolicy,
                 headersFactory,
-                resiliencePipelineFactory,
+                retryPolicy,
+                sendTimeout,
                 httpLogger,
                 options.Hooks,
                 responseContexts);

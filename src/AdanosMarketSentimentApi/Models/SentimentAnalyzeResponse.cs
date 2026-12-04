@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation.Attributes;
@@ -14,7 +15,11 @@ public record SentimentAnalyzeResponse
     /// Normalized input text that was analyzed
     /// </summary>
     [JsonPropertyName("text")]
-    public required string Text { get; init; }
+    public required string Text
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// -1.0 bearish to +1.0 bullish
@@ -28,13 +33,21 @@ public record SentimentAnalyzeResponse
     /// Adanos three-class sentiment label, matching top_mentions payloads
     /// </summary>
     [JsonPropertyName("sentiment_label")]
-    public required SentimentLabel SentimentLabel { get; init; }
+    public required SentimentLabel SentimentLabel
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Whitelisted finance sentiment engine components
     /// </summary>
     [JsonPropertyName("components")]
-    public required SentimentComponents2 Components { get; init; }
+    public required SentimentComponentsSentimentAnalyzeResponse Components
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

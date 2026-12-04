@@ -19,20 +19,21 @@ public sealed class GetNewsTrendingCountriesError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getnewstrendingcountries1> _response422Getnewstrendingcountries1Value;
+    private readonly Optional<Response422GetnewstrendingcountriesGetNewsTrendingCountries> _response422GetnewstrendingcountriesGetNewsTrendingCountriesValue;
 
     private GetNewsTrendingCountriesError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<JsonElement> jsonElementValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getnewstrendingcountries1> response422Getnewstrendingcountries1Value,
+        Optional<Response422GetnewstrendingcountriesGetNewsTrendingCountries> response422GetnewstrendingcountriesGetNewsTrendingCountriesValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _jsonElementValue = jsonElementValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getnewstrendingcountries1Value = response422Getnewstrendingcountries1Value;
+        _response422GetnewstrendingcountriesGetNewsTrendingCountriesValue =
+            response422GetnewstrendingcountriesGetNewsTrendingCountriesValue;
     }
 
     private static GetNewsTrendingCountriesError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -47,8 +48,14 @@ public sealed class GetNewsTrendingCountriesError : ApiError
     private static GetNewsTrendingCountriesError AsRateLimitError(RateLimitError value) =>
         new(default, default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetNewsTrendingCountriesError AsResponse422Getnewstrendingcountries1(Response422Getnewstrendingcountries1 value) =>
-        new(default, default, default, default, Optional<Response422Getnewstrendingcountries1>.Some(value), default);
+    private static GetNewsTrendingCountriesError AsResponse422GetnewstrendingcountriesGetNewsTrendingCountries(Response422GetnewstrendingcountriesGetNewsTrendingCountries value) =>
+        new(
+            default,
+            default,
+            default,
+            default,
+            Optional<Response422GetnewstrendingcountriesGetNewsTrendingCountries>.Some(value),
+            default);
 
     private static GetNewsTrendingCountriesError AsFallback(RawError value) =>
         new(default, default, default, default, default, Optional<RawError>.Some(value));
@@ -64,14 +71,14 @@ public sealed class GetNewsTrendingCountriesError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getnewstrendingcountries1([NotNullWhen(true)] out Response422Getnewstrendingcountries1? value) =>
-        _response422Getnewstrendingcountries1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetnewstrendingcountriesGetNewsTrendingCountries([NotNullWhen(true)] out Response422GetnewstrendingcountriesGetNewsTrendingCountries? value) =>
+        _response422GetnewstrendingcountriesGetNewsTrendingCountriesValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<JsonElement, TResult> onJsonElement,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getnewstrendingcountries1, TResult> onResponse422Getnewstrendingcountries1,
+        Func<Response422GetnewstrendingcountriesGetNewsTrendingCountries, TResult> onResponse422GetnewstrendingcountriesGetNewsTrendingCountries,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -81,9 +88,9 @@ public sealed class GetNewsTrendingCountriesError : ApiError
                 historicalLimitErrorValue),
             _ when TryGetJsonElement(out var jsonElementValue) => onJsonElement(jsonElementValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getnewstrendingcountries1(
-                out var response422Getnewstrendingcountries1Value) => onResponse422Getnewstrendingcountries1(
-                response422Getnewstrendingcountries1Value),
+            _ when TryGetResponse422GetnewstrendingcountriesGetNewsTrendingCountries(
+                out var response422GetnewstrendingcountriesGetNewsTrendingCountriesValue) => onResponse422GetnewstrendingcountriesGetNewsTrendingCountries(
+                response422GetnewstrendingcountriesGetNewsTrendingCountriesValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetNewsTrendingCountriesError)} holds no value.")
         };
@@ -92,7 +99,7 @@ public sealed class GetNewsTrendingCountriesError : ApiError
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<JsonElement> onJsonElement,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getnewstrendingcountries1> onResponse422Getnewstrendingcountries1,
+        Action<Response422GetnewstrendingcountriesGetNewsTrendingCountries> onResponse422GetnewstrendingcountriesGetNewsTrendingCountries,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
@@ -100,9 +107,9 @@ public sealed class GetNewsTrendingCountriesError : ApiError
             historicalLimitErrorValue);
         else if (TryGetJsonElement(out var jsonElementValue)) onJsonElement(jsonElementValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getnewstrendingcountries1(
-            out var response422Getnewstrendingcountries1Value)) onResponse422Getnewstrendingcountries1(
-            response422Getnewstrendingcountries1Value);
+        else if (TryGetResponse422GetnewstrendingcountriesGetNewsTrendingCountries(
+            out var response422GetnewstrendingcountriesGetNewsTrendingCountriesValue)) onResponse422GetnewstrendingcountriesGetNewsTrendingCountries(
+            response422GetnewstrendingcountriesGetNewsTrendingCountriesValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetNewsTrendingCountriesError)} holds no value.");
     }
@@ -113,7 +120,8 @@ public sealed class GetNewsTrendingCountriesError : ApiError
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
             404 => response.Json<JsonElement>().As(AsJsonElement),
-            422 => response.Json<Response422Getnewstrendingcountries1>().As(AsResponse422Getnewstrendingcountries1),
+            422 => response.Json<Response422GetnewstrendingcountriesGetNewsTrendingCountries>().As(
+                AsResponse422GetnewstrendingcountriesGetNewsTrendingCountries),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

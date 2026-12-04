@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation.Attributes;
@@ -14,7 +15,11 @@ public record CryptoMarketSentimentDriver
     /// Crypto symbol
     /// </summary>
     [JsonPropertyName("symbol")]
-    public required string Symbol { get; init; }
+    public required string Symbol
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Attributed Reddit mentions in the selected period, including inherited thread-context mentions
@@ -27,14 +32,18 @@ public record CryptoMarketSentimentDriver
     /// Asset buzz score in the selected period
     /// </summary>
     [JsonPropertyName("buzz_score")]
-    public required BuzzScore4 BuzzScore { get; init; }
+    public required BuzzScoreCryptoMarketSentimentDriver BuzzScore
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Average sentiment score for this asset
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore6? SentimentScore { get; init; }
+    public SentimentScoreCryptoMarketSentimentDriver? SentimentScore { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

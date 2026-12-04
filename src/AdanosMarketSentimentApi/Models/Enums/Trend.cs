@@ -5,7 +5,7 @@ using AdanosMarketSentimentApi.Core.Enum;
 namespace AdanosMarketSentimentApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Trend>))]
-public sealed record Trend : OpenStringEnum<Trend>
+public sealed class Trend : OpenStringEnum<Trend>
 {
     private Trend(string value) : base(value)
     {

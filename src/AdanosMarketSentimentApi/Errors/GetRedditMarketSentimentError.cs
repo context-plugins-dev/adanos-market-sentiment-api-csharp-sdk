@@ -16,18 +16,19 @@ public sealed class GetRedditMarketSentimentError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getredditmarketsentiment1> _response422Getredditmarketsentiment1Value;
+    private readonly Optional<Response422GetredditmarketsentimentGetRedditMarketSentiment> _response422GetredditmarketsentimentGetRedditMarketSentimentValue;
 
     private GetRedditMarketSentimentError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getredditmarketsentiment1> response422Getredditmarketsentiment1Value,
+        Optional<Response422GetredditmarketsentimentGetRedditMarketSentiment> response422GetredditmarketsentimentGetRedditMarketSentimentValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getredditmarketsentiment1Value = response422Getredditmarketsentiment1Value;
+        _response422GetredditmarketsentimentGetRedditMarketSentimentValue =
+            response422GetredditmarketsentimentGetRedditMarketSentimentValue;
     }
 
     private static GetRedditMarketSentimentError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -39,8 +40,13 @@ public sealed class GetRedditMarketSentimentError : ApiError
     private static GetRedditMarketSentimentError AsRateLimitError(RateLimitError value) =>
         new(default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetRedditMarketSentimentError AsResponse422Getredditmarketsentiment1(Response422Getredditmarketsentiment1 value) =>
-        new(default, default, default, Optional<Response422Getredditmarketsentiment1>.Some(value), default);
+    private static GetRedditMarketSentimentError AsResponse422GetredditmarketsentimentGetRedditMarketSentiment(Response422GetredditmarketsentimentGetRedditMarketSentiment value) =>
+        new(
+            default,
+            default,
+            default,
+            Optional<Response422GetredditmarketsentimentGetRedditMarketSentiment>.Some(value),
+            default);
 
     private static GetRedditMarketSentimentError AsFallback(RawError value) =>
         new(default, default, default, default, Optional<RawError>.Some(value));
@@ -54,13 +60,13 @@ public sealed class GetRedditMarketSentimentError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getredditmarketsentiment1([NotNullWhen(true)] out Response422Getredditmarketsentiment1? value) =>
-        _response422Getredditmarketsentiment1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetredditmarketsentimentGetRedditMarketSentiment([NotNullWhen(true)] out Response422GetredditmarketsentimentGetRedditMarketSentiment? value) =>
+        _response422GetredditmarketsentimentGetRedditMarketSentimentValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getredditmarketsentiment1, TResult> onResponse422Getredditmarketsentiment1,
+        Func<Response422GetredditmarketsentimentGetRedditMarketSentiment, TResult> onResponse422GetredditmarketsentimentGetRedditMarketSentiment,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -69,9 +75,9 @@ public sealed class GetRedditMarketSentimentError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getredditmarketsentiment1(
-                out var response422Getredditmarketsentiment1Value) => onResponse422Getredditmarketsentiment1(
-                response422Getredditmarketsentiment1Value),
+            _ when TryGetResponse422GetredditmarketsentimentGetRedditMarketSentiment(
+                out var response422GetredditmarketsentimentGetRedditMarketSentimentValue) => onResponse422GetredditmarketsentimentGetRedditMarketSentiment(
+                response422GetredditmarketsentimentGetRedditMarketSentimentValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetRedditMarketSentimentError)} holds no value.")
         };
@@ -79,16 +85,16 @@ public sealed class GetRedditMarketSentimentError : ApiError
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getredditmarketsentiment1> onResponse422Getredditmarketsentiment1,
+        Action<Response422GetredditmarketsentimentGetRedditMarketSentiment> onResponse422GetredditmarketsentimentGetRedditMarketSentiment,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getredditmarketsentiment1(
-            out var response422Getredditmarketsentiment1Value)) onResponse422Getredditmarketsentiment1(
-            response422Getredditmarketsentiment1Value);
+        else if (TryGetResponse422GetredditmarketsentimentGetRedditMarketSentiment(
+            out var response422GetredditmarketsentimentGetRedditMarketSentimentValue)) onResponse422GetredditmarketsentimentGetRedditMarketSentiment(
+            response422GetredditmarketsentimentGetRedditMarketSentimentValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetRedditMarketSentimentError)} holds no value.");
     }
@@ -98,7 +104,8 @@ public sealed class GetRedditMarketSentimentError : ApiError
         {
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
-            422 => response.Json<Response422Getredditmarketsentiment1>().As(AsResponse422Getredditmarketsentiment1),
+            422 => response.Json<Response422GetredditmarketsentimentGetRedditMarketSentiment>().As(
+                AsResponse422GetredditmarketsentimentGetRedditMarketSentiment),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

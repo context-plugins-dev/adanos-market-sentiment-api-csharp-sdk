@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Core.Validation.Attributes;
@@ -14,7 +15,11 @@ public record NewsMarketSentimentDriver
     /// Stock ticker symbol
     /// </summary>
     [JsonPropertyName("ticker")]
-    public required string Ticker { get; init; }
+    public required string Ticker
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// News mentions in the selected period
@@ -27,14 +32,18 @@ public record NewsMarketSentimentDriver
     /// Asset buzz score in the selected period
     /// </summary>
     [JsonPropertyName("buzz_score")]
-    public required BuzzScore3 BuzzScore { get; init; }
+    public required BuzzScoreNewsMarketSentimentDriver BuzzScore
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Average news sentiment score for this asset
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore3? SentimentScore { get; init; }
+    public SentimentScoreNewsMarketSentimentDriver? SentimentScore { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

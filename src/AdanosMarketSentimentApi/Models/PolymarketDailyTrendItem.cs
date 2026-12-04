@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -13,7 +14,11 @@ public record PolymarketDailyTrendItem
     /// Date in YYYY-MM-DD format
     /// </summary>
     [JsonPropertyName("date")]
-    public required string Date { get; init; }
+    public required string Date
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Trade count on this date
@@ -26,28 +31,28 @@ public record PolymarketDailyTrendItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_score")]
-    public SentimentScore3? SentimentScore { get; init; }
+    public SentimentScorePolymarketDailyTrendItem? SentimentScore { get; init; }
 
     /// <summary>
     /// Buzz score on this date; null when neither a daily aggregate nor a live fallback could be computed for this date
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("buzz_score")]
-    public BuzzScore2? BuzzScore { get; init; }
+    public BuzzScorePolymarketDailyTrendItem? BuzzScore { get; init; }
 
     /// <summary>
     /// Outcome-aware bullish market-direction percentage for this date
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bullish_pct")]
-    public BullishPct2? BullishPct { get; init; }
+    public BullishPctPolymarketDailyTrendItem? BullishPct { get; init; }
 
     /// <summary>
     /// Outcome-aware bearish market-direction percentage for this date
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bearish_pct")]
-    public BearishPct2? BearishPct { get; init; }
+    public BearishPctPolymarketDailyTrendItem? BearishPct { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

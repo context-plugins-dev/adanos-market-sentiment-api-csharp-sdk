@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using AdanosMarketSentimentApi.Core.Models;
 using AdanosMarketSentimentApi.Models.AnyOf;
@@ -13,7 +14,11 @@ public record HealthResponse
     /// Current health status
     /// </summary>
     [JsonPropertyName("status")]
-    public required string Status { get; init; }
+    public required string Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Service identifier
@@ -48,14 +53,14 @@ public record HealthResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("scheduler")]
-    public Scheduler1? Scheduler { get; init; }
+    public SchedulerHealthResponse? Scheduler { get; init; }
 
     /// <summary>
     /// Error message if unhealthy
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("error")]
-    public Error1? Error { get; init; }
+    public ErrorHealthResponse? Error { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

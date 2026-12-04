@@ -15,7 +15,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `tickers` ← `Tickers`, `from` ← `From`, `to` ← `To`
 - **Returns**: `NewsCompareResponse`
 - **Error**: `ApiException<CompareNewsStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Comparenewsstocks1([NotNullWhen(true)] out Response422Comparenewsstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422ComparenewsstocksCompareNewsStocks([NotNullWhen(true)] out Response422ComparenewsstocksCompareNewsStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -27,7 +27,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `CompareLimitError` | `src/AdanosMarketSentimentApi/Models/CompareLimitError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Comparenewsstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Comparenewsstocks1.cs` |
+| `Response422ComparenewsstocksCompareNewsStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422ComparenewsstocksCompareNewsStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApi
@@ -39,7 +39,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `tickers` ← `Tickers`, `from` ← `From`, `to` ← `To`, `days` ← `Days`
 - **Returns**: `NewsCompareResponse`
 - **Error**: `ApiException<CompareNewsStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Comparenewsstocks1([NotNullWhen(true)] out Response422Comparenewsstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetCompareLimitError([NotNullWhen(true)] out CompareLimitError? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422ComparenewsstocksCompareNewsStocks([NotNullWhen(true)] out Response422ComparenewsstocksCompareNewsStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -49,7 +49,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `CompareLimitError` | `src/AdanosMarketSentimentApi/Models/CompareLimitError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Comparenewsstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Comparenewsstocks1.cs` |
+| `Response422ComparenewsstocksCompareNewsStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422ComparenewsstocksCompareNewsStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsMarketSentiment
@@ -60,7 +60,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `NewsMarketSentimentResponse`
 - **Error**: `ApiException<GetNewsMarketSentimentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getnewsmarketsentiment1([NotNullWhen(true)] out Response422Getnewsmarketsentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetnewsmarketsentimentGetNewsMarketSentiment([NotNullWhen(true)] out Response422GetnewsmarketsentimentGetNewsMarketSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -71,7 +71,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `GetNewsMarketSentimentError` | `src/AdanosMarketSentimentApi/Errors/GetNewsMarketSentimentError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewsmarketsentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewsmarketsentiment1.cs` |
+| `Response422GetnewsmarketsentimentGetNewsMarketSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewsmarketsentimentGetNewsMarketSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsMarketSentimentAdanosMarketSentimentApiDocumentationNewsStocksApi
@@ -82,7 +82,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `days` ← `Days`
 - **Returns**: `NewsMarketSentimentResponse`
 - **Error**: `ApiException<GetNewsMarketSentimentAdanosMarketSentimentApiDocumentationNewsStocksApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getnewsmarketsentiment1([NotNullWhen(true)] out Response422Getnewsmarketsentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetnewsmarketsentimentGetNewsMarketSentiment([NotNullWhen(true)] out Response422GetnewsmarketsentimentGetNewsMarketSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -91,7 +91,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `GetNewsMarketSentimentAdanosMarketSentimentApiDocumentationNewsStocksApiError` | `src/AdanosMarketSentimentApi/Errors/GetNewsMarketSentimentAdanosMarketSentimentApiDocumentationNewsStocksApiError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewsmarketsentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewsmarketsentiment1.cs` |
+| `Response422GetnewsmarketsentimentGetNewsMarketSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewsmarketsentimentGetNewsMarketSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsStats
@@ -119,7 +119,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
   - required: `Ticker`
 - **Returns**: `StockExplanationResponse`
 - **Error**: `ApiException<GetNewsStockExplanationError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getnewsstockexplanation1([NotNullWhen(true)] out Response422Getnewsstockexplanation1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetJsonElement(out JsonElement value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetnewsstockexplanationGetNewsStockExplanation([NotNullWhen(true)] out Response422GetnewsstockexplanationGetNewsStockExplanation? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetJsonElement(out JsonElement value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -128,7 +128,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `GetNewsStockExplanationError` | `src/AdanosMarketSentimentApi/Errors/GetNewsStockExplanationError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewsstockexplanation1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewsstockexplanation1.cs` |
+| `Response422GetnewsstockexplanationGetNewsStockExplanation` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewsstockexplanationGetNewsStockExplanation.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsStockExplanation1
@@ -139,7 +139,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
   - required: `Ticker`
 - **Returns**: `StockExplanationResponse`
 - **Error**: `ApiException<GetNewsStockExplanation1Error>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getnewsstockexplanation1([NotNullWhen(true)] out Response422Getnewsstockexplanation1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetJsonElement(out JsonElement value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 404, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetnewsstockexplanationGetNewsStockExplanation([NotNullWhen(true)] out Response422GetnewsstockexplanationGetNewsStockExplanation? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetJsonElement(out JsonElement value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -148,7 +148,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `GetNewsStockExplanation1Error` | `src/AdanosMarketSentimentApi/Errors/GetNewsStockExplanation1Error.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewsstockexplanation1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewsstockexplanation1.cs` |
+| `Response422GetnewsstockexplanationGetNewsStockExplanation` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewsstockexplanationGetNewsStockExplanation.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsStockMentions
@@ -160,7 +160,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `NewsRawMentionsResponse`
 - **Error**: `ApiException<GetNewsStockMentionsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422Getnewsstockmentions1([NotNullWhen(true)] out Response422Getnewsstockmentions1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422GetnewsstockmentionsGetNewsStockMentions([NotNullWhen(true)] out Response422GetnewsstockmentionsGetNewsStockMentions? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -172,7 +172,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
 | `UnsupportedAssetError` | `src/AdanosMarketSentimentApi/Models/UnsupportedAssetError.cs` |
-| `Response422Getnewsstockmentions1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewsstockmentions1.cs` |
+| `Response422GetnewsstockmentionsGetNewsStockMentions` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewsstockmentionsGetNewsStockMentions.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsStockMentionsAdanosMarketSentimentApiDocumentationNewsStocksApi
@@ -184,7 +184,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `days` ← `Days`, `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `NewsRawMentionsResponse`
 - **Error**: `ApiException<GetNewsStockMentionsAdanosMarketSentimentApiDocumentationNewsStocksApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422Getnewsstockmentions1([NotNullWhen(true)] out Response422Getnewsstockmentions1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetResponse422GetnewsstockmentionsGetNewsStockMentions([NotNullWhen(true)] out Response422GetnewsstockmentionsGetNewsStockMentions? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -193,7 +193,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `GetNewsStockMentionsAdanosMarketSentimentApiDocumentationNewsStocksApiError` | `src/AdanosMarketSentimentApi/Errors/GetNewsStockMentionsAdanosMarketSentimentApiDocumentationNewsStocksApiError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewsstockmentions1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewsstockmentions1.cs` |
+| `Response422GetnewsstockmentionsGetNewsStockMentions` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewsstockmentionsGetNewsStockMentions.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsStockSentiment
@@ -205,7 +205,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`
 - **Returns**: `NewsStockSentiment`
 - **Error**: `ApiException<GetNewsStockSentimentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422Getnewsstocksentiment1([NotNullWhen(true)] out Response422Getnewsstocksentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422GetnewsstocksentimentGetNewsStockSentiment([NotNullWhen(true)] out Response422GetnewsstocksentimentGetNewsStockSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -217,7 +217,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
 | `UnsupportedAssetError` | `src/AdanosMarketSentimentApi/Models/UnsupportedAssetError.cs` |
-| `Response422Getnewsstocksentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewsstocksentiment1.cs` |
+| `Response422GetnewsstocksentimentGetNewsStockSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewsstocksentimentGetNewsStockSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsStockSentimentAdanosMarketSentimentApiDocumentationNewsStocksApi
@@ -229,7 +229,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `days` ← `Days`
 - **Returns**: `NewsStockSentiment`
 - **Error**: `ApiException<GetNewsStockSentimentAdanosMarketSentimentApiDocumentationNewsStocksApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422Getnewsstocksentiment1([NotNullWhen(true)] out Response422Getnewsstocksentiment1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetUnsupportedAssetError([NotNullWhen(true)] out UnsupportedAssetError? value)` [404] · `TryGetResponse422GetnewsstocksentimentGetNewsStockSentiment([NotNullWhen(true)] out Response422GetnewsstocksentimentGetNewsStockSentiment? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -239,7 +239,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
 | `UnsupportedAssetError` | `src/AdanosMarketSentimentApi/Models/UnsupportedAssetError.cs` |
-| `Response422Getnewsstocksentiment1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewsstocksentiment1.cs` |
+| `Response422GetnewsstocksentimentGetNewsStockSentiment` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewsstocksentimentGetNewsStockSentiment.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsTrendingCountries
@@ -250,7 +250,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`, `source` ← `Source`
 - **Returns**: `IReadOnlyList<NewsTrendingCountry>`
 - **Error**: `ApiException<GetNewsTrendingCountriesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Getnewstrendingcountries1([NotNullWhen(true)] out Response422Getnewstrendingcountries1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GetnewstrendingcountriesGetNewsTrendingCountries([NotNullWhen(true)] out Response422GetnewstrendingcountriesGetNewsTrendingCountries? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -262,7 +262,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `GetNewsTrendingCountriesError` | `src/AdanosMarketSentimentApi/Errors/GetNewsTrendingCountriesError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewstrendingcountries1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewstrendingcountries1.cs` |
+| `Response422GetnewstrendingcountriesGetNewsTrendingCountries` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewstrendingcountriesGetNewsTrendingCountries.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsTrendingCountriesAdanosMarketSentimentApiDocumentationNewsStocksApi
@@ -273,7 +273,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `days` ← `Days`, `limit` ← `Limit`, `offset` ← `Offset`, `source` ← `Source`
 - **Returns**: `IReadOnlyList<NewsTrendingCountry>`
 - **Error**: `ApiException<GetNewsTrendingCountriesAdanosMarketSentimentApiDocumentationNewsStocksApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Getnewstrendingcountries1([NotNullWhen(true)] out Response422Getnewstrendingcountries1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GetnewstrendingcountriesGetNewsTrendingCountries([NotNullWhen(true)] out Response422GetnewstrendingcountriesGetNewsTrendingCountries? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -282,7 +282,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `GetNewsTrendingCountriesAdanosMarketSentimentApiDocumentationNewsStocksApiError` | `src/AdanosMarketSentimentApi/Errors/GetNewsTrendingCountriesAdanosMarketSentimentApiDocumentationNewsStocksApiError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewstrendingcountries1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewstrendingcountries1.cs` |
+| `Response422GetnewstrendingcountriesGetNewsTrendingCountries` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewstrendingcountriesGetNewsTrendingCountries.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsTrendingSectors
@@ -293,7 +293,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`, `source` ← `Source`
 - **Returns**: `IReadOnlyList<NewsTrendingSector>`
 - **Error**: `ApiException<GetNewsTrendingSectorsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Getnewstrendingsectors1([NotNullWhen(true)] out Response422Getnewstrendingsectors1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GetnewstrendingsectorsGetNewsTrendingSectors([NotNullWhen(true)] out Response422GetnewstrendingsectorsGetNewsTrendingSectors? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -305,7 +305,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `GetNewsTrendingSectorsError` | `src/AdanosMarketSentimentApi/Errors/GetNewsTrendingSectorsError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewstrendingsectors1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewstrendingsectors1.cs` |
+| `Response422GetnewstrendingsectorsGetNewsTrendingSectors` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewstrendingsectorsGetNewsTrendingSectors.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsTrendingSectorsAdanosMarketSentimentApiDocumentationNewsStocksApi
@@ -316,7 +316,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `days` ← `Days`, `limit` ← `Limit`, `offset` ← `Offset`, `source` ← `Source`
 - **Returns**: `IReadOnlyList<NewsTrendingSector>`
 - **Error**: `ApiException<GetNewsTrendingSectorsAdanosMarketSentimentApiDocumentationNewsStocksApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Getnewstrendingsectors1([NotNullWhen(true)] out Response422Getnewstrendingsectors1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GetnewstrendingsectorsGetNewsTrendingSectors([NotNullWhen(true)] out Response422GetnewstrendingsectorsGetNewsTrendingSectors? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -325,7 +325,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `GetNewsTrendingSectorsAdanosMarketSentimentApiDocumentationNewsStocksApiError` | `src/AdanosMarketSentimentApi/Errors/GetNewsTrendingSectorsAdanosMarketSentimentApiDocumentationNewsStocksApiError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewstrendingsectors1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewstrendingsectors1.cs` |
+| `Response422GetnewstrendingsectorsGetNewsTrendingSectors` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewstrendingsectorsGetNewsTrendingSectors.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsTrendingStocks
@@ -336,20 +336,20 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `limit` ← `Limit`, `offset` ← `Offset`, `type` ← `Type`, `source` ← `Source`
 - **Returns**: `IReadOnlyList<NewsTrendingStock>`
 - **Error**: `ApiException<GetNewsTrendingStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Getnewstrendingstocks1([NotNullWhen(true)] out Response422Getnewstrendingstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GetnewstrendingstocksGetNewsTrendingStocks([NotNullWhen(true)] out Response422GetnewstrendingstocksGetNewsTrendingStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetNewsTrendingStocksRequest` | `src/AdanosMarketSentimentApi/Requests/NewsStocks/GetNewsTrendingStocksRequest.cs` |
 | `From` | `src/AdanosMarketSentimentApi/Models/AnyOf/From.cs` |
 | `To` | `src/AdanosMarketSentimentApi/Models/AnyOf/To.cs` |
-| `Type11` | `src/AdanosMarketSentimentApi/Models/AnyOf/Type11.cs` |
+| `TypeGetNewsTrendingStocksAnyOf` | `src/AdanosMarketSentimentApi/Models/AnyOf/TypeGetNewsTrendingStocksAnyOf.cs` |
 | `Source` | `src/AdanosMarketSentimentApi/Models/AnyOf/Source.cs` |
 | `NewsTrendingStock` | `src/AdanosMarketSentimentApi/Models/NewsTrendingStock.cs` |
 | `GetNewsTrendingStocksError` | `src/AdanosMarketSentimentApi/Errors/GetNewsTrendingStocksError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewstrendingstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewstrendingstocks1.cs` |
+| `Response422GetnewstrendingstocksGetNewsTrendingStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewstrendingstocksGetNewsTrendingStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### GetNewsTrendingStocksAdanosMarketSentimentApiDocumentationNewsStocksApi
@@ -360,17 +360,17 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `from` ← `From`, `to` ← `To`, `days` ← `Days`, `limit` ← `Limit`, `offset` ← `Offset`, `type` ← `Type`, `source` ← `Source`
 - **Returns**: `IReadOnlyList<NewsTrendingStock>`
 - **Error**: `ApiException<GetNewsTrendingStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422Getnewstrendingstocks1([NotNullWhen(true)] out Response422Getnewstrendingstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetHistoricalLimitError([NotNullWhen(true)] out HistoricalLimitError? value)` [403] · `TryGetJsonElement(out JsonElement value)` [404] · `TryGetResponse422GetnewstrendingstocksGetNewsTrendingStocks([NotNullWhen(true)] out Response422GetnewstrendingstocksGetNewsTrendingStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetNewsTrendingStocksAdanosMarketSentimentApiDocumentationNewsStocksApiRequest` | `src/AdanosMarketSentimentApi/Requests/NewsStocks/GetNewsTrendingStocksAdanosMarketSentimentApiDocumentationNewsStocksApiRequest.cs` |
-| `Type1` | `src/AdanosMarketSentimentApi/Models/Enums/Type1.cs` |
+| `TypeGetNewsTrendingStocks` | `src/AdanosMarketSentimentApi/Models/Enums/TypeGetNewsTrendingStocks.cs` |
 | `NewsTrendingStock` | `src/AdanosMarketSentimentApi/Models/NewsTrendingStock.cs` |
 | `GetNewsTrendingStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError` | `src/AdanosMarketSentimentApi/Errors/GetNewsTrendingStocksAdanosMarketSentimentApiDocumentationNewsStocksApiError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
 | `HistoricalLimitError` | `src/AdanosMarketSentimentApi/Models/HistoricalLimitError.cs` |
-| `Response422Getnewstrendingstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Getnewstrendingstocks1.cs` |
+| `Response422GetnewstrendingstocksGetNewsTrendingStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422GetnewstrendingstocksGetNewsTrendingStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### SearchNewsStocks
@@ -382,7 +382,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `q` ← `Q`, `limit` ← `Limit`
 - **Returns**: `NewsSearchResponse`
 - **Error**: `ApiException<SearchNewsStocksError>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422Searchnewsstocks1([NotNullWhen(true)] out Response422Searchnewsstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422SearchnewsstocksSearchNewsStocks([NotNullWhen(true)] out Response422SearchnewsstocksSearchNewsStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -390,7 +390,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `NewsSearchResponse` | `src/AdanosMarketSentimentApi/Models/NewsSearchResponse.cs` |
 | `SearchNewsStocksError` | `src/AdanosMarketSentimentApi/Errors/SearchNewsStocksError.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
-| `Response422Searchnewsstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Searchnewsstocks1.cs` |
+| `Response422SearchnewsstocksSearchNewsStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422SearchnewsstocksSearchNewsStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 
 ### SearchNewsStocks1
@@ -402,7 +402,7 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 - **Query params (wire ← C#)**: `q` ← `Q`, `limit` ← `Limit`
 - **Returns**: `NewsSearchResponse`
 - **Error**: `ApiException<SearchNewsStocks1Error>` — **Case A (typed)**
-- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422Searchnewsstocks1([NotNullWhen(true)] out Response422Searchnewsstocks1? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 503, 504] · `TryGetResponse422SearchnewsstocksSearchNewsStocks([NotNullWhen(true)] out Response422SearchnewsstocksSearchNewsStocks? value)` [422] · `TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -410,6 +410,6 @@ Accessor: `client.NewsStocks` · Source: `src/AdanosMarketSentimentApi/Api/NewsS
 | `NewsSearchResponse` | `src/AdanosMarketSentimentApi/Models/NewsSearchResponse.cs` |
 | `SearchNewsStocks1Error` | `src/AdanosMarketSentimentApi/Errors/SearchNewsStocks1Error.cs` |
 | `ErrorResponseModel` | `src/AdanosMarketSentimentApi/Models/ErrorResponseModel.cs` |
-| `Response422Searchnewsstocks1` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422Searchnewsstocks1.cs` |
+| `Response422SearchnewsstocksSearchNewsStocks` | `src/AdanosMarketSentimentApi/Models/AnyOf/Response422SearchnewsstocksSearchNewsStocks.cs` |
 | `RateLimitError` | `src/AdanosMarketSentimentApi/Models/RateLimitError.cs` |
 

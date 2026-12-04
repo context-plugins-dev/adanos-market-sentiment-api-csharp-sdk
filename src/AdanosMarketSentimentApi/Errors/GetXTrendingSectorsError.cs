@@ -16,18 +16,19 @@ public sealed class GetXTrendingSectorsError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getxtrendingsectors1> _response422Getxtrendingsectors1Value;
+    private readonly Optional<Response422GetxtrendingsectorsGetXTrendingSectors> _response422GetxtrendingsectorsGetXTrendingSectorsValue;
 
     private GetXTrendingSectorsError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getxtrendingsectors1> response422Getxtrendingsectors1Value,
+        Optional<Response422GetxtrendingsectorsGetXTrendingSectors> response422GetxtrendingsectorsGetXTrendingSectorsValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getxtrendingsectors1Value = response422Getxtrendingsectors1Value;
+        _response422GetxtrendingsectorsGetXTrendingSectorsValue =
+            response422GetxtrendingsectorsGetXTrendingSectorsValue;
     }
 
     private static GetXTrendingSectorsError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -39,8 +40,13 @@ public sealed class GetXTrendingSectorsError : ApiError
     private static GetXTrendingSectorsError AsRateLimitError(RateLimitError value) =>
         new(default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetXTrendingSectorsError AsResponse422Getxtrendingsectors1(Response422Getxtrendingsectors1 value) =>
-        new(default, default, default, Optional<Response422Getxtrendingsectors1>.Some(value), default);
+    private static GetXTrendingSectorsError AsResponse422GetxtrendingsectorsGetXTrendingSectors(Response422GetxtrendingsectorsGetXTrendingSectors value) =>
+        new(
+            default,
+            default,
+            default,
+            Optional<Response422GetxtrendingsectorsGetXTrendingSectors>.Some(value),
+            default);
 
     private static GetXTrendingSectorsError AsFallback(RawError value) =>
         new(default, default, default, default, Optional<RawError>.Some(value));
@@ -54,13 +60,13 @@ public sealed class GetXTrendingSectorsError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getxtrendingsectors1([NotNullWhen(true)] out Response422Getxtrendingsectors1? value) =>
-        _response422Getxtrendingsectors1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetxtrendingsectorsGetXTrendingSectors([NotNullWhen(true)] out Response422GetxtrendingsectorsGetXTrendingSectors? value) =>
+        _response422GetxtrendingsectorsGetXTrendingSectorsValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getxtrendingsectors1, TResult> onResponse422Getxtrendingsectors1,
+        Func<Response422GetxtrendingsectorsGetXTrendingSectors, TResult> onResponse422GetxtrendingsectorsGetXTrendingSectors,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -69,9 +75,9 @@ public sealed class GetXTrendingSectorsError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getxtrendingsectors1(
-                out var response422Getxtrendingsectors1Value) => onResponse422Getxtrendingsectors1(
-                response422Getxtrendingsectors1Value),
+            _ when TryGetResponse422GetxtrendingsectorsGetXTrendingSectors(
+                out var response422GetxtrendingsectorsGetXTrendingSectorsValue) => onResponse422GetxtrendingsectorsGetXTrendingSectors(
+                response422GetxtrendingsectorsGetXTrendingSectorsValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetXTrendingSectorsError)} holds no value.")
         };
@@ -79,16 +85,16 @@ public sealed class GetXTrendingSectorsError : ApiError
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getxtrendingsectors1> onResponse422Getxtrendingsectors1,
+        Action<Response422GetxtrendingsectorsGetXTrendingSectors> onResponse422GetxtrendingsectorsGetXTrendingSectors,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getxtrendingsectors1(
-            out var response422Getxtrendingsectors1Value)) onResponse422Getxtrendingsectors1(
-            response422Getxtrendingsectors1Value);
+        else if (TryGetResponse422GetxtrendingsectorsGetXTrendingSectors(
+            out var response422GetxtrendingsectorsGetXTrendingSectorsValue)) onResponse422GetxtrendingsectorsGetXTrendingSectors(
+            response422GetxtrendingsectorsGetXTrendingSectorsValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetXTrendingSectorsError)} holds no value.");
     }
@@ -98,7 +104,8 @@ public sealed class GetXTrendingSectorsError : ApiError
         {
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
-            422 => response.Json<Response422Getxtrendingsectors1>().As(AsResponse422Getxtrendingsectors1),
+            422 => response.Json<Response422GetxtrendingsectorsGetXTrendingSectors>().As(
+                AsResponse422GetxtrendingsectorsGetXTrendingSectors),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };

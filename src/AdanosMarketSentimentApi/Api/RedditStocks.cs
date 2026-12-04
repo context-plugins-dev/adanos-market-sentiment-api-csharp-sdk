@@ -33,7 +33,7 @@ public sealed class RedditStocks
     /// Compare stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CompareResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CompareStocksError"/> when the server returns an error response.</exception>
@@ -73,7 +73,7 @@ public sealed class RedditStocks
     /// Market sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RedditMarketSentimentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRedditMarketSentimentError"/> when the server returns an error response.</exception>
@@ -115,7 +115,7 @@ public sealed class RedditStocks
     /// <summary>
     /// Dataset statistics
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RedditStatsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetStatsError"/> when the server returns an error response.</exception>
@@ -149,7 +149,7 @@ public sealed class RedditStocks
     /// AI explanation
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StockExplanationResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetStockExplanationError"/> when the server returns an error response.</exception>
@@ -184,7 +184,7 @@ public sealed class RedditStocks
     /// Raw mentions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RedditRawMentionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetStockRawMentionsError"/> when the server returns an error response.</exception>
@@ -232,7 +232,7 @@ public sealed class RedditStocks
     /// Stock sentiment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="StockSentiment"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetStockSentimentError"/> when the server returns an error response.</exception>
@@ -277,7 +277,7 @@ public sealed class RedditStocks
     /// Trending countries
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TrendingCountry"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTrendingCountriesError"/> when the server returns an error response.</exception>
@@ -318,7 +318,7 @@ public sealed class RedditStocks
     /// Trending sectors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TrendingSector"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTrendingSectorsError"/> when the server returns an error response.</exception>
@@ -359,7 +359,7 @@ public sealed class RedditStocks
     /// Trending stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="TrendingStock"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTrendingStocksError"/> when the server returns an error response.</exception>
@@ -400,7 +400,7 @@ public sealed class RedditStocks
     /// Search stocks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SearchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchStocksError"/> when the server returns an error response.</exception>

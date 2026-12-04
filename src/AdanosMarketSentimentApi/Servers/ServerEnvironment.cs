@@ -5,7 +5,7 @@ using AdanosMarketSentimentApi.Core.Enum;
 namespace AdanosMarketSentimentApi.Servers;
 
 [JsonConverter(typeof(StringEnumConverter<ServerEnvironment>))]
-public sealed record ServerEnvironment : ClosedStringEnum<ServerEnvironment>
+public sealed class ServerEnvironment : ClosedStringEnum<ServerEnvironment>
 {
     private ServerEnvironment(string value) : base(value)
     {
@@ -16,18 +16,12 @@ public sealed record ServerEnvironment : ClosedStringEnum<ServerEnvironment>
     /// </summary>
     public static readonly ServerEnvironment Production = new("production");
 
-    /// <summary>
-    /// Production (legacy, fully supported)
-    /// </summary>
-    public static readonly ServerEnvironment Environment2 = new("environment2");
-
     public static ServerEnvironment Default() => Production;
 
-    internal TResult Match<TResult>(Func<TResult> onProduction, Func<TResult> onEnvironment2) =>
+    internal TResult Match<TResult>(Func<TResult> onProduction) =>
         this switch
         {
             _ when this == Production => onProduction(),
-            _ when this == Environment2 => onEnvironment2(),
             _ => throw new InvalidOperationException($"{nameof(ServerEnvironment)} holds no known value.")
         };
 }

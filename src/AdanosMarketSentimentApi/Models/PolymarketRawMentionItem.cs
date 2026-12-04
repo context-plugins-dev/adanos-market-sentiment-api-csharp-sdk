@@ -16,13 +16,21 @@ public record PolymarketRawMentionItem
     /// Polymarket condition ID
     /// </summary>
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Polymarket event ID
     /// </summary>
     [JsonPropertyName("event_id")]
-    public required string EventId { get; init; }
+    public required string EventId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Polymarket market slug
@@ -35,13 +43,21 @@ public record PolymarketRawMentionItem
     /// Market question/title
     /// </summary>
     [JsonPropertyName("question")]
-    public required string Question { get; init; }
+    public required string Question
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Derived market type (<c>up_down</c>, <c>close_above</c>, <c>hit_target</c>, <c>earnings</c> or <c>other</c>)
     /// </summary>
     [JsonPropertyName("market_type")]
-    public required string MarketType { get; init; }
+    public required string MarketType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Extracted strike price when available
@@ -132,7 +148,7 @@ public record PolymarketRawMentionItem
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sentiment_label")]
-    public SentimentLabel1? SentimentLabel { get; init; }
+    public SentimentLabelPolymarketRawMentionItem? SentimentLabel { get; init; }
 
     /// <summary>
     /// Market end timestamp when available. Unlike summary <c>top_mentions</c>, raw rows preserve the full timestamp from the stored snapshot.
@@ -151,7 +167,11 @@ public record PolymarketRawMentionItem
     /// Compact current market status derived from active, closed, accepting_orders and end_date
     /// </summary>
     [JsonPropertyName("market_status")]
-    public required MarketStatus MarketStatus { get; init; }
+    public required MarketStatus MarketStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Snapshot fetch timestamp

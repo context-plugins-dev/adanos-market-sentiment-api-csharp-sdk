@@ -5,7 +5,7 @@ using AdanosMarketSentimentApi.Core.Enum;
 namespace AdanosMarketSentimentApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<SentimentLabelAdanosMarketSentimentApiDocumentationPolymarketStocks>))]
-public sealed record SentimentLabelAdanosMarketSentimentApiDocumentationPolymarketStocks : OpenStringEnum<SentimentLabelAdanosMarketSentimentApiDocumentationPolymarketStocks>
+public sealed class SentimentLabelAdanosMarketSentimentApiDocumentationPolymarketStocks : OpenStringEnum<SentimentLabelAdanosMarketSentimentApiDocumentationPolymarketStocks>
 {
     private SentimentLabelAdanosMarketSentimentApiDocumentationPolymarketStocks(string value) : base(value)
     {

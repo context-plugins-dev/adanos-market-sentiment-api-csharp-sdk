@@ -42,7 +42,11 @@ public record RedditRawMentionItem
     /// Stored mention snippet (truncated at ingestion time)
     /// </summary>
     [JsonPropertyName("text_snippet")]
-    public required string TextSnippet { get; init; }
+    public required string TextSnippet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// UTC timestamp of creation (ISO 8601)

@@ -42,7 +42,7 @@ public sealed record GetNewsTrendingStocksAdanosMarketSentimentApiDocumentationN
     /// <summary>
     /// Filter by asset type. Omit or use 'all' for all assets.
     /// </summary>
-    public Type1? Type { get; init; }
+    public TypeGetNewsTrendingStocks? Type { get; init; }
 
     /// <summary>
     /// Optional source filter (strict canonical source id or known alias)

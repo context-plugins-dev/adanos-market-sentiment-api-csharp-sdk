@@ -55,6 +55,44 @@ public record TopSubreddits
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(TopSubreddits)} holds no value.");
     }
+
+    public virtual bool Equals(TopSubreddits? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetListOfCryptoSubredditCount(out var value) => other.TryGetListOfCryptoSubredditCount(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetListOfCryptoSubredditCount(out var listOfCryptoSubredditCountValue))
+        {
+            hash.Add(0);
+            hash.AddValue(listOfCryptoSubredditCountValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(1);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class TopSubredditsConverter : JsonConverter<TopSubreddits>

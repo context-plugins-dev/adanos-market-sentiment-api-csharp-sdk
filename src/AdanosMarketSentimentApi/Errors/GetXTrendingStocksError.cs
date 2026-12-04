@@ -16,18 +16,18 @@ public sealed class GetXTrendingStocksError : ApiError
 
     private readonly Optional<RateLimitError> _rateLimitErrorValue;
 
-    private readonly Optional<Response422Getxtrendingstocks1> _response422Getxtrendingstocks1Value;
+    private readonly Optional<Response422GetxtrendingstocksGetXTrendingStocks> _response422GetxtrendingstocksGetXTrendingStocksValue;
 
     private GetXTrendingStocksError(Optional<ErrorResponseModel> errorResponseModelValue,
         Optional<HistoricalLimitError> historicalLimitErrorValue,
         Optional<RateLimitError> rateLimitErrorValue,
-        Optional<Response422Getxtrendingstocks1> response422Getxtrendingstocks1Value,
+        Optional<Response422GetxtrendingstocksGetXTrendingStocks> response422GetxtrendingstocksGetXTrendingStocksValue,
         Optional<RawError> fallback) : base(fallback)
     {
         _errorResponseModelValue = errorResponseModelValue;
         _historicalLimitErrorValue = historicalLimitErrorValue;
         _rateLimitErrorValue = rateLimitErrorValue;
-        _response422Getxtrendingstocks1Value = response422Getxtrendingstocks1Value;
+        _response422GetxtrendingstocksGetXTrendingStocksValue = response422GetxtrendingstocksGetXTrendingStocksValue;
     }
 
     private static GetXTrendingStocksError AsErrorResponseModel(ErrorResponseModel value) =>
@@ -39,8 +39,8 @@ public sealed class GetXTrendingStocksError : ApiError
     private static GetXTrendingStocksError AsRateLimitError(RateLimitError value) =>
         new(default, default, Optional<RateLimitError>.Some(value), default, default);
 
-    private static GetXTrendingStocksError AsResponse422Getxtrendingstocks1(Response422Getxtrendingstocks1 value) =>
-        new(default, default, default, Optional<Response422Getxtrendingstocks1>.Some(value), default);
+    private static GetXTrendingStocksError AsResponse422GetxtrendingstocksGetXTrendingStocks(Response422GetxtrendingstocksGetXTrendingStocks value) =>
+        new(default, default, default, Optional<Response422GetxtrendingstocksGetXTrendingStocks>.Some(value), default);
 
     private static GetXTrendingStocksError AsFallback(RawError value) =>
         new(default, default, default, default, Optional<RawError>.Some(value));
@@ -54,13 +54,13 @@ public sealed class GetXTrendingStocksError : ApiError
     public bool TryGetRateLimitError([NotNullWhen(true)] out RateLimitError? value) =>
         _rateLimitErrorValue.TryGetValue(out value);
 
-    public bool TryGetResponse422Getxtrendingstocks1([NotNullWhen(true)] out Response422Getxtrendingstocks1? value) =>
-        _response422Getxtrendingstocks1Value.TryGetValue(out value);
+    public bool TryGetResponse422GetxtrendingstocksGetXTrendingStocks([NotNullWhen(true)] out Response422GetxtrendingstocksGetXTrendingStocks? value) =>
+        _response422GetxtrendingstocksGetXTrendingStocksValue.TryGetValue(out value);
 
     public TResult Match<TResult>(Func<ErrorResponseModel, TResult> onErrorResponseModel,
         Func<HistoricalLimitError, TResult> onHistoricalLimitError,
         Func<RateLimitError, TResult> onRateLimitError,
-        Func<Response422Getxtrendingstocks1, TResult> onResponse422Getxtrendingstocks1,
+        Func<Response422GetxtrendingstocksGetXTrendingStocks, TResult> onResponse422GetxtrendingstocksGetXTrendingStocks,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
@@ -69,9 +69,9 @@ public sealed class GetXTrendingStocksError : ApiError
             _ when TryGetHistoricalLimitError(out var historicalLimitErrorValue) => onHistoricalLimitError(
                 historicalLimitErrorValue),
             _ when TryGetRateLimitError(out var rateLimitErrorValue) => onRateLimitError(rateLimitErrorValue),
-            _ when TryGetResponse422Getxtrendingstocks1(
-                out var response422Getxtrendingstocks1Value) => onResponse422Getxtrendingstocks1(
-                response422Getxtrendingstocks1Value),
+            _ when TryGetResponse422GetxtrendingstocksGetXTrendingStocks(
+                out var response422GetxtrendingstocksGetXTrendingStocksValue) => onResponse422GetxtrendingstocksGetXTrendingStocks(
+                response422GetxtrendingstocksGetXTrendingStocksValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetXTrendingStocksError)} holds no value.")
         };
@@ -79,16 +79,16 @@ public sealed class GetXTrendingStocksError : ApiError
     public void Match(Action<ErrorResponseModel> onErrorResponseModel,
         Action<HistoricalLimitError> onHistoricalLimitError,
         Action<RateLimitError> onRateLimitError,
-        Action<Response422Getxtrendingstocks1> onResponse422Getxtrendingstocks1,
+        Action<Response422GetxtrendingstocksGetXTrendingStocks> onResponse422GetxtrendingstocksGetXTrendingStocks,
         Action<RawError> otherwise)
     {
         if (TryGetErrorResponseModel(out var errorResponseModelValue)) onErrorResponseModel(errorResponseModelValue);
         else if (TryGetHistoricalLimitError(out var historicalLimitErrorValue)) onHistoricalLimitError(
             historicalLimitErrorValue);
         else if (TryGetRateLimitError(out var rateLimitErrorValue)) onRateLimitError(rateLimitErrorValue);
-        else if (TryGetResponse422Getxtrendingstocks1(
-            out var response422Getxtrendingstocks1Value)) onResponse422Getxtrendingstocks1(
-            response422Getxtrendingstocks1Value);
+        else if (TryGetResponse422GetxtrendingstocksGetXTrendingStocks(
+            out var response422GetxtrendingstocksGetXTrendingStocksValue)) onResponse422GetxtrendingstocksGetXTrendingStocks(
+            response422GetxtrendingstocksGetXTrendingStocksValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetXTrendingStocksError)} holds no value.");
     }
@@ -98,7 +98,8 @@ public sealed class GetXTrendingStocksError : ApiError
         {
             401 or 503 or 504 => response.Json<ErrorResponseModel>().As(AsErrorResponseModel),
             403 => response.Json<HistoricalLimitError>().As(AsHistoricalLimitError),
-            422 => response.Json<Response422Getxtrendingstocks1>().As(AsResponse422Getxtrendingstocks1),
+            422 => response.Json<Response422GetxtrendingstocksGetXTrendingStocks>().As(
+                AsResponse422GetxtrendingstocksGetXTrendingStocks),
             429 => response.Json<RateLimitError>().As(AsRateLimitError),
             _ => response.RawBody().As(AsFallback)
         };
